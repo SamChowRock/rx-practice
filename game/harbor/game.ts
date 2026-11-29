@@ -1,22 +1,42 @@
-import { concat, defer, distinctUntilChanged, map, merge, of, scan, startWith, switchMap, takeWhile } from 'rxjs';
+import { NEVER, concat, defer, distinctUntilChanged, map, merge, of, scan, startWith, switchMap, takeWhile } from 'rxjs';
 import type { Observable } from 'rxjs';
 
 export const gates = [.15, .32, .5, .69, .87] as const;
 export const voyages = {
+  rescue: { duration: 45000, window: 1100, perfect: 360 },
   calm: { duration: 22500, window: 590, perfect: 195 },
   swift: { duration: 15800, window: 365, perfect: 120 },
 };
 export type Mode = keyof typeof voyages;
+export type Lane = -1 | 0 | 1;
+export type Encounter = { at: number; lane: Lane; kind: 'raft' | 'reef' };
+export const encounters: readonly Encounter[] = [
+  { at: .075, lane: -1, kind: 'raft' },
+  { at: .215, lane: 0, kind: 'reef' },
+  { at: .255, lane: 1, kind: 'raft' },
+  { at: .39, lane: -1, kind: 'raft' },
+  { at: .445, lane: -1, kind: 'reef' },
+  { at: .56, lane: 1, kind: 'raft' },
+  { at: .61, lane: -1, kind: 'raft' },
+  { at: .64, lane: 0, kind: 'reef' },
+  { at: .76, lane: 1, kind: 'raft' },
+  { at: .805, lane: 1, kind: 'reef' },
+  { at: .945, lane: 0, kind: 'reef' },
+];
+export const laneNames = ['左舷', '中线', '右舷'] as const;
+export function damage(s: State) { return s.groundings + s.marks.filter(m => m === 'miss').length; }
 export type Mark = 'perfect' | 'lit' | 'miss';
 export type Phase = 'idle' | 'sailing' | 'paused' | 'arrived' | 'lost';
 export type State = {
   mode: Mode; phase: Phase; elapsed: number; last: number; marks: Mark[];
+  lane: Lane; nextEncounter: number; aboard: number; delivered: number; groundings: number;
   score: number; message: string; flashAt: number; feedbackAt: number;
 };
-type Action = { type: 'resume' | 'pause' | 'frame' | 'flash'; now: number };
+type Action = { type: 'resume' | 'pause' | 'frame' | 'flash'; now: number } | { type: 'helm'; lane: Lane; now: number };
 
 export function initial(mode: Mode): State {
   return { mode, phase: 'idle', elapsed: 0, last: 0, marks: [], score: 0,
+    lane: 0, nextEncounter: 0, aboard: 0, delivered: 0, groundings: 0,
     message: '船头进入绿色光圈时点灯。', flashAt: -Infinity, feedbackAt: -Infinity };
 }
 export function offset(s: State) {
@@ -25,9 +45,23 @@ export function offset(s: State) {
 }
 function mark(s: State, result: Mark, message: string): State {
   const marks = [...s.marks, result];
-  const lost = marks.filter(m => m === 'miss').length >= 3;
-  return { ...s, marks, phase: lost ? 'lost' : s.phase,
-    score: s.score + (result === 'perfect' ? 150 : result === 'lit' ? 100 : 0), message, feedbackAt: s.elapsed };
+  const lost = s.groundings + marks.filter(m => m === 'miss').length >= 3;
+  const landed = result === 'miss' ? 0 : s.aboard;
+  return { ...s, marks, aboard: s.aboard - landed, delivered: s.delivered + landed, phase: lost ? 'lost' : s.phase,
+    score: s.score + landed * 200 + (result === 'perfect' ? 150 : result === 'lit' ? 100 : 0), message: landed ? message + ' · 交接 ' + landed + ' 人' : message, feedbackAt: s.elapsed };
+}
+
+// 每次向前推进时依次结算经过的位置。低帧率下也不能跳过暗礁或重复接人。
+function crossEncounter(s: State, event: Encounter): State {
+  const next = { ...s, nextEncounter: s.nextEncounter + 1 };
+  if (s.lane !== event.lane) return next;
+  if (event.kind === 'raft') {
+    const full = s.aboard === 2;
+    return { ...next, aboard: full ? 2 : s.aboard + 1, feedbackAt: s.elapsed,
+      message: full ? '救援舱已满' : '接到一人 · 回中线点灯交接' };
+  }
+  return { ...next, groundings: s.groundings + 1, feedbackAt: s.elapsed,
+    phase: damage(s) >= 2 ? 'lost' : 'sailing', message: '触礁 · 船损 +1' };
 }
 
 export function advance(state: State, action: Action): State {
@@ -36,13 +70,23 @@ export function advance(state: State, action: Action): State {
   const rules = voyages[state.mode];
   const elapsed = Math.min(rules.duration, state.elapsed + Math.max(0, action.now - state.last));
   let s = { ...state, last: action.now, elapsed };
-  while (s.phase === 'sailing' && s.marks.length < gates.length && offset(s) > rules.window) {
-    s = mark(s, 'miss', '错过航标');
+  while (s.phase === 'sailing') {
+    const event = s.mode === 'rescue' ? encounters[s.nextEncounter] : undefined;
+    const crossing = event ? event.at * rules.duration : Infinity;
+    const gate = gates[s.marks.length];
+    const expiry = gate === undefined ? Infinity : gate * rules.duration + rules.window;
+    if (event && crossing <= elapsed && crossing <= expiry) {
+      s = crossEncounter(s, event);
+    } else if (elapsed > expiry) {
+      s = mark(s, 'miss', '错过航标');
+    } else break;
   }
   if (s.phase === 'lost') return s;
   if (elapsed >= rules.duration) return { ...s, phase: 'arrived', message: '邮船已靠岸' };
   if (action.type === 'pause') return { ...s, phase: 'paused' };
+  if (action.type === 'helm') return s.mode === 'rescue' ? { ...s, lane: action.lane } : s;
   if (action.type !== 'flash' || s.marks.length === gates.length || elapsed - s.flashAt < 350) return s;
+  if (s.lane !== 0) return { ...s, message: '回到中线再点灯', feedbackAt: elapsed };
   const distance = Math.abs(offset(s));
   s = { ...s, flashAt: elapsed, feedbackAt: elapsed };
   if (distance > 1250) return { ...s, message: '航标还远，再等一等' };
@@ -52,7 +96,7 @@ export function advance(state: State, action: Action): State {
 
 // 每次开航拥有一套时钟和监听。暂停只替换输入分支，累计航程留在外层 scan 中。
 export function voyageStates(start: Observable<Mode>, toggle: Observable<unknown>, hide: Observable<unknown>,
-  flash: Observable<unknown>, frames: Observable<unknown>, now: () => number): Observable<State> {
+  flash: Observable<unknown>, frames: Observable<unknown>, now: () => number, helm: Observable<Lane> = NEVER): Observable<State> {
   return start.pipe(switchMap(mode => {
     const sailing = merge(toggle.pipe(map(() => 'toggle')), hide.pipe(map(() => 'pause'))).pipe(
       scan((active, event) => event === 'toggle' ? !active : false, true),
@@ -62,7 +106,8 @@ export function voyageStates(start: Observable<Mode>, toggle: Observable<unknown
       switchMap(active => active ? concat(
         defer(() => of<Action>({ type: 'resume', now: now() })),
         merge(frames.pipe(map((): Action => ({ type: 'frame', now: now() }))),
-          flash.pipe(map((): Action => ({ type: 'flash', now: now() })))),
+          flash.pipe(map((): Action => ({ type: 'flash', now: now() }))),
+          helm.pipe(map((lane): Action => ({ type: 'helm', lane, now: now() })))),
       ) : of<Action>({ type: 'pause', now: now() })),
       scan(advance, initial(mode)),
       takeWhile(s => s.phase !== 'arrived' && s.phase !== 'lost', true),

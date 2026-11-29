@@ -1,4 +1,4 @@
-import { gates, voyages, type State } from './game.ts';
+import { encounters, gates, voyages, type Lane, type State } from './game.ts';
 
 type Point = [number, number];
 type Pen = CanvasRenderingContext2D;
@@ -22,6 +22,27 @@ function position(f: number): Point {
   const i=Math.max(1,lengths.findIndex(value=>value>=target));
   const a=route[i-1], b=route[i], t=(target-lengths[i-1])/(lengths[i]-lengths[i-1]);
   return [a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])];
+}
+function lanePosition(f: number, lane: Lane): Point {
+  const [x,y] = position(f);
+  const ahead = position(f + .003), behind = position(f - .003);
+  const angle = Math.atan2(ahead[1] - behind[1], ahead[0] - behind[0]);
+  const shift = lane * 30 * Math.min(1, f / .05, (1 - f) / .04);
+  return [x - Math.sin(angle) * shift, y + Math.cos(angle) * shift];
+}
+
+function rescueMarker(c: Pen, x: number, y: number, raft: boolean) {
+  if (raft) {
+    circle(c,x,y,8,'#ffb56e',true);
+    for (let i = 0; i < 4; i++) {
+      c.beginPath(); c.arc(x,y,6.4,i*Math.PI/2,i*Math.PI/2+.6);
+      c.strokeStyle='#fff5d8'; c.lineWidth=3; c.stroke();
+    }
+    circle(c,x,y,4,'#16404c',true);
+  } else {
+    shape(c,[[x-9,y+6],[x-4,y-5],[x,y-1],[x+4,y-9],[x+10,y+6]],'#f39b8b');
+    line(c,[[x-11,y+8],[x-6,y+9],[x,y+8],[x+6,y+9],[x+11,y+8]],'#eacac1');
+  }
 }
 function path(c: Pen, points: Point[], close=false) {
   c.beginPath();points.forEach(([x,y],i)=>i===0?c.moveTo(x,y):c.lineTo(x,y)); if(close)c.closePath();
@@ -110,9 +131,23 @@ function ship(c:Pen,x:number,y:number,angle:number) {
 export function chart(canvas: HTMLCanvasElement) {
   const base=baseChart(), c=canvas.getContext('2d')!;
   canvas.width=W*2;canvas.height=H*2;c.scale(2,2);
+  const rescueBase = document.createElement('canvas');
+  rescueBase.width = base.width; rescueBase.height = base.height;
+  const sea = rescueBase.getContext('2d')!;
+  sea.drawImage(base,0,0); sea.scale(2,2); sea.setLineDash([4,6]);
+  for (const lane of [-1,1] as const) {
+    line(sea,Array.from({length:151},(_,i)=>lanePosition(i/150,lane)),'#add8d577');
+  }
   return (s:State)=>{
-    c.drawImage(base,0,0,W,H);
+    c.drawImage(s.mode === 'rescue' ? rescueBase : base,0,0,W,H);
     const v=voyages[s.mode], f=s.elapsed/v.duration;
+    if (s.mode === 'rescue') {
+      for (let i = s.nextEncounter; i < encounters.length; i++) {
+        const event = encounters[i];
+        const [x,y] = lanePosition(event.at,event.lane);
+        rescueMarker(c,x,y,event.kind === 'raft');
+      }
+    }
     gates.forEach((gate,i)=>{
       const [x,y]=position(gate), active=i===s.marks.length, mark=s.marks[i];
       const color=mark==='miss'?'#ed9276':mark?'#f5cf76':active?'#99f2c9':'#99bdaf';
@@ -124,7 +159,7 @@ export function chart(canvas: HTMLCanvasElement) {
       else circle(c,x,y,mark?4:2,color,true);
       label(c,'0'+(i+1),x-7,y-(active?r:9)-10,color,11);
     });
-    const p=position(f), ahead=position(Math.min(1,f+.003)), behind=position(Math.max(0,f-.003));
+    const p=lanePosition(f,s.lane), ahead=position(Math.min(1,f+.003)), behind=position(Math.max(0,f-.003));
     if(s.elapsed-s.flashAt<430){const t=(s.elapsed-s.flashAt)/430;c.save();c.globalAlpha=1-t;circle(c,p[0],p[1],6+35*t,'#ffdb81');c.restore();}
     ship(c,...p,Math.atan2(ahead[1]-behind[1],ahead[0]-behind[0]));
   };
