@@ -75,7 +75,6 @@ async function writePage(dest, title, content) {
   const nav = `<nav aria-label="阅读导航"><div class="bar">
     <a class="brand" href="${base}/index.html">${escape(siteTitle)}</a>
     <a href="${base}/index.html#chapters">${icon('contents')}全书目录</a>
-    <a href="${base}/index.html#practice">正文练习</a>
     <a href="${base}/index.html#game">${icon('settings')}游戏实战</a>
     <a href="https://github.com/SamChowRock/rx-practice">${githubMark}GitHub 仓库</a>
     <label class="theme-control" hidden>${icon('theme')}
@@ -177,13 +176,6 @@ function gameCard(id, level, name, guide, play, topics, guideLabel = '阅读教�
     <ul aria-label="《${name}》教程目录">${items}</ul></section>`;
 }
 const intro = load(md.render(await readFile(path.join(root,'README.md'),'utf8')), {}, false);
-const practiceTitle = '进游戏前的 RxJS 正文练习';
-const practiceList = intro('h2').filter((_, el) => intro(el).text() === practiceTitle).next('ul');
-if (!practiceList.find('a').length) throw new Error('首页缺少正文练习目录');
-practiceList.find('a').each((_, el) => {
-  const link = intro(el);
-  link.attr('href', link.attr('href').replace(/\.md(?=#)/, '.html'));
-});
 const groups = [
   ['走进实时控制台',1], ['观察一次执行',3], ['时间与在途工作',3], ['多个参与者',3], ['真实线路与测试',4],
   ['事故回放与独立排错',3], ['结业与独立练习',2], ['强化篇 · 构建归档阅读器',3],
@@ -201,12 +193,11 @@ await writePage('index.html', siteTitle, `<main class="contents">
   <header class="overview"><div class="overview-copy"><h1>${escape(siteTitle)}</h1>
   <p>${escape(intro('p').first().text())}</p><a class="start" href="book/00.html">从第 0 章开始 →</a></div>
   <div class="overview-index"><strong>本页索引</strong><a href="#chapters">课程正文<span>↘</span></a>
-  <a href="#practice">进游戏前的正文练习<span>↘</span></a><a href="#stars">入门实战 · 接星星<span>↘</span></a>
+  <a href="#stars">入门实战 · 接星星<span>↘</span></a>
   <a href="#harbor">进阶实战 · 从零搭建雾港引航<span>↘</span></a><a href="#references">索引与配套资料<span>↘</span></a></div></header>
   <details class="intro"><summary>第一次跟做？查看运行方式</summary><p>使用 Node.js 24，在项目根目录运行
   <code>npm ci</code> 和 <code>npm run lab -- 01</code>。<a href="guide.html">完整阅读指南</a></p></details>
-  <h2 id="chapters">课程正文</h2>${outline}
-  <h2 id="practice">${escape(practiceTitle)}</h2>${intro.html(practiceList.addClass('practice-links'))}
+  <h2 id="chapters"><span id="practice">课程正文</span></h2>${outline}
   <h2 id="game">游戏实战</h2>
   ${gameCard('stars', '入门实战', '接星星', 'game/index.html#接星星', 'game/play.html',
       lessons.map(file => ({ title: titles.get(file), href: htmlPath(file) })))}
