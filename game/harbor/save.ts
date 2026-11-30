@@ -1,5 +1,5 @@
 import { fish, stages, type Skill } from './campaign.ts';
-import { initial, type State } from './game.ts';
+import { awardSkills, initial, type State } from './game.ts';
 
 export type Logbook = { version:1; best: (number|null)[]; voyage: State };
 export function newLogbook(): Logbook {
@@ -26,7 +26,9 @@ export function readLogbook(raw:string|null): Logbook {
       || ![s.elapsed,s.turn.at,s.turn.position,s.turn.velocity,s.readyAt.breaker,s.readyAt.sailfish,s.boostUntil,s.score].every(finite)
       || s.elapsed<0 || s.elapsed>45000 || typeof s.message!=='string') return newLogbook();
     // 短暂的鱼群动画可在读档时结束，已生效的清礁、航速及冷却保存在航程中。
-    return {...data,voyage:{...s,last:0,cast:null,phase:s.phase==='sailing'?'paused':s.phase,
+    // 旧版通关分数也证明该次航程已完成本关最低交接人数。
+    const previousDeliveries = Math.max(...data.best.map((score,i)=>score===null ? 0 : stages[i].goal));
+    return {...data,voyage:{...awardSkills(s,previousDeliveries),last:0,cast:null,phase:s.phase==='sailing'?'paused':s.phase,
       flashAt:finite(s.flashAt)?s.flashAt:-Infinity, feedbackAt:finite(s.feedbackAt)?s.feedbackAt:-Infinity}};
   } catch { return newLogbook(); }
 }

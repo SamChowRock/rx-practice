@@ -1,7 +1,7 @@
-import { comboSkills, fish, stages, type Skill } from './campaign.ts';
+import { comboSkills, fish, skillIds, stages, type Skill } from './campaign.ts';
 import { newLogbook, readLogbook, recordVoyage } from './save.ts';
 import { filter, map, merge, share, tap, Subject, animationFrames, fromEvent } from 'rxjs';
-import { inLane, damage, useSkill, type SkillCommand, laneNames, gates, initial, offset, voyageStates, voyages, type Lane, type Mode, type State } from './game.ts';
+import { inLane, damage, achievementCount, type SkillCommand, laneNames, gates, initial, offset, voyageStates, voyages, type Lane, type Mode, type State } from './game.ts';
 import { chart } from './chart.ts';
 
 function el<T extends HTMLElement>(id: string) { return document.getElementById(id) as T; }
@@ -31,15 +31,12 @@ type PlayerCommand = SkillCommand & { source: '按钮' | '按键序列' };
 const commands = new Subject<PlayerCommand>();
 let pending: PlayerCommand | undefined;
 function traceSkill(s:State, cmd:PlayerCommand) {
-  let outcome = '已经学会';
-  if (cmd.type==='cast') {
-    if (!s.learned.includes(cmd.skill)) outcome='尚未学习';
-    else if (s.cast?.skill===cmd.skill && s.cast!==state.cast) outcome=cmd.skill==='breaker'?'清除一处暗礁':'开始双倍航速';
-    else outcome=s.phase!=='sailing'?'航程已结束':s.readyAt[cmd.skill]>s.elapsed?'技能冷却中':'前方已无暗礁';
-  }
+  let outcome: string;
+  if (!s.learned.includes(cmd.skill)) outcome='成就未达成';
+  else if (s.cast?.skill===cmd.skill && s.cast!==state.cast) outcome=cmd.skill==='breaker'?'清除一处暗礁':'开始双倍航速';
+  else outcome=s.phase!=='sailing'?'航程已结束':s.readyAt[cmd.skill]>s.elapsed?'技能冷却中':'前方已无暗礁';
   write('trace',cmd.source+' → '+cmd.type+'('+cmd.skill+') → '+outcome);
 }
-const skillIds: Skill[] = ['breaker','sailfish'];
 const stageMenu = el<HTMLSelectElement>('stage');
 stages.forEach((stage,i)=>stageMenu.add(new Option((i+1)+' · '+stage.name,String(i+1))));
 function storeVoyage() {
@@ -61,7 +58,11 @@ function render(s:State) {
     best[s.mode]=s.score;try{localStorage.setItem('rx-harbor-'+s.mode,String(s.score));}catch { /* Keep this session's record. */ }
   }
   if (pending) { traceSkill(s,pending); pending=undefined; }
-  else if (s.level!==state.level || (s.elapsed===0 && s.phase!==state.phase)) write('trace','等待学习或释放技能');
+  else if (s.level!==state.level || (s.elapsed===0 && s.phase!==state.phase)) write('trace','等待成就或召唤指令');
+  if (s.mode==='rescue' && s.learned.length>state.learned.length && state.mode==='rescue') {
+    const earned=s.learned.filter(id=>!state.learned.includes(id));
+    write('trace',earned.map(id=>fish[id].achievement+' → 自动获得'+fish[id].name).join('，'));
+  }
   const prev = state;
   state=s;draw(s);
   if (s.mode==='rescue' && (s.phase!==prev.phase || s.level!==prev.level || s.learned!==prev.learned
@@ -82,10 +83,11 @@ function render(s:State) {
     write('saved',storageAvailable ? '已通关 '+clearedCount+'/10　·　本关最高 '+(book.best[s.level-1] ?? '—') : '浏览器存储不可用，本次航程仅在当前页面保留');
     for (const id of skillIds) {
       const def=fish[id], button=el<HTMLButtonElement>(id);
-      const learned=s.learned.includes(id), locked=!learned && s.level<def.level;
+      const unlocked=s.learned.includes(id);
       const wait=Math.max(0,Math.ceil((s.readyAt[id]-s.elapsed)/1000));
-      button.disabled=locked || (learned ? s.phase!=='sailing' || wait>0 : s.phase==='paused');
-      write(id,locked ? '第 '+def.level+' 关解锁' : !learned ? '学习'+def.name : wait ? '冷却 '+wait : '召唤'+def.name);
+      button.disabled=!unlocked || s.phase!=='sailing' || wait>0;
+      write(id+'-progress',def.achievement+' · '+(unlocked?'技能已获得':def.requirement+' '+achievementCount(s,id)+'/'+def.goal+' 人'));
+      write(id,!unlocked ? '成就未达成' : wait ? '冷却 '+wait : '召唤'+def.name);
     }
     write('rescueCount','在船 '+s.aboard+'/2　·　已交接 '+s.delivered+' 人');
     const event = stage.route.find((_,i)=>i>=s.nextEncounter && !s.cleared.includes(i));
@@ -160,11 +162,7 @@ fromEvent(canvas,'click').subscribe(()=>{if(state.phase==='sailing')flash$.next(
 fromEvent(mode,'change').subscribe(()=>render(mode.value==='rescue'?book.voyage:initial(mode.value as Mode)));
 fromEvent(stageMenu,'change').subscribe(()=>{render(restartStage(Number(stageMenu.value)));storeVoyage();});
 for (const skill of skillIds) {
-  fromEvent(el(skill),'click').subscribe(()=>{
-    const command:PlayerCommand={type:state.learned.includes(skill)?'cast':'learn',skill,source:'按钮'};
-    if (state.phase==='sailing') commands.next(command);
-    else if (command.type==='learn') { pending=command; render(useSkill(state,command)); }
-  });
+  fromEvent(el(skill),'click').subscribe(()=>commands.next({type:'cast',skill,source:'按钮'}));
 }
 fromEvent(window,'pagehide').subscribe(storeVoyage);
 keys$.subscribe(e=>{

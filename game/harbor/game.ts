@@ -1,4 +1,4 @@
-import { stages, fish, type Encounter, type Lane, type Skill } from './campaign.ts';
+import { stages, fish, skillIds, type Encounter, type Lane, type Skill } from './campaign.ts';
 import { NEVER, concat, defer, distinctUntilChanged, map, merge, of, scan, startWith, switchMap, takeWhile } from 'rxjs';
 import type { Observable } from 'rxjs';
 
@@ -23,7 +23,7 @@ export type State = {
   cast: { skill: Skill; at: number; target: number } | null;
   score: number; message: string; flashAt: number; feedbackAt: number;
 };
-export type SkillCommand = { type:'learn' | 'cast'; skill:Skill };
+export type SkillCommand = { type:'cast'; skill:Skill };
 type Action = (SkillCommand & { now:number }) | { type: 'resume' | 'pause' | 'frame' | 'flash'; now: number } | { type: 'helm'; lane: Lane; now: number };
 
 export function initial(mode: Mode, level = 1, learned: Skill[] = []): State {
@@ -52,12 +52,23 @@ export function offset(s: State) {
   const gate = gates[s.marks.length];
   return gate === undefined ? Infinity : s.elapsed - gate * voyages[s.mode].duration;
 }
+export function achievementCount(s: State, skill: Skill) {
+  return skill === 'breaker' ? s.aboard + s.delivered : s.delivered;
+}
+
+export function awardSkills(s: State, previousDeliveries = 0): State {
+  if (s.mode !== 'rescue') return s;
+  const earned = skillIds.filter(skill => !s.learned.includes(skill)
+    && Math.max(previousDeliveries, achievementCount(s,skill)) >= fish[skill].goal);
+  return earned.length ? { ...s, learned: [...s.learned,...earned] } : s;
+}
+
 function mark(s: State, result: Mark, message: string): State {
   const marks = [...s.marks, result];
   const lost = s.groundings + marks.filter(m => m === 'miss').length >= 3;
   const landed = result === 'miss' ? 0 : s.aboard;
-  return { ...s, marks, aboard: s.aboard - landed, delivered: s.delivered + landed, phase: lost ? 'lost' : s.phase,
-    score: s.score + landed * 200 + (result === 'perfect' ? 150 : result === 'lit' ? 100 : 0), message: landed ? message + ' · 交接 ' + landed + ' 人' : message, feedbackAt: s.elapsed };
+  return awardSkills({ ...s, marks, aboard: s.aboard - landed, delivered: s.delivered + landed, phase: lost ? 'lost' : s.phase,
+    score: s.score + landed * 200 + (result === 'perfect' ? 150 : result === 'lit' ? 100 : 0), message: landed ? message + ' · 交接 ' + landed + ' 人' : message, feedbackAt: s.elapsed });
 }
 
 // 每次向前推进时依次结算经过的位置。低帧率下也不能跳过暗礁或重复接人。
@@ -66,18 +77,16 @@ function crossEncounter(s: State, event: Encounter): State {
   if (s.cleared.includes(s.nextEncounter) || !inLane(s, event.lane, event.at * voyages[s.mode].duration)) return next;
   if (event.kind === 'raft') {
     const full = s.aboard === 2;
-    return { ...next, aboard: full ? 2 : s.aboard + 1, feedbackAt: s.elapsed,
-      message: full ? '救援舱已满' : '接到一人 · 回中线点灯交接' };
+    return awardSkills({ ...next, aboard: full ? 2 : s.aboard + 1, feedbackAt: s.elapsed,
+      message: full ? '救援舱已满' : '接到一人 · 回中线点灯交接' });
   }
   return { ...next, groundings: s.groundings + 1, feedbackAt: s.elapsed,
     phase: damage(s) >= 2 ? 'lost' : 'sailing', message: '触礁 · 船损 +1' };
 }
 
 export function useSkill(s: State, command: SkillCommand): State {
-  const { skill, type } = command;
-  if (s.mode !== 'rescue' || (type==='learn' && s.level < fish[skill].level)) return s;
-  if (type === 'learn') return s.learned.includes(skill) ? s : { ...s, learned:[...s.learned,skill] };
-  if (s.phase !== 'sailing' || !s.learned.includes(skill) || s.elapsed < s.readyAt[skill]) return s;
+  const { skill } = command;
+  if (s.mode !== 'rescue' || s.phase !== 'sailing' || !s.learned.includes(skill) || s.elapsed < s.readyAt[skill]) return s;
   const route = stages[s.level-1].route;
   const target = skill === 'breaker'
     ? route.findIndex((event,i)=>i>=s.nextEncounter && event.kind==='reef' && !s.cleared.includes(i)) : -1;
@@ -110,7 +119,7 @@ export function advance(state: State, action: Action): State {
   if (s.phase === 'lost') return s;
   if (elapsed >= rules.duration) return { ...s, phase: 'arrived', message: '邮船已靠岸' };
   if (action.type === 'pause') return { ...s, phase: 'paused' };
-  if (action.type === 'learn' || action.type === 'cast') return useSkill(s,action);
+  if (action.type === 'cast') return useSkill(s,action);
   if (action.type === 'helm') {
     if (s.mode !== 'rescue' || action.lane === s.lane) return s;
     return { ...s, lane: action.lane, turn: { at: elapsed, ...steering(s) } };

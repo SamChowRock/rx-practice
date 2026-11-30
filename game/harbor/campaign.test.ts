@@ -25,12 +25,9 @@ test('十条航线都可逐关交接通关，日志保留每关的成绩',()=>{
   assert.equal(book.best.filter(n=>n!==null).length,10);
 });
 
-test('技能必须先学，不能越级；清礁只生效一次，加速跨过结束点按两段计时',()=>{
+test('清礁受冷却限制，加速跨过结束点按两段计时',()=>{
   const base=initial('rescue');
-  assert.deepEqual(useSkill(base,{type:'learn',skill:'sailfish'}).learned,[]);
-  let s=advance(initial('rescue',2),{type:'resume',now:0});
-  assert.equal(useSkill(s,{type:'cast',skill:'breaker'}),s);
-  for (const skill of ['breaker','sailfish'] as const) s=useSkill(s,{type:'learn',skill});
+  let s=advance(initial('rescue',2,['breaker','sailfish']),{type:'resume',now:0});
   s=advance(s,{type:'cast',skill:'breaker',now:100});
   s=advance(s,{type:'cast',skill:'breaker',now:200});
   assert.deepEqual(s.cleared,[1]);
@@ -63,4 +60,31 @@ test('手挫要连续且限时，暂停前的半招不会传给恢复后的航�
   press('ArrowDown',1300);toggles.next();toggles.next();
   press('ArrowRight',1350);press('KeyA',1400);
   assert.deepEqual(seen.cleared,[]);run.unsubscribe();
+});
+
+test('首次接人和单航交接三人分别自动授予技能',()=>{
+  let s=advance(initial('rescue'),{type:'resume',now:0});
+  assert.equal(useSkill(s,{type:'cast',skill:'breaker'}),s);
+  for (const [pickup,gate,lane] of [[3375,6750,-1],[11475,14400,1],[17550,22500,-1]] as const) {
+    s=advance(s,{type:'helm',lane,now:pickup-1000});
+    s=advance(s,{type:'frame',now:pickup});
+    assert.deepEqual(s.learned,['breaker']);
+    assert.equal(useSkill(s,{type:'cast',skill:'sailfish'}),s);
+    s=advance(s,{type:'helm',lane:0,now:gate-1000});
+    s=advance(s,{type:'flash',now:gate});
+    assert.deepEqual(s.learned,s.delivered===3?['breaker','sailfish']:['breaker']);
+  }
+  assert.equal(useSkill(s,{type:'cast',skill:'sailfish'}).cast?.skill,'sailfish');
+  assert.deepEqual(s.learned,readLogbook(JSON.stringify(recordVoyage(newLogbook(),s))).voyage.learned);
+});
+
+test('旧航海日志保留已有技能，并按当前航程或历史通关记录补发成就',()=>{
+  const book=newLogbook();
+  book.voyage.learned=['sailfish'];
+  const read=()=>readLogbook(JSON.stringify(book)).voyage.learned;
+  assert.deepEqual(read(),['sailfish']);
+  book.voyage.aboard=1;book.voyage.learned=[];
+  assert.deepEqual(read(),['breaker']);
+  book.voyage=initial('rescue',2);book.best[0]=1000;
+  assert.deepEqual(read(),['breaker','sailfish']);
 });

@@ -59,8 +59,8 @@ ol{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:
 <div class="shortcuts" id="keys">空格 点灯　·　P 暂停</div></section>
 <section class="campaign" id="campaign" aria-label="航海日志与技能">
 <div><label>救援关卡 <select id="stage"></select></label><small id="saved"></small><p>本关研习 · <span id="lesson"></span></p></div>
-<div><h2>锤头鲨 <kbd>↓ → A</kbd></h2><p>击碎前方最近一处暗礁。</p><button id="breaker">学习锤头鲨</button></div>
-<div><h2>旗鱼 <kbd>← → A</kbd></h2><p>领航冲刺，短时间内航速翻倍。</p><button id="sailfish">学习旗鱼</button></div>
-<small>依次按键，首尾间隔不超过 0.8 秒。也可点击已学技能释放。</small><details><summary>观察技能事件流</summary><p id="trace">等待学习或释放技能</p></details></section>
+<div><h2>锤头鲨 <kbd>↓ → A</kbd></h2><p>击碎前方最近一处暗礁。</p><small role="status" id="breaker-progress"></small><button id="breaker" disabled>成就未达成</button></div>
+<div><h2>旗鱼 <kbd>← → A</kbd></h2><p>领航冲刺，短时间内航速翻倍。</p><small role="status" id="sailfish-progress"></small><button id="sailfish" disabled>成就未达成</button></div>
+<small>依次按键，首尾间隔不超过 0.8 秒。也可点击已获得的技能释放。</small><details><summary>观察技能事件流</summary><p id="trace">等待成就或召唤指令</p></details></section>
 </div><section class="log" aria-label="航标记录"><div class="loghead"><h2>航标记录</h2><span id="record">本港最高 0 分</span></div><ol id="log"></ol></section>
 </main><script>/* GAME_SCRIPT */</script></body></html>

@@ -3,9 +3,10 @@ import { filter, map, scan, type Observable } from 'rxjs';
 export type Lane = -1 | 0 | 1;
 export type Encounter = { at: number; lane: Lane; kind: 'raft' | 'reef' };
 export type Skill = 'breaker' | 'sailfish';
+export const skillIds: readonly Skill[] = ['breaker', 'sailfish'];
 export const fish = {
-  breaker: { name: '锤头鲨', keys: '↓ → A', level: 1, cooldown: 10000 },
-  sailfish: { name: '旗鱼', keys: '← → A', level: 2, cooldown: 8000 },
+  breaker: { name: '锤头鲨', keys: '↓ → A', achievement: '首次救援', requirement: '接起遇险船员', goal: 1, cooldown: 10000 },
+  sailfish: { name: '旗鱼', keys: '← → A', achievement: '救援接力', requirement: '单次航程交接船员', goal: 3, cooldown: 8000 },
 } as const;
 
 // 航程百分比。救生圈与侧礁的负号表示左舷，正号表示右舷。
