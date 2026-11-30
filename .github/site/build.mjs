@@ -75,6 +75,7 @@ async function writePage(dest, title, content) {
   const nav = `<nav aria-label="阅读导航"><div class="bar">
     <a class="brand" href="${base}/index.html">${escape(siteTitle)}</a>
     <a href="${base}/index.html#chapters">${icon('contents')}全书目录</a>
+    <a href="${base}/index.html#practice">正文练习</a>
     <a href="${base}/index.html#game">${icon('settings')}游戏实战</a>
     <a href="https://github.com/SamChowRock/rx-practice">${githubMark}GitHub 仓库</a>
     <label class="theme-control" hidden>${icon('theme')}
@@ -100,9 +101,10 @@ const harborTopics = courseHeading.nextUntil('h2,h3').filter('table').find('tbod
   const link = gameGuide(row).find('td').first().find('a');
   const title = link.text();
   if (link.length !== 1 || !title.startsWith((i + 1) + ' · ')) throw new Error('雾港课程表缺少顺序或章节链接：' + title);
-  const file = path.join('game', link.attr('href'));
+  const [pathname, fragment] = link.attr('href').split('#');
+  const file = path.join('game', pathname);
   if (!files.includes(file)) throw new Error('找不到雾港章节：' + file);
-  return { file, title, href: htmlPath(file) };
+  return { file, title, href: htmlPath(file) + (fragment ? '#' + fragment : '') };
 });
 if (!harborTopics.length) throw new Error('未找到雾港实现课目录');
 const readingOrder = [...chapters, 'game/README.md', ...lessons, ...harborTopics.map(topic => topic.file)];
@@ -165,16 +167,23 @@ function section(title, entries) {
   }).join('');
   return '<section class="part"><h3>' + title + '</h3><div class="chapter-list">' + rows + '</div></section>';
 }
-function gameCard(level, name, guide, play, topics, guideLabel = '阅读教程') {
+function gameCard(id, level, name, guide, play, topics, guideLabel = '阅读教程') {
   const items = topics.map(({title, href}) =>
     `<li><a href="${escape(href)}">${escape(title)}</a></li>`).join('');
-  return `<section class="game-card">
+  return `<section class="game-card" id="${escape(id)}">
     <h3>${escape(level)} · ${escape(name)}</h3>
     <div class="game-actions"><a class="start" aria-label="阅读《${name}》教程" href="${guide}">${escape(guideLabel)}</a>
     <a aria-label="试玩《${name}》" href="${play}">试玩游戏 →</a></div>
     <ul aria-label="《${name}》教程目录">${items}</ul></section>`;
 }
 const intro = load(md.render(await readFile(path.join(root,'README.md'),'utf8')), {}, false);
+const practiceTitle = '进游戏前的 RxJS 正文练习';
+const practiceList = intro('h2').filter((_, el) => intro(el).text() === practiceTitle).next('ul');
+if (!practiceList.find('a').length) throw new Error('首页缺少正文练习目录');
+practiceList.find('a').each((_, el) => {
+  const link = intro(el);
+  link.attr('href', link.attr('href').replace(/\.md(?=#)/, '.html'));
+});
 const groups = [
   ['走进实时控制台',1], ['观察一次执行',3], ['时间与在途工作',3], ['多个参与者',3], ['真实线路与测试',4],
   ['事故回放与独立排错',3], ['结业与独立练习',2], ['强化篇 · 构建归档阅读器',3],
@@ -192,14 +201,16 @@ await writePage('index.html', siteTitle, `<main class="contents">
   <header class="overview"><div class="overview-copy"><h1>${escape(siteTitle)}</h1>
   <p>${escape(intro('p').first().text())}</p><a class="start" href="book/00.html">从第 0 章开始 →</a></div>
   <div class="overview-index"><strong>本页索引</strong><a href="#chapters">课程正文<span>↘</span></a>
-  <a href="#game">游戏实战<span>↘</span></a><a href="#references">索引与配套资料<span>↘</span></a></div></header>
+  <a href="#practice">进游戏前的正文练习<span>↘</span></a><a href="#stars">入门实战 · 接星星<span>↘</span></a>
+  <a href="#harbor">进阶实战 · 从零搭建雾港引航<span>↘</span></a><a href="#references">索引与配套资料<span>↘</span></a></div></header>
   <details class="intro"><summary>第一次跟做？查看运行方式</summary><p>使用 Node.js 24，在项目根目录运行
   <code>npm ci</code> 和 <code>npm run lab -- 01</code>。<a href="guide.html">完整阅读指南</a></p></details>
   <h2 id="chapters">课程正文</h2>${outline}
+  <h2 id="practice">${escape(practiceTitle)}</h2>${intro.html(practiceList.addClass('practice-links'))}
   <h2 id="game">游戏实战</h2>
-  ${gameCard('入门实战', '接星星', 'game/index.html#接星星', 'game/play.html',
+  ${gameCard('stars', '入门实战', '接星星', 'game/index.html#接星星', 'game/play.html',
       lessons.map(file => ({ title: titles.get(file), href: htmlPath(file) })))}
-  ${gameCard('进阶实战', '雾港引航', harborTopics[0].href, 'game/harbor/play.html', harborTopics, '开始七节实现课')}
+  ${gameCard('harbor', '进阶实战', '雾港引航', harborTopics[0].href, 'game/harbor/play.html', harborTopics, '从空目录开始搭建')}
   <h2 id="references">索引与配套资料</h2>${section('学习参考', references)}</main>`);
 for (const game of ['game/play.html', 'game/harbor/play.html']) await save(game, await readFile(path.join(root, game)));
 await save('assets/book.css', bookCss);
