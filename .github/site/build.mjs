@@ -162,11 +162,11 @@ function section(title, entries) {
   }).join('');
   return '<section class="part"><h3>' + title + '</h3><div class="chapter-list">' + rows + '</div></section>';
 }
-function gameCard(name, guide, play, topics, guideLabel = '阅读教程') {
+function gameCard(level, name, guide, play, topics, guideLabel = '阅读教程') {
   const items = topics.map(({title, href}) =>
     `<li><a href="${escape(href)}">${escape(title)}</a></li>`).join('');
   return `<section class="game-card">
-    <h3>${escape(name)}</h3>
+    <h3>${escape(level)} · ${escape(name)}</h3>
     <div class="game-actions"><a class="start" aria-label="阅读《${name}》教程" href="${guide}">${escape(guideLabel)}</a>
     <a aria-label="试玩《${name}》" href="${play}">试玩游戏 →</a></div>
     <ul aria-label="《${name}》教程目录">${items}</ul></section>`;
@@ -195,9 +195,9 @@ await writePage('index.html', siteTitle, `<main class="contents">
   <h2 id="chapters">课程正文</h2>${outline}
   <h2 id="game">游戏实战</h2>
   <div class="game-guides">
-    ${gameCard('接星星', 'game/index.html#接星星', 'game/play.html',
+    ${gameCard('入门实战', '接星星', 'game/index.html#接星星', 'game/play.html',
       lessons.map(file => ({ title: titles.get(file), href: htmlPath(file) })))}
-    ${gameCard('雾港引航', harborTopics[0].href, 'game/harbor/play.html', harborTopics, '开始七节实现课')}
+    ${gameCard('进阶实战', '雾港引航', harborTopics[0].href, 'game/harbor/play.html', harborTopics, '开始七节实现课')}
   </div>
   <h2 id="references">索引与配套资料</h2>${section('学习参考', references)}</main>`);
 for (const game of ['game/play.html', 'game/harbor/play.html']) await save(game, await readFile(path.join(root, game)));
