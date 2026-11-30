@@ -91,10 +91,20 @@ async function writePage(dest, title, content) {
 
 const chapters = files.filter(file => /^book\/\d{2}\.md$/.test(file)).sort();
 const lessons = files.filter(file => /^game\/\d{2}-.+\.md$/.test(file)).sort();
-const readingOrder = [...chapters, 'game/README.md', ...lessons];
+const gameGuide = load(md.render(await readFile(path.join(root, 'game/README.md'), 'utf8')), {}, false);
+const courseHeading = gameGuide('h3').filter((_, el) => gameGuide(el).text() === '按一局游戏读实现');
+const harborTopics = courseHeading.nextUntil('h2,h3').filter('table').find('tbody tr').toArray().map((row, i) => {
+  const link = gameGuide(row).find('td').first().find('a');
+  const title = link.text();
+  if (link.length !== 1 || !title.startsWith((i + 1) + ' · ')) throw new Error('雾港课程表缺少顺序或章节链接：' + title);
+  const file = path.join('game', link.attr('href'));
+  if (!files.includes(file)) throw new Error('找不到雾港章节：' + file);
+  return { file, title, href: htmlPath(file) };
+});
+if (!harborTopics.length) throw new Error('未找到雾港实现课目录');
+const readingOrder = [...chapters, 'game/README.md', ...lessons, ...harborTopics.map(topic => topic.file)];
 const titles = new Map();
 const sources = new Set();
-let harborTopics;
 for (const file of files.filter(name => name.endsWith('.md'))) {
   const markdown = await readFile(path.join(root, file), 'utf8');
   const $ = load(md.render(markdown), {}, false);
@@ -103,11 +113,6 @@ for (const file of files.filter(name => name.endsWith('.md'))) {
   const title = $('h1').first().text();
   titles.set(file, title);
   const dest = htmlPath(file);
-  if (file === 'game/README.md') {
-    harborTopics = $('#雾港引航').nextUntil('h2').filter('h3').toArray().map(el => ({
-      title: $(el).text(), href: dest + '#' + $(el).attr('id'),
-    }));
-  }
   $('a[href]').each((_, el) => {
     const href = $(el).attr('href');
     if (/^(?:[a-z][\w+.-]*:|\/\/)/i.test(href)) return;
@@ -157,12 +162,12 @@ function section(title, entries) {
   }).join('');
   return '<section class="part"><h3>' + title + '</h3><div class="chapter-list">' + rows + '</div></section>';
 }
-function gameCard(name, guide, play, topics) {
+function gameCard(name, guide, play, topics, guideLabel = '阅读教程') {
   const items = topics.map(({title, href}) =>
     `<li><a href="${escape(href)}">${escape(title)}</a></li>`).join('');
   return `<section class="game-card">
     <h3>${escape(name)}</h3>
-    <div class="game-actions"><a class="start" aria-label="阅读《${name}》教程" href="${guide}">阅读教程</a>
+    <div class="game-actions"><a class="start" aria-label="阅读《${name}》教程" href="${guide}">${escape(guideLabel)}</a>
     <a aria-label="试玩《${name}》" href="${play}">试玩游戏 →</a></div>
     <ul aria-label="《${name}》教程目录">${items}</ul></section>`;
 }
@@ -192,7 +197,7 @@ await writePage('index.html', siteTitle, `<main class="contents">
   <div class="game-guides">
     ${gameCard('接星星', 'game/index.html#接星星', 'game/play.html',
       lessons.map(file => ({ title: titles.get(file), href: htmlPath(file) })))}
-    ${gameCard('雾港引航', 'game/index.html#雾港引航', 'game/harbor/play.html', harborTopics)}
+    ${gameCard('雾港引航', harborTopics[0].href, 'game/harbor/play.html', harborTopics, '开始七节实现课')}
   </div>
   <h2 id="references">索引与配套资料</h2>${section('学习参考', references)}</main>`);
 for (const game of ['game/play.html', 'game/harbor/play.html']) await save(game, await readFile(path.join(root, game)));

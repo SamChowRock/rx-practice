@@ -33,8 +33,9 @@ label.field,fieldset legend{display:block;font-size:13px;font-weight:650}select{
 ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px}li{font-size:13px;color:var(--muted)}li .num{margin-right:3px}li[data-mark=miss]{color:#a0462b}li[aria-current=step]{font-weight:700;color:var(--ink)}
 [hidden]{display:none!important}
 @media(max-width:770px){main{width:min(94%,620px);padding-top:16px}.layout{grid-template-columns:1fr;gap:16px}.console{padding:0 3px}.console>*,.stack>*{margin-bottom:10px}figcaption{padding:9px 14px}.foot{padding:7px 14px}.notes .content{grid-template-columns:1fr;gap:12px}.console h2{font-size:24px}.choices span,.helm button{padding:7px}.primary{padding:9px}.console[data-open=true] #settingsTitle{display:none}header{margin-bottom:13px}}
+.course-nav{text-align:right}.course-nav a{display:block;color:var(--ink);font-size:14px;text-underline-offset:3px}
 </style></head><body><main>
-<header><h1>雾港引航</h1><span id="mapTitle">西湾邮埠 → 东港</span></header>
+<header><h1>雾港引航</h1><div class="course-nav"><span id="mapTitle">西湾邮埠 → 东港</span><a href="https://samchowrock.github.io/rx-practice/game/index.html#按一局游戏读实现" target="_blank" rel="noopener">七节实现课 ↗</a></div></header>
 <div class="layout">
 <figure><figcaption><b id="routeTitle"></b><span id="phase">待出港</span></figcaption>
 <div class="map"><canvas id="chart" width="1680" height="920" aria-label="月牙湾航线海图"></canvas><div class="overlay" id="overlay" hidden><strong id="overlayTitle"></strong><span id="overlayText"></span></div></div>
