@@ -1,7 +1,8 @@
+import { waters } from './waters.ts';
 import { comboSkills, fish, skillIds, stages, type Skill } from './campaign.ts';
 import { newLogbook, readLogbook, recordVoyage } from './save.ts';
 import { filter, map, merge, share, tap, Subject, animationFrames, fromEvent } from 'rxjs';
-import { inLane, damage, achievementCount, type SkillCommand, laneNames, gates, initial, offset, voyageStates, voyages, type Lane, type Mode, type State } from './game.ts';
+import { inLane, damage, achievementCount, type SkillCommand, laneNames, gates, initial, offset, voyageStates, voyageRules, difficulties, type Difficulty, type Lane, type Mode, type State } from './game.ts';
 import { chart } from './chart.ts';
 
 function el<T extends HTMLElement>(id: string) { return document.getElementById(id) as T; }
@@ -9,6 +10,8 @@ const mode = el<HTMLSelectElement>('mode'), action = el<HTMLButtonElement>('acti
 const pause = el<HTMLButtonElement>('pause'), restart = el<HTMLButtonElement>('restart');
 const canvas = el<HTMLCanvasElement>('chart'), draw = chart(canvas);
 const start$ = new Subject<Mode | State>(), toggle$ = new Subject<void>(), hide$ = new Subject<void>(), flash$ = new Subject<void>();
+const dock$ = new Subject<void>();
+const difficultyInputs = Array.from(document.querySelectorAll<HTMLInputElement>('input[name=difficulty]'));
 const helm$ = new Subject<Lane>();
 const rudders = [el<HTMLButtonElement>('port'), el<HTMLButtonElement>('mid'), el<HTMLButtonElement>('starboard')];
 const marks = { perfect: '正中', lit: '点亮', miss: '失误' };
@@ -39,8 +42,11 @@ function traceSkill(s:State, cmd:PlayerCommand) {
 }
 const stageMenu = el<HTMLSelectElement>('stage');
 stages.forEach((stage,i)=>stageMenu.add(new Option((i+1)+' · '+stage.name,String(i+1))));
+function unlocked(level:number) {
+  return level===1 || book.best[level-2]!==null;
+}
 function storeVoyage() {
-  if (state.mode!=='rescue') return;
+  if (state.mode!=='rescue' || !unlocked(state.level)) return;
   book = recordVoyage(book,state);
   try { localStorage.setItem(slot,JSON.stringify(book)); }
   catch { storageAvailable=false; write('saved','浏览器存储不可用，本次航程仅在当前页面保留'); }
@@ -49,7 +55,7 @@ function passed(s:State) {
   return s.phase==='arrived' && s.delivered>=stages[s.level-1].goal;
 }
 function restartStage(level:number) {
-  return initial('rescue',level,[...book.voyage.learned]);
+  return initial('rescue',level,[...book.voyage.learned],book.voyage.difficulty);
 }
 function write(id:string,value:string) { const node=el(id);if(node.textContent!==value)node.textContent=value; }
 function render(s:State) {
@@ -65,19 +71,50 @@ function render(s:State) {
   }
   const prev = state;
   state=s;draw(s);
-  if (s.mode==='rescue' && (s.phase!==prev.phase || s.level!==prev.level || s.learned!==prev.learned
+  if (s.mode==='rescue' && (s.phase!==prev.phase || s.level!==prev.level || s.difficulty!==prev.difficulty || s.learned!==prev.learned
     || s.cast!==prev.cast || Math.floor(s.elapsed/500)!==Math.floor(prev.elapsed/500))) storeVoyage();
   const rescue = s.mode === 'rescue';
   el('mission').hidden = !rescue;
   el('campaign').hidden = !rescue;
   const stage = stages[s.level-1];
-  write('brief',rescue ? '沿三条航道接人，回中线点灯交接。抵港前交接至少 '+stage.goal+' 人，累计三次触礁或漏标就会迷航。' : '引导邮船穿过五座航标。船头进绿圈时点灯，失误三次就会迷航。');
+  const v=voyageRules(s), setup=s.phase==='idle';
+  const difficulty=difficulties[s.difficulty];
+  el('setup').hidden=!setup;
+  el('instruments').hidden=!open;
+  el('controls').hidden=!open;
+  restart.hidden=s.phase!=='paused';
+  pause.hidden=s.phase==='paused';
+  el('skillActions').hidden=!open || !rescue;
+  el('rescueCount').hidden=!rescue || setup;
+  el('lessonPanel').hidden=!rescue;
+  el('saved').hidden=!rescue;
+  el('rescueSetup').hidden=!rescue;
+  el('stats').hidden=setup;
+  el('console').dataset.open=String(open);
+  const map=waters[rescue?s.level-1:0];
+  write('mapTitle',map.ports.join(' → '));
+  const mapLabel=map.ports.join('至')+'航线海图';
+  if (canvas.getAttribute('aria-label')!==mapLabel) canvas.setAttribute('aria-label',mapLabel);
+  write('routeTitle',rescue ? '第 '+s.level+' 关 · '+stage.name : s.mode==='calm'?'缓潮 · 点灯练习':'急潮 · 点灯练习');
+  write('settingsTitle',setup?'出港准备':ended?'航程结束':'引航台');
+  write('routeMeta',rescue ? difficulty.name+'　·　交接目标 '+stage.goal+' 人' : '西湾邮埠 → 东港');
+  write('difficultyHint','全程约 '+v.duration/1000+' 秒 · 点灯前后各 '+v.window/1000+' 秒 · 船损上限 '+v.damageLimit);
+  for (const input of difficultyInputs) {
+    input.disabled=!setup;
+    input.checked=input.value===s.difficulty;
+  }
+  write('brief',rescue ? '沿三条航道接人，回到中线点灯交接。累计 '+v.damageLimit+' 次触礁或漏标会迷航。' : '驶入绿圈时点灯，穿过五座航标抵港。');
   write('keys',rescue ? '← → 换道　·　空格 点灯　·　P 暂停' : '空格 点灯　·　P 暂停');
   write('damageLabel',rescue ? '船损' : '失误次数');
   if (rescue) {
     stageMenu.value=String(s.level);
     stageMenu.disabled=open;
-    for (let i=1;i<stages.length;i++) stageMenu.options[i].disabled=book.best[i-1]===null;
+    if (setup) {
+      stages.forEach((entry,i)=>{
+        const label=(i+1)+' · '+entry.name+(unlocked(i+1)?'':'（预览）');
+        if (stageMenu.options[i].text!==label) stageMenu.options[i].text=label;
+      });
+    }
     write('lesson',stage.topic);
     const clearedCount = book.best.filter(n=>n!==null).length;
     write('saved',storageAvailable ? '已通关 '+clearedCount+'/10　·　本关最高 '+(book.best[s.level-1] ?? '—') : '浏览器存储不可用，本次航程仅在当前页面保留');
@@ -87,23 +124,25 @@ function render(s:State) {
       const wait=Math.max(0,Math.ceil((s.readyAt[id]-s.elapsed)/1000));
       button.disabled=!unlocked || s.phase!=='sailing' || wait>0;
       write(id+'-progress',def.achievement+' · '+(unlocked?'技能已获得':def.requirement+' '+achievementCount(s,id)+'/'+def.goal+' 人'));
-      write(id,!unlocked ? '成就未达成' : wait ? '冷却 '+wait : '召唤'+def.name);
+      write(id,!unlocked ? def.name+' · 未获得' : wait ? def.name+' · '+wait+'s' : '召唤'+def.name);
     }
     write('rescueCount','在船 '+s.aboard+'/2　·　已交接 '+s.delivered+' 人');
     const event = stage.route.find((_,i)=>i>=s.nextEncounter && !s.cleared.includes(i));
-    const remaining = event ? Math.ceil((event.at * voyages.rescue.duration - s.elapsed)/1000) : 0;
-    write('lookout',ended ? '航程结束' : event ? laneNames[event.lane+1]+' · '+(event.kind==='raft'?'救生圈':'暗礁')+'　'+remaining+' 秒后经过' : '前方东港');
+    const remaining = event ? Math.ceil((event.at * v.duration - s.elapsed)/1000) : 0;
+    write('lookout',ended ? '航程结束' : event ? laneNames[event.lane+1]+' · '+(event.kind==='raft'?'救生圈':'暗礁')+'　'+remaining+' 秒后经过' : '前方'+map.ports[1]);
     rudders.forEach((button,i)=>{
       button.disabled = s.phase !== 'sailing';
       const selected=String(s.lane+1===i);
       if (button.getAttribute('aria-pressed')!==selected) button.setAttribute('aria-pressed',selected);
     });
   }
-  write('score',String(s.score));write('misses',damage(s)+'/3');write('phase',phases[s.phase]);
-  write('record','本港最高 '+best[s.mode]+' 分');write('target',s.marks.length<5?'航标 0'+(s.marks.length+1):'东港');
-  write('action',s.phase==='idle'?'启航':ended?(rescue && passed(s) && s.level<stages.length?'进入下一关':rescue?'重玩本关':'再航一程'):s.phase==='paused'?'继续航行':'点灯');
+  write('score',String(s.score));write('misses',damage(s)+'/'+v.damageLimit);write('phase',phases[s.phase]);
+  write('record','本港最高 '+best[s.mode]+' 分');write('target',s.marks.length<5?'航标 0'+(s.marks.length+1):map.ports[1]);
+  const preview=rescue && !unlocked(s.level);
+  action.disabled=preview;
+  write('action',preview?'通关第 '+(s.level-1)+' 关后启航':s.phase==='idle'?'启航':ended?(rescue && passed(s) && s.level<stages.length?'进入下一关':rescue?'重玩本关':'再航一程'):s.phase==='paused'?'继续航行':'点灯');
   write('pause',s.phase==='paused'?'继续':'暂停');pause.disabled=!open;restart.disabled=!open;mode.disabled=open;
-  const v=voyages[s.mode], delta=offset(s);
+  const delta=offset(s);
   el('zone').style.width=(100*v.window/1250)+'%';el('center').style.width=(100*v.perfect/1250)+'%';
   el('needle').style.left=Math.min(100,Math.max(0,50+delta/25))+'%';
   const freshFeedback=s.elapsed-s.feedbackAt<850;
@@ -143,23 +182,34 @@ function resume(){
   if (loadedPause) { loadedPause=false; start$.next(state); }
   else toggle$.next();
 }
+function prepare(level=state.level){
+  dock$.next();
+  loadedPause=false;
+  render(mode.value==='rescue' ? restartStage(level) : initial(mode.value as Mode));
+}
 function primary(){
   if(state.phase==='sailing')flash$.next();
   else if(state.phase==='paused')resume();
-  else start(state.mode==='rescue' && passed(state) ? Math.min(stages.length,state.level+1) : state.level);
+  else if(state.phase==='idle') { if (!action.disabled) start(); }
+  else prepare(state.mode==='rescue' && passed(state) ? Math.min(stages.length,state.level+1) : state.level);
 }
 const keys$=fromEvent<KeyboardEvent>(window,'keydown').pipe(
-  filter(e=>!e.altKey && !e.metaKey && !e.ctrlKey && !(e.target instanceof HTMLSelectElement)), share());
+  filter(e=>!e.altKey && !e.metaKey && !e.ctrlKey && !(e.target instanceof HTMLSelectElement) && !(e.target instanceof HTMLInputElement) && !(e.target instanceof HTMLElement && e.target.closest('summary'))), share());
 const combos$=comboSkills(keys$.pipe(filter(e=>!e.repeat),map(e=>e.code)),()=>performance.now())
   .pipe(map((skill):PlayerCommand=>({type:'cast',skill,source:'按键序列'})));
 const skillInputs$=merge(commands,combos$).pipe(tap(command=>{pending=command;}));
-voyageStates(start$,toggle$,hide$,flash$,animationFrames(),()=>performance.now(),helm$,skillInputs$).subscribe(render);
+voyageStates(start$,toggle$,hide$,flash$,animationFrames(),()=>performance.now(),helm$,skillInputs$,dock$).subscribe(render);
 rudders.forEach((button,i)=>fromEvent(button,'click').subscribe(()=>helm$.next((i-1) as Lane)));
 fromEvent(action,'click').subscribe(primary);
 fromEvent(pause,'click').subscribe(resume);
-fromEvent(restart,'click').subscribe(()=>start());
+fromEvent(restart,'click').subscribe(()=>prepare());
 fromEvent(canvas,'click').subscribe(()=>{if(state.phase==='sailing')flash$.next();});
 fromEvent(mode,'change').subscribe(()=>render(mode.value==='rescue'?book.voyage:initial(mode.value as Mode)));
+for (const input of difficultyInputs) {
+  fromEvent(input,'change').subscribe(()=>{
+    if (state.phase==='idle' && state.mode==='rescue') render({...state,difficulty:input.value as Difficulty});
+  });
+}
 fromEvent(stageMenu,'change').subscribe(()=>{render(restartStage(Number(stageMenu.value)));storeVoyage();});
 for (const skill of skillIds) {
   fromEvent(el(skill),'click').subscribe(()=>commands.next({type:'cast',skill,source:'按钮'}));

@@ -1,38 +1,10 @@
 import { stages, type Skill } from './campaign.ts';
-import { gates, voyages, steering, type State } from './game.ts';
+import { voyageRules, steering, type State } from './game.ts';
 
-type Point = [number, number];
+import { waters, survey, shoreline, type Point } from './waters.ts';
+
 type Pen = CanvasRenderingContext2D;
 const W = 840, H = 460;
-const waypoints: Point[] = [[57,354],[146,346],[222,288],[292,235],[400,246],[477,203],[542,141],[626,144],[716,117],[790,82]];
-function curve(i: number, t: number): Point {
-  const a=waypoints[Math.max(0,i-1)], b=waypoints[i], c=waypoints[i+1], d=waypoints[Math.min(waypoints.length-1,i+2)];
-  function axis(k: number) {
-    return .5*(2*b[k]+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(-a[k]+3*b[k]-3*c[k]+d[k])*t*t*t);
-  }
-  return [axis(0),axis(1)];
-}
-const route: Point[] = [waypoints[0]], lengths = [0];
-for(let i=0;i<waypoints.length-1;i++) for(let n=1;n<=24;n++){
-  const p=curve(i,n/24), last=route[route.length-1];
-  route.push(p); lengths.push(lengths[lengths.length-1]+Math.hypot(p[0]-last[0],p[1]-last[1]));
-}
-const total = lengths[lengths.length-1];
-function position(f: number): Point {
-  const target=Math.min(1,Math.max(0,f))*total;
-  const i=Math.max(1,lengths.findIndex(value=>value>=target));
-  const a=route[i-1], b=route[i], t=(target-lengths[i-1])/(lengths[i]-lengths[i-1]);
-  return [a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])];
-}
-function lanePosition(f: number, lane: number): Point {
-  const [x,y] = position(f);
-  const ahead = position(f + .003), behind = position(f - .003);
-  const angle = Math.atan2(ahead[1] - behind[1], ahead[0] - behind[0]);
-  const taper = Math.min(1, f / .05, (1 - f) / .04);
-  const width = 32 + 6 * Math.sin(4 * Math.PI * f + lane);
-  const shift = lane * width * taper * taper * (3 - 2 * taper);
-  return [x - Math.sin(angle) * shift, y + Math.cos(angle) * shift];
-}
 
 function rescueMarker(c: Pen, x: number, y: number, raft: boolean) {
   if (raft) {
@@ -90,16 +62,7 @@ function lightTower(c:Pen,x:number,y:number) {
   shape(c,[[-9,-54],[0,-61],[9,-54]],'#bd684c');line(c,[[0,-62],[0,-67]],'#e5c58c');
   c.restore();
 }
-function baseChart():HTMLCanvasElement {
-  const canvas=document.createElement('canvas');canvas.width=W*2;canvas.height=H*2;
-  const c=canvas.getContext('2d')!;c.scale(2,2);
-  const sea=c.createLinearGradient(0,0,W,H);sea.addColorStop(0,'#0c303f');sea.addColorStop(.5,'#123e49');sea.addColorStop(1,'#0d3340');c.fillStyle=sea;c.fillRect(0,0,W,H);
-  for(let x=0;x<W;x+=40)line(c,[[x,0],[x,H]],'#8cbdba13');
-  for(let y=0;y<H;y+=40)line(c,[[0,y],[W,y]],'#8cbdba13');
-  let seed=19;const draw=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
-  for(let i=0;i<540;i++){
-    const x=draw()*W,y=draw()*H,l=2+draw()*8;line(c,[[x,y],[x+l*.4,y-1],[x+l,y]],'#89b9b52b',.8);
-  }
+function moonBay(c:Pen) {
   coast(c,[[-50,-30],[264,-30],[241,9],[211,15],[205,30],[176,35],[163,52],[136,57],[128,73],[98,70],[81,84],[52,87],[42,103],[13,101],[-20,121]]);
   coast(c,[[880,-25],[759,-25],[744,0],[752,17],[738,28],[750,40],[776,44],[770,56],[802,62],[804,74],[831,87],[857,81]]);
   coast(c,[[-30,324],[5,327],[16,343],[26,344],[32,357],[48,368],[45,383],[65,392],[63,406],[81,413],[103,442],[122,470],[-30,480]]);
@@ -119,7 +82,59 @@ function baseChart():HTMLCanvasElement {
   label(c,'西湾邮埠',40,324,'#bbd1c4',12);label(c,'月牙灯塔',626,393,'#e2d6ae',12);label(c,'东港',770,109,'#cbd7c7',12);
   c.save();c.translate(61,170);line(c,[[0,24],[0,-22]],'#a0b5a6');line(c,[[-16,0],[16,0]],'#a0b5a6');
   shape(c,[[0,-21],[-4,0],[0,-4]],'#e1c98f');shape(c,[[0,-21],[4,0],[0,-4]],'#659189');label(c,'N',-4,-28,'#dacfaa',11);c.restore();
-  c.save();c.setLineDash([3,5]);line(c,route,'#bdd4bd90',1.6);c.restore();
+}
+function drawIslands(c:Pen,index:number,track:ReturnType<typeof survey>) {
+  const map=waters[index];
+  map.islands.forEach((island,i)=>{
+    coast(c,shoreline(island,index*7+i));
+    const [x,y,rx,ry]=island;
+    if (i===1) lightTower(c,x,y+10);
+    else if (rx>60) {
+      house(c,x-15,y,.85); house(c,x+8,y+6,.65);
+    } else {
+      line(c,[[x-rx*.4,y+ry*.2],[x,y-ry*.3],[x+rx*.35,y]],'#8f9b7c',2);
+    }
+  });
+  for (const end of [0,1] as const) {
+    const [x,y]=track.position(end), inside=track.position(end===0?.025:.975);
+    const angle=Math.atan2(y-inside[1],x-inside[0]);
+    const dx=Math.cos(angle), dy=Math.sin(angle);
+    const landX=x+48*dx, landY=y+48*dy;
+    coast(c,shoreline([landX,landY,28,22],index+end));
+    house(c,landX-8,landY,.72);
+    c.save();c.translate(x,y);c.rotate(angle);
+    c.fillStyle='#b39970';c.fillRect(3,-4,31,8);
+    for(let j=4;j<34;j+=5)line(c,[[j,-4],[j,4]],'#796b55');
+    c.restore();
+    label(c,map.ports[end],Math.max(8,Math.min(W-70,x-18)),y+24,'#eadcb7');
+  }
+}
+function baseChart(index:number,track:ReturnType<typeof survey>,rescue:boolean):HTMLCanvasElement {
+  const canvas=document.createElement('canvas');canvas.width=W*2;canvas.height=H*2;
+  const c=canvas.getContext('2d')!;c.scale(2,2);
+  const sea=c.createLinearGradient(0,0,W,H);waters[index].sea.forEach((color,i)=>sea.addColorStop(i/2,color));c.fillStyle=sea;c.fillRect(0,0,W,H);
+  for(let x=0;x<W;x+=40)line(c,[[x,0],[x,H]],'#8cbdba13');
+  for(let y=0;y<H;y+=40)line(c,[[0,y],[W,y]],'#8cbdba13');
+  let seed=19;const draw=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+  for(let i=0;i<540;i++){
+    const x=draw()*W,y=draw()*H,l=2+draw()*8;line(c,[[x,y],[x+l*.4,y-1],[x+l,y]],'#89b9b52b',.8);
+  }
+  if (index===0) moonBay(c);
+  else drawIslands(c,index,track);
+  const { route,lanePosition }=track;
+  if (rescue) {
+    c.save();c.setLineDash([4,6]);
+    for (const lane of [-1,1]) {
+      line(c,Array.from({length:151},(_,i)=>lanePosition(i/150,lane)),'#add8d577');
+    }
+    c.restore();
+  }
+  c.save();c.setLineDash([3,5]);line(c,route,'#bdd4bdb0',1.6);c.restore();
+  for (const f of [.07,.42,.78]) {
+    const [x,y]=track.position(f), ahead=track.position(f+.004);
+    c.save();c.translate(x,y);c.rotate(Math.atan2(ahead[1]-y,ahead[0]-x));
+    line(c,[[-4,-3],[1,0],[-4,3]],'#d4e4c7',1.6);c.restore();
+  }
   return canvas;
 }
 function companion(c: Pen, kind: Skill, x: number, y: number, angle: number, t: number) {
@@ -143,19 +158,21 @@ function ship(c:Pen,x:number,y:number,angle:number) {
   circle(c,-2,0,1.5,'#fff1be',true);c.restore();
 }
 export function chart(canvas: HTMLCanvasElement) {
-  const base=baseChart(), c=canvas.getContext('2d')!;
+  const c=canvas.getContext('2d')!;
   canvas.width=W*2;canvas.height=H*2;c.scale(2,2);
-  const rescueBase = document.createElement('canvas');
-  rescueBase.width = base.width; rescueBase.height = base.height;
-  const sea = rescueBase.getContext('2d')!;
-  sea.drawImage(base,0,0); sea.scale(2,2); sea.setLineDash([4,6]);
-  for (const lane of [-1,1] as const) {
-    line(sea,Array.from({length:151},(_,i)=>lanePosition(i/150,lane)),'#add8d577');
-  }
+  let atlas: { index:number; rescue:boolean; track:ReturnType<typeof survey>; base:HTMLCanvasElement } | undefined;
   const wake: { time: number; left: Point; right: Point }[] = [];
   return (s:State)=>{
-    c.drawImage(s.mode === 'rescue' ? rescueBase : base,0,0,W,H);
-    const v=voyages[s.mode], f=s.elapsed/v.duration;
+    const rescue=s.mode==='rescue', index=rescue?s.level-1:0;
+    if (!atlas || atlas.index!==index || atlas.rescue!==rescue) {
+      const track=survey(waters[index].waypoints);
+      atlas={index,rescue,track,base:baseChart(index,track,rescue)};
+      wake.length=0;
+    }
+    const {lanePosition,position,total}=atlas.track;
+    const {gates}=waters[index];
+    c.drawImage(atlas.base,0,0,W,H);
+    const v=voyageRules(s), f=s.elapsed/v.duration;
     if (s.mode === 'rescue') {
       const encounters = stages[s.level-1].route;
       for (let i = s.nextEncounter; i < encounters.length; i++) {

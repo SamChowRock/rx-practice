@@ -2,28 +2,32 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Subject, NEVER, of, map } from 'rxjs';
 import { comboSkills, stages, type Lane } from './campaign.ts';
-import { advance, gates, initial, useSkill, voyageStates, type State } from './game.ts';
+import { advance, difficulties, gates, voyageGates, initial, useSkill, voyageStates, type State } from './game.ts';
 import { newLogbook, readLogbook, recordVoyage } from './save.ts';
 
-test('十条航线都可逐关交接通关，日志保留每关的成绩',()=>{
-  let book=newLogbook();
-  for (const [index,stage] of stages.entries()) {
-    let s=advance(initial('rescue',index+1),{type:'resume',now:0});
-    const path=stage.route.map(event=>({at:event.at,signal:false,
-      lane:(event.kind==='raft'?event.lane:event.lane===0?-1:0) as Lane}));
-    path.push(...gates.map(at=>({at,signal:true,lane:0 as Lane})));
-    for (const step of path.sort((a,b)=>a.at-b.at)) {
-      s=advance(s,{type:'helm',lane:step.lane,now:s.last+1});
-      s=advance(s,{type:step.signal?'flash':'frame',now:step.at*45000});
+for (const difficulty of ['easy','normal','hard'] as const) {
+  test(difficulties[difficulty].name+'难度的十条航线都可通关并保存成绩',()=>{
+    const {duration}=difficulties[difficulty];
+    let book=newLogbook();
+    for (const [index,stage] of stages.entries()) {
+      let s=advance(initial('rescue',index+1,[],difficulty),{type:'resume',now:0});
+      const path=stage.route.map(event=>({at:event.at,signal:false,
+        lane:(event.kind==='raft'?event.lane:event.lane===0?-1:0) as Lane}));
+      path.push(...voyageGates(s).map(at=>({at,signal:true,lane:0 as Lane})));
+      for (const step of path.sort((a,b)=>a.at-b.at)) {
+        s=advance(s,{type:'helm',lane:step.lane,now:s.last+1});
+        s=advance(s,{type:step.signal?'flash':'frame',now:step.at*duration});
+      }
+      s=advance(s,{type:'frame',now:duration});
+      assert.equal(s.phase,'arrived',stage.name);
+      assert.ok(s.delivered>=stage.goal,stage.name);
+      book=readLogbook(JSON.stringify(recordVoyage(book,s)));
+      assert.equal(book.best[index],s.score);
+      assert.equal(book.voyage.difficulty,difficulty);
     }
-    s=advance(s,{type:'frame',now:45000});
-    assert.equal(s.phase,'arrived',stage.name);
-    assert.ok(s.delivered>=stage.goal,stage.name);
-    book=readLogbook(JSON.stringify(recordVoyage(book,s)));
-    assert.equal(book.best[index],s.score);
-  }
-  assert.equal(book.best.filter(n=>n!==null).length,10);
-});
+    assert.equal(book.best.filter(n=>n!==null).length,10);
+  });
+}
 
 test('清礁受冷却限制，加速跨过结束点按两段计时',()=>{
   const base=initial('rescue');
@@ -87,4 +91,19 @@ test('旧航海日志保留已有技能，并按当前航程或历史通关记�
   assert.deepEqual(read(),['breaker']);
   book.voyage=initial('rescue',2);book.best[0]=1000;
   assert.deepEqual(read(),['breaker','sailfish']);
+});
+
+test('难度控制点灯窗口与船损上限，旧航海日志按普通难度续玩',()=>{
+  for (const difficulty of ['easy','normal','hard'] as const) {
+    const {duration,damageLimit}=difficulties[difficulty];
+    const start=advance(initial('rescue',1,[],difficulty),{type:'resume',now:0});
+    const early=advance(start,{type:'flash',now:duration*gates[0]-1150});
+    assert.equal(early.marks[0],difficulty==='easy'?'lit':'miss');
+    const ended=advance(start,{type:'frame',now:duration});
+    assert.equal(ended.phase,'lost');
+    assert.equal(ended.groundings+ended.marks.filter(m=>m==='miss').length,damageLimit);
+  }
+  const raw=newLogbook();
+  const legacy=JSON.stringify(raw,(key,value)=>key==='difficulty'?undefined:value);
+  assert.equal(readLogbook(legacy).voyage.difficulty,'normal');
 });

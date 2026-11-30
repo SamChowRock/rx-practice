@@ -1,5 +1,5 @@
 import { fish, stages, type Skill } from './campaign.ts';
-import { awardSkills, initial, type State } from './game.ts';
+import { awardSkills, difficulties, voyageRules, initial, type State } from './game.ts';
 
 export type Logbook = { version:1; best: (number|null)[]; voyage: State };
 export function newLogbook(): Logbook {
@@ -14,7 +14,8 @@ export function readLogbook(raw:string|null): Logbook {
     const data = JSON.parse(raw ?? 'null') as Logbook | null;
     if (!data || data.version!==1 || !Array.isArray(data.best) || data.best.length!==stages.length
       || !data.best.every(n=>n===null || (finite(n)&&n>=0))) return newLogbook();
-    const s = data.voyage;
+    const s = {...data.voyage, difficulty:data.voyage.difficulty ?? 'normal'};
+    if (!Object.hasOwn(difficulties,s.difficulty)) return newLogbook();
     if (s.mode!=='rescue' || !count(s.level-1,stages.length-1)) return newLogbook();
     const route = stages[s.level-1].route;
     if (!['idle','paused','sailing','lost','arrived'].includes(s.phase)
@@ -22,9 +23,9 @@ export function readLogbook(raw:string|null): Logbook {
       || !Array.isArray(s.marks) || s.marks.length>5 || !s.marks.every(m=>['perfect','lit','miss'].includes(m))
       || !Array.isArray(s.cleared) || !s.cleared.every(i=>count(i,route.length-1))
       || !count(s.nextEncounter,route.length) || !count(s.aboard,2) || !count(s.delivered,10)
-      || !count(s.groundings,3) || ![-1,0,1].includes(s.lane)
+      || !count(s.groundings,voyageRules(s).damageLimit) || ![-1,0,1].includes(s.lane)
       || ![s.elapsed,s.turn.at,s.turn.position,s.turn.velocity,s.readyAt.breaker,s.readyAt.sailfish,s.boostUntil,s.score].every(finite)
-      || s.elapsed<0 || s.elapsed>45000 || typeof s.message!=='string') return newLogbook();
+      || s.elapsed<0 || s.elapsed>voyageRules(s).duration || typeof s.message!=='string') return newLogbook();
     // 短暂的鱼群动画可在读档时结束，已生效的清礁、航速及冷却保存在航程中。
     // 旧版通关分数也证明该次航程已完成本关最低交接人数。
     const previousDeliveries = Math.max(...data.best.map((score,i)=>score===null ? 0 : stages[i].goal));
