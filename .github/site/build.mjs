@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -34,6 +35,8 @@ const targets = new Set();
 const links = [];
 
 
+const bookCss = await readFile(path.join(here, 'book.css'));
+const cssVersion = createHash('sha256').update(bookCss).digest('hex').slice(0, 12);
 const githubMark = (await readFile(path.join(here, 'github-mark.svg'), 'utf8')).trim();
 const iconPaths = {
   contents: '<path d="M8 5h12M8 12h12M8 19h12"/><circle cx="4" cy="5" r=".7"/><circle cx="4" cy="12" r=".7"/><circle cx="4" cy="19" r=".7"/>',
@@ -81,7 +84,7 @@ async function writePage(dest, title, content) {
     </label>
   </div></nav>`;
   const body = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' +
-    escape(title) + '</title><script src="' + base + '/assets/theme.js"></script><link rel="stylesheet" href="' + base + '/assets/book.css"></head><body>' +
+    escape(title) + '</title><script src="' + base + '/assets/theme.js"></script><link rel="stylesheet" href="' + base + '/assets/book.css?v=' + cssVersion + '"></head><body>' +
     nav + content + '</body></html>';
   const page = load(body);
   pages.set(dest, new Set(page('[id]').map((_, el) => page(el).attr('id')).get()));
@@ -194,14 +197,13 @@ await writePage('index.html', siteTitle, `<main class="contents">
   <code>npm ci</code> 和 <code>npm run lab -- 01</code>。<a href="guide.html">完整阅读指南</a></p></details>
   <h2 id="chapters">课程正文</h2>${outline}
   <h2 id="game">游戏实战</h2>
-  <div class="game-guides">
-    ${gameCard('入门实战', '接星星', 'game/index.html#接星星', 'game/play.html',
+  ${gameCard('入门实战', '接星星', 'game/index.html#接星星', 'game/play.html',
       lessons.map(file => ({ title: titles.get(file), href: htmlPath(file) })))}
-    ${gameCard('进阶实战', '雾港引航', harborTopics[0].href, 'game/harbor/play.html', harborTopics, '开始七节实现课')}
-  </div>
+  ${gameCard('进阶实战', '雾港引航', harborTopics[0].href, 'game/harbor/play.html', harborTopics, '开始七节实现课')}
   <h2 id="references">索引与配套资料</h2>${section('学习参考', references)}</main>`);
 for (const game of ['game/play.html', 'game/harbor/play.html']) await save(game, await readFile(path.join(root, game)));
-for (const name of ['book.css','theme.js']) await save('assets/' + name, await readFile(path.join(here, name)));
+await save('assets/book.css', bookCss);
+await save('assets/theme.js', await readFile(path.join(here, 'theme.js')));
 
 const errors = [];
 for (const [from, link] of links) {
