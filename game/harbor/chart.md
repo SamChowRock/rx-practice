@@ -67,6 +67,27 @@ export function locate(level, fraction, lane = 0) {
 
 为什么先采样再查距离？设两段水道分别长 10 和 90 像素，走完全程一半应该在第二段内 40 像素处。简单按段号取一半却会停在第一段终点。`survey` 用相邻采样点的直线距离近似曲线弧长，只在加载时计算一次。`locate` 在包围目标距离的两个样本间插值，顺便得到船头方向。Canvas 的 y 轴朝下，所以当船头朝右时，右舷应在画面下方；向下游转弯时，左右舷也跟着旋转。
 
+### 在画船之前，手算一个右转后的右舷点
+
+暂时给 locate 一张只有三点的测量表：A(0,0)、B(30,0)、C(30,40)，累计长度分别为 0、30、70。取进度 0.5，目标距离为 35。它落在 B 到 C 之间，从 B 又走了 5，插值比例为 5/40，中线坐标因此是 (30,5)。这时船头往屏幕下方，右舷应该在屏幕左边 20 像素，答案是 (10,5)。在纸上转一下箭头，再看公式里的负号：angle 为 π/2，减去 20 × sin(angle) 正好让 x 减 20。
+
+可以直接用自己的 chart.js 检查这道题。在 my-harbor 目录运行下面的命令，临时添加的航线只存在于本次 Node 进程。若第一个断言通过、第二个失败，先检查舷侧法向量；若两个都失败，先检查 target 与 blend。这样不必凭一张弯道截图猜是哪一半算错。
+
+```sh
+node --input-type=module - <<'JS'
+import assert from 'node:assert/strict'
+import { maps, locate } from './chart.js'
+const level = maps.push([{x:0,y:0,length:0},{x:30,y:0,length:30},{x:30,y:40,length:70}])-1
+for (const [lane,x] of [[0,30],[1,10],[-1,50]]) {
+  const p = locate(level,.5,lane)
+  assert.ok(Math.abs(p.x-x)<1e-8 && Math.abs(p.y-5)<1e-8)
+  console.log(lane, p.x.toFixed(1), p.y.toFixed(1))
+}
+JS
+```
+
+这项检查从采样完成后开始，因此它能检验距离查询和方向，却不能证明采样曲线穿过设计好的港口。给真实地图另做一个便宜的检查：用 locate 分别取进度 0 和 1、中线 0，核对起讫坐标；若端点没错、拐弯处却有棱角，再回头查 survey 的采样密度。
+
 替换 `view.js`。每一帧先擦去上帧，再画中线、尚未经过的物件和船。过去的灯和救生圈天然落在 `gate` 和 `cursor` 前面。船头局部坐标朝右，先平移到船位再转向，最后恢复画笔坐标，以免下一帧整张海图一起旋转。
 
 ```js
