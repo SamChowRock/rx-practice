@@ -1,0 +1,41 @@
+import { fish, stages, type Skill } from './campaign.ts';
+import { initial, type State } from './game.ts';
+
+export type Logbook = { version:1; best: (number|null)[]; voyage: State };
+export function newLogbook(): Logbook {
+  return { version:1, best:stages.map(()=>null), voyage:initial('rescue') };
+}
+const finite = (value:unknown) => typeof value === 'number' && Number.isFinite(value);
+const count = (n:number, max:number) => Number.isInteger(n) && n>=0 && n<=max;
+
+// 页面关闭时的 performance.now() 只属于旧页面。恢复后由 resume 设置新基准。
+export function readLogbook(raw:string|null): Logbook {
+  try {
+    const data = JSON.parse(raw ?? 'null') as Logbook | null;
+    if (!data || data.version!==1 || !Array.isArray(data.best) || data.best.length!==stages.length
+      || !data.best.every(n=>n===null || (finite(n)&&n>=0))) return newLogbook();
+    const s = data.voyage;
+    if (s.mode!=='rescue' || !count(s.level-1,stages.length-1)) return newLogbook();
+    const route = stages[s.level-1].route;
+    if (!['idle','paused','sailing','lost','arrived'].includes(s.phase)
+      || !Array.isArray(s.learned) || !s.learned.every((k:Skill)=>Object.hasOwn(fish,k))
+      || !Array.isArray(s.marks) || s.marks.length>5 || !s.marks.every(m=>['perfect','lit','miss'].includes(m))
+      || !Array.isArray(s.cleared) || !s.cleared.every(i=>count(i,route.length-1))
+      || !count(s.nextEncounter,route.length) || !count(s.aboard,2) || !count(s.delivered,10)
+      || !count(s.groundings,3) || ![-1,0,1].includes(s.lane)
+      || ![s.elapsed,s.turn.at,s.turn.position,s.turn.velocity,s.readyAt.breaker,s.readyAt.sailfish,s.boostUntil,s.score].every(finite)
+      || s.elapsed<0 || s.elapsed>45000 || typeof s.message!=='string') return newLogbook();
+    // 短暂的鱼群动画可在读档时结束，已生效的清礁、航速及冷却保存在航程中。
+    return {...data,voyage:{...s,last:0,cast:null,phase:s.phase==='sailing'?'paused':s.phase,
+      flashAt:finite(s.flashAt)?s.flashAt:-Infinity, feedbackAt:finite(s.feedbackAt)?s.feedbackAt:-Infinity}};
+  } catch { return newLogbook(); }
+}
+
+export function recordVoyage(book:Logbook,s:State): Logbook {
+  if (s.mode!=='rescue') return book;
+  const best = [...book.best];
+  if (s.phase==='arrived' && s.delivered>=stages[s.level-1].goal) {
+    best[s.level-1] = Math.max(best[s.level-1] ?? 0,s.score);
+  }
+  return {version:1,best,voyage:s};
+}

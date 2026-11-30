@@ -1,12 +1,14 @@
-import { Subject, animationFrames, fromEvent } from 'rxjs';
-import { inLane, damage, encounters, laneNames, gates, initial, offset, voyageStates, voyages, type Lane, type Mode, type State } from './game.ts';
+import { comboSkills, fish, stages, type Skill } from './campaign.ts';
+import { newLogbook, readLogbook, recordVoyage } from './save.ts';
+import { filter, map, merge, share, tap, Subject, animationFrames, fromEvent } from 'rxjs';
+import { inLane, damage, useSkill, type SkillCommand, laneNames, gates, initial, offset, voyageStates, voyages, type Lane, type Mode, type State } from './game.ts';
 import { chart } from './chart.ts';
 
 function el<T extends HTMLElement>(id: string) { return document.getElementById(id) as T; }
 const mode = el<HTMLSelectElement>('mode'), action = el<HTMLButtonElement>('action');
 const pause = el<HTMLButtonElement>('pause'), restart = el<HTMLButtonElement>('restart');
 const canvas = el<HTMLCanvasElement>('chart'), draw = chart(canvas);
-const start$ = new Subject<Mode>(), toggle$ = new Subject<void>(), hide$ = new Subject<void>(), flash$ = new Subject<void>();
+const start$ = new Subject<Mode | State>(), toggle$ = new Subject<void>(), hide$ = new Subject<void>(), flash$ = new Subject<void>();
 const helm$ = new Subject<Lane>();
 const rudders = [el<HTMLButtonElement>('port'), el<HTMLButtonElement>('mid'), el<HTMLButtonElement>('starboard')];
 const marks = { perfect: '正中', lit: '点亮', miss: '失误' };
@@ -19,32 +21,85 @@ const best = { rescue:0, calm:0, swift:0 };
 for(const key of ['rescue','calm','swift'] as const){
   try { best[key] = Math.max(0,Number(localStorage.getItem('rx-harbor-'+key))||0); } catch { /* Offline storage is optional. */ }
 }
-let state = initial('rescue');
+const slot = 'rx-harbor-logbook-v1';
+let book = newLogbook();
+let storageAvailable = true;
+try { book = readLogbook(localStorage.getItem(slot)); } catch { storageAvailable=false; }
+let state = book.voyage;
+let loadedPause = state.phase==='paused';
+type PlayerCommand = SkillCommand & { source: '按钮' | '按键序列' };
+const commands = new Subject<PlayerCommand>();
+let pending: PlayerCommand | undefined;
+function traceSkill(s:State, cmd:PlayerCommand) {
+  let outcome = '已经学会';
+  if (cmd.type==='cast') {
+    if (!s.learned.includes(cmd.skill)) outcome='尚未学习';
+    else if (s.cast?.skill===cmd.skill && s.cast!==state.cast) outcome=cmd.skill==='breaker'?'清除一处暗礁':'开始双倍航速';
+    else outcome=s.phase!=='sailing'?'航程已结束':s.readyAt[cmd.skill]>s.elapsed?'技能冷却中':'前方已无暗礁';
+  }
+  write('trace',cmd.source+' → '+cmd.type+'('+cmd.skill+') → '+outcome);
+}
+const skillIds: Skill[] = ['breaker','sailfish'];
+const stageMenu = el<HTMLSelectElement>('stage');
+stages.forEach((stage,i)=>stageMenu.add(new Option((i+1)+' · '+stage.name,String(i+1))));
+function storeVoyage() {
+  if (state.mode!=='rescue') return;
+  book = recordVoyage(book,state);
+  try { localStorage.setItem(slot,JSON.stringify(book)); }
+  catch { storageAvailable=false; write('saved','浏览器存储不可用，本次航程仅在当前页面保留'); }
+}
+function passed(s:State) {
+  return s.phase==='arrived' && s.delivered>=stages[s.level-1].goal;
+}
+function restartStage(level:number) {
+  return initial('rescue',level,[...book.voyage.learned]);
+}
 function write(id:string,value:string) { const node=el(id);if(node.textContent!==value)node.textContent=value; }
 function render(s:State) {
   const ended = s.phase==='arrived'||s.phase==='lost', open = s.phase==='sailing'||s.phase==='paused';
   if(ended && s.score>best[s.mode]){
     best[s.mode]=s.score;try{localStorage.setItem('rx-harbor-'+s.mode,String(s.score));}catch { /* Keep this session's record. */ }
   }
+  if (pending) { traceSkill(s,pending); pending=undefined; }
+  else if (s.level!==state.level || (s.elapsed===0 && s.phase!==state.phase)) write('trace','等待学习或释放技能');
+  const prev = state;
   state=s;draw(s);
+  if (s.mode==='rescue' && (s.phase!==prev.phase || s.level!==prev.level || s.learned!==prev.learned
+    || s.cast!==prev.cast || Math.floor(s.elapsed/500)!==Math.floor(prev.elapsed/500))) storeVoyage();
   const rescue = s.mode === 'rescue';
   el('mission').hidden = !rescue;
-  write('brief',rescue ? '沿三条航道接人，回中线点灯交接。抵港前交接至少 3 人，累计三次触礁或漏标就会迷航。' : '引导邮船穿过五座航标。船头进绿圈时点灯，失误三次就会迷航。');
+  el('campaign').hidden = !rescue;
+  const stage = stages[s.level-1];
+  write('brief',rescue ? '沿三条航道接人，回中线点灯交接。抵港前交接至少 '+stage.goal+' 人，累计三次触礁或漏标就会迷航。' : '引导邮船穿过五座航标。船头进绿圈时点灯，失误三次就会迷航。');
   write('keys',rescue ? '← → 换道　·　空格 点灯　·　P 暂停' : '空格 点灯　·　P 暂停');
   write('damageLabel',rescue ? '船损' : '失误次数');
   if (rescue) {
+    stageMenu.value=String(s.level);
+    stageMenu.disabled=open;
+    for (let i=1;i<stages.length;i++) stageMenu.options[i].disabled=book.best[i-1]===null;
+    write('lesson',stage.topic);
+    const clearedCount = book.best.filter(n=>n!==null).length;
+    write('saved',storageAvailable ? '已通关 '+clearedCount+'/10　·　本关最高 '+(book.best[s.level-1] ?? '—') : '浏览器存储不可用，本次航程仅在当前页面保留');
+    for (const id of skillIds) {
+      const def=fish[id], button=el<HTMLButtonElement>(id);
+      const learned=s.learned.includes(id), locked=!learned && s.level<def.level;
+      const wait=Math.max(0,Math.ceil((s.readyAt[id]-s.elapsed)/1000));
+      button.disabled=locked || (learned ? s.phase!=='sailing' || wait>0 : s.phase==='paused');
+      write(id,locked ? '第 '+def.level+' 关解锁' : !learned ? '学习'+def.name : wait ? '冷却 '+wait : '召唤'+def.name);
+    }
     write('rescueCount','在船 '+s.aboard+'/2　·　已交接 '+s.delivered+' 人');
-    const event = encounters[s.nextEncounter];
+    const event = stage.route.find((_,i)=>i>=s.nextEncounter && !s.cleared.includes(i));
     const remaining = event ? Math.ceil((event.at * voyages.rescue.duration - s.elapsed)/1000) : 0;
     write('lookout',ended ? '航程结束' : event ? laneNames[event.lane+1]+' · '+(event.kind==='raft'?'救生圈':'暗礁')+'　'+remaining+' 秒后经过' : '前方东港');
     rudders.forEach((button,i)=>{
       button.disabled = s.phase !== 'sailing';
-      button.setAttribute('aria-pressed',String(s.lane+1===i));
+      const selected=String(s.lane+1===i);
+      if (button.getAttribute('aria-pressed')!==selected) button.setAttribute('aria-pressed',selected);
     });
   }
   write('score',String(s.score));write('misses',damage(s)+'/3');write('phase',phases[s.phase]);
   write('record','本港最高 '+best[s.mode]+' 分');write('target',s.marks.length<5?'航标 0'+(s.marks.length+1):'东港');
-  write('action',s.phase==='idle'?'启航':ended?'再航一程':s.phase==='paused'?'继续航行':'点灯');
+  write('action',s.phase==='idle'?'启航':ended?(rescue && passed(s) && s.level<stages.length?'进入下一关':rescue?'重玩本关':'再航一程'):s.phase==='paused'?'继续航行':'点灯');
   write('pause',s.phase==='paused'?'继续':'暂停');pause.disabled=!open;restart.disabled=!open;mode.disabled=open;
   const v=voyages[s.mode], delta=offset(s);
   el('zone').style.width=(100*v.window/1250)+'%';el('center').style.width=(100*v.perfect/1250)+'%';
@@ -63,7 +118,7 @@ function render(s:State) {
     let title = '邮船迷航';
     if (s.phase === 'paused') title = '航行暂停';
     if (s.phase === 'arrived') {
-      title = rescue ? (s.delivered >= 3 ? '救援任务完成' : '抵港 · 交接人数不足') : '邮船抵达东港';
+      title = rescue ? (passed(s) ? (s.level===stages.length?'十关全数通航':'本关救援完成') : '抵港 · 交接人数不足') : '邮船抵达东港';
     }
     const summary = rescue ? '已交接 '+s.delivered+' 人' : s.marks.filter(m=>m!=='miss').length+' 座点亮';
     write('overlayTitle',title);
@@ -78,21 +133,42 @@ function render(s:State) {
     if(result.textContent!==text)result.textContent=text;
   });
 }
-function start(){start$.next(mode.value as Mode);}
+function start(level=state.level){
+  loadedPause=false;
+  start$.next(mode.value==='rescue' ? restartStage(level) : mode.value as Mode);
+}
+function resume(){
+  if (loadedPause) { loadedPause=false; start$.next(state); }
+  else toggle$.next();
+}
 function primary(){
   if(state.phase==='sailing')flash$.next();
-  else if(state.phase==='paused')toggle$.next();
-  else start();
+  else if(state.phase==='paused')resume();
+  else start(state.mode==='rescue' && passed(state) ? Math.min(stages.length,state.level+1) : state.level);
 }
-voyageStates(start$,toggle$,hide$,flash$,animationFrames(),()=>performance.now(),helm$).subscribe(render);
+const keys$=fromEvent<KeyboardEvent>(window,'keydown').pipe(
+  filter(e=>!e.altKey && !e.metaKey && !e.ctrlKey && !(e.target instanceof HTMLSelectElement)), share());
+const combos$=comboSkills(keys$.pipe(filter(e=>!e.repeat),map(e=>e.code)),()=>performance.now())
+  .pipe(map((skill):PlayerCommand=>({type:'cast',skill,source:'按键序列'})));
+const skillInputs$=merge(commands,combos$).pipe(tap(command=>{pending=command;}));
+voyageStates(start$,toggle$,hide$,flash$,animationFrames(),()=>performance.now(),helm$,skillInputs$).subscribe(render);
 rudders.forEach((button,i)=>fromEvent(button,'click').subscribe(()=>helm$.next((i-1) as Lane)));
 fromEvent(action,'click').subscribe(primary);
-fromEvent(pause,'click').subscribe(()=>toggle$.next());
-fromEvent(restart,'click').subscribe(start);
+fromEvent(pause,'click').subscribe(resume);
+fromEvent(restart,'click').subscribe(()=>start());
 fromEvent(canvas,'click').subscribe(()=>{if(state.phase==='sailing')flash$.next();});
-fromEvent(mode,'change').subscribe(()=>render(initial(mode.value as Mode)));
-fromEvent<KeyboardEvent>(window,'keydown').subscribe(e=>{
-  if(e.altKey||e.metaKey||e.ctrlKey||e.target===mode)return;
+fromEvent(mode,'change').subscribe(()=>render(mode.value==='rescue'?book.voyage:initial(mode.value as Mode)));
+fromEvent(stageMenu,'change').subscribe(()=>{render(restartStage(Number(stageMenu.value)));storeVoyage();});
+for (const skill of skillIds) {
+  fromEvent(el(skill),'click').subscribe(()=>{
+    const command:PlayerCommand={type:state.learned.includes(skill)?'cast':'learn',skill,source:'按钮'};
+    if (state.phase==='sailing') commands.next(command);
+    else if (command.type==='learn') { pending=command; render(useSkill(state,command)); }
+  });
+}
+fromEvent(window,'pagehide').subscribe(storeVoyage);
+keys$.subscribe(e=>{
+  if(state.mode==='rescue' && state.phase==='sailing' && e.code==='ArrowDown')e.preventDefault();
   if(state.mode==='rescue' && state.phase==='sailing' && (e.code==='ArrowLeft'||e.code==='ArrowRight')){
     e.preventDefault();
     if(!e.repeat)helm$.next(Math.max(-1,Math.min(1,state.lane+(e.code==='ArrowLeft'?-1:1))) as Lane);
@@ -101,8 +177,9 @@ fromEvent<KeyboardEvent>(window,'keydown').subscribe(e=>{
     if(e.target instanceof HTMLButtonElement && e.target!==action && !rudders.includes(e.target))return;
     e.preventDefault();if(!e.repeat)primary();
   }
-  if(e.code==='KeyP'&&!e.repeat&&(state.phase==='sailing'||state.phase==='paused')){e.preventDefault();toggle$.next();}
+  if(e.code==='KeyP'&&!e.repeat&&(state.phase==='sailing'||state.phase==='paused')){e.preventDefault();resume();}
 });
 fromEvent(document,'visibilitychange').subscribe(()=>{if(document.hidden)hide$.next();});
 fromEvent(window,'blur').subscribe(()=>hide$.next());
+mode.value=state.mode;
 render(state);

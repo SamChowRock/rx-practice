@@ -1,4 +1,5 @@
-import { encounters, gates, voyages, steering, type State } from './game.ts';
+import { stages, type Skill } from './campaign.ts';
+import { gates, voyages, steering, type State } from './game.ts';
 
 type Point = [number, number];
 type Pen = CanvasRenderingContext2D;
@@ -121,6 +122,18 @@ function baseChart():HTMLCanvasElement {
   c.save();c.setLineDash([3,5]);line(c,route,'#bdd4bd90',1.6);c.restore();
   return canvas;
 }
+function companion(c: Pen, kind: Skill, x: number, y: number, angle: number, t: number) {
+  c.save(); c.translate(x,y); c.rotate(angle);
+  const sway = 3*Math.sin(t/75);
+  const color = kind==='breaker' ? '#a1e2d5' : '#f4c76e';
+  shape(c,[[-11,0],[-21,-6+sway],[-18,sway],[-21,7+sway]],color);
+  shape(c,[[13,0],[6,-4],[0,-4],[-5,-11],[-6,-4],[-14,0],[-5,3],[4,4]],color);
+  if(kind==='breaker') { c.fillStyle=color; c.fillRect(8,-8,5,16); }
+  else shape(c,[[6,-2],[22,-1],[7,2]],color);
+  circle(c,8,-1,1,'#153d46',true);
+  c.restore();
+}
+
 function ship(c:Pen,x:number,y:number,angle:number) {
   c.save();c.translate(x,y);c.rotate(angle);
   shape(c,[[2,3],[-10,11],[-27,9],[-27,-3],[-9,-5]],'#092d34aa');
@@ -144,7 +157,9 @@ export function chart(canvas: HTMLCanvasElement) {
     c.drawImage(s.mode === 'rescue' ? rescueBase : base,0,0,W,H);
     const v=voyages[s.mode], f=s.elapsed/v.duration;
     if (s.mode === 'rescue') {
+      const encounters = stages[s.level-1].route;
       for (let i = s.nextEncounter; i < encounters.length; i++) {
+        if (s.cleared.includes(i)) continue;
         const event = encounters[i];
         const [x,y] = lanePosition(event.at,event.lane);
         rescueMarker(c,x,y,event.kind === 'raft');
@@ -185,6 +200,16 @@ export function chart(canvas: HTMLCanvasElement) {
       c.restore();
     }
     if(s.elapsed-s.flashAt<430){const t=(s.elapsed-s.flashAt)/430;c.save();c.globalAlpha=1-t;circle(c,p[0],p[1],6+35*t,'#ffdb81');c.restore();}
+    if (s.cast?.skill==='breaker' && s.elapsed-s.cast.at<720) {
+      const age=s.elapsed-s.cast.at, t=age/720;
+      const reef=stages[s.level-1].route[s.cast.target];
+      const target=lanePosition(reef.at,reef.lane);
+      companion(c,'breaker',p[0]+(target[0]-p[0])*t,p[1]+(target[1]-p[1])*t,
+        Math.atan2(target[1]-p[1],target[0]-p[0]),age);
+    }
+    if (s.elapsed<s.boostUntil) {
+      companion(c,'sailfish',p[0]+30*Math.cos(angle),p[1]+30*Math.sin(angle),angle,s.elapsed);
+    }
     ship(c,...p,angle);
   };
 }

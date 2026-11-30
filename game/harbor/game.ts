@@ -1,3 +1,4 @@
+import { stages, fish, type Encounter, type Lane, type Skill } from './campaign.ts';
 import { NEVER, concat, defer, distinctUntilChanged, map, merge, of, scan, startWith, switchMap, takeWhile } from 'rxjs';
 import type { Observable } from 'rxjs';
 
@@ -8,21 +9,7 @@ export const voyages = {
   swift: { duration: 15800, window: 365, perfect: 120 },
 };
 export type Mode = keyof typeof voyages;
-export type Lane = -1 | 0 | 1;
-export type Encounter = { at: number; lane: Lane; kind: 'raft' | 'reef' };
-export const encounters: readonly Encounter[] = [
-  { at: .075, lane: -1, kind: 'raft' },
-  { at: .215, lane: 0, kind: 'reef' },
-  { at: .255, lane: 1, kind: 'raft' },
-  { at: .39, lane: -1, kind: 'raft' },
-  { at: .445, lane: -1, kind: 'reef' },
-  { at: .56, lane: 1, kind: 'raft' },
-  { at: .61, lane: -1, kind: 'raft' },
-  { at: .64, lane: 0, kind: 'reef' },
-  { at: .76, lane: 1, kind: 'raft' },
-  { at: .805, lane: 1, kind: 'reef' },
-  { at: .945, lane: 0, kind: 'reef' },
-];
+export type { Lane } from './campaign.ts';
 export const laneNames = ['左舷', '中线', '右舷'] as const;
 export function damage(s: State) { return s.groundings + s.marks.filter(m => m === 'miss').length; }
 export type Mark = 'perfect' | 'lit' | 'miss';
@@ -31,12 +18,16 @@ export type State = {
   mode: Mode; phase: Phase; elapsed: number; last: number; marks: Mark[];
   lane: Lane; turn: { at: number; position: number; velocity: number };
   nextEncounter: number; aboard: number; delivered: number; groundings: number;
+  level: number; learned: Skill[]; cleared: number[];
+  readyAt: Record<Skill, number>; boostUntil: number;
+  cast: { skill: Skill; at: number; target: number } | null;
   score: number; message: string; flashAt: number; feedbackAt: number;
 };
-type Action = { type: 'resume' | 'pause' | 'frame' | 'flash'; now: number } | { type: 'helm'; lane: Lane; now: number };
+export type SkillCommand = { type:'learn' | 'cast'; skill:Skill };
+type Action = (SkillCommand & { now:number }) | { type: 'resume' | 'pause' | 'frame' | 'flash'; now: number } | { type: 'helm'; lane: Lane; now: number };
 
-export function initial(mode: Mode): State {
-  return { mode, phase: 'idle', elapsed: 0, last: 0, marks: [], score: 0,
+export function initial(mode: Mode, level = 1, learned: Skill[] = []): State {
+  return { mode, level, learned, cleared:[], readyAt:{breaker:0,sailfish:0}, boostUntil:0, cast:null, phase: 'idle', elapsed: 0, last: 0, marks: [], score: 0,
     lane: 0, turn: { at: 0, position: 0, velocity: 0 }, nextEncounter: 0, aboard: 0, delivered: 0, groundings: 0,
     message: '船头进入绿色光圈时点灯。', flashAt: -Infinity, feedbackAt: -Infinity };
 }
@@ -72,7 +63,7 @@ function mark(s: State, result: Mark, message: string): State {
 // 每次向前推进时依次结算经过的位置。低帧率下也不能跳过暗礁或重复接人。
 function crossEncounter(s: State, event: Encounter): State {
   const next = { ...s, nextEncounter: s.nextEncounter + 1 };
-  if (!inLane(s, event.lane, event.at * voyages[s.mode].duration)) return next;
+  if (s.cleared.includes(s.nextEncounter) || !inLane(s, event.lane, event.at * voyages[s.mode].duration)) return next;
   if (event.kind === 'raft') {
     const full = s.aboard === 2;
     return { ...next, aboard: full ? 2 : s.aboard + 1, feedbackAt: s.elapsed,
@@ -82,14 +73,31 @@ function crossEncounter(s: State, event: Encounter): State {
     phase: damage(s) >= 2 ? 'lost' : 'sailing', message: '触礁 · 船损 +1' };
 }
 
+export function useSkill(s: State, command: SkillCommand): State {
+  const { skill, type } = command;
+  if (s.mode !== 'rescue' || (type==='learn' && s.level < fish[skill].level)) return s;
+  if (type === 'learn') return s.learned.includes(skill) ? s : { ...s, learned:[...s.learned,skill] };
+  if (s.phase !== 'sailing' || !s.learned.includes(skill) || s.elapsed < s.readyAt[skill]) return s;
+  const route = stages[s.level-1].route;
+  const target = skill === 'breaker'
+    ? route.findIndex((event,i)=>i>=s.nextEncounter && event.kind==='reef' && !s.cleared.includes(i)) : -1;
+  if (skill === 'breaker' && target < 0) return { ...s, message:'前方已无暗礁', feedbackAt:s.elapsed };
+  return { ...s, cast:{skill, at:s.elapsed,target}, readyAt:{...s.readyAt,[skill]:s.elapsed+fish[skill].cooldown},
+    boostUntil:skill==='sailfish' ? s.elapsed+3600 : s.boostUntil,
+    cleared:skill==='breaker' ? [...s.cleared,target] : s.cleared,
+    message:skill==='breaker' ? '锤头鲨清除了前方暗礁' : '旗鱼领航 · 两倍航速', feedbackAt:s.elapsed };
+}
+
 export function advance(state: State, action: Action): State {
   if (action.type === 'resume') return { ...state, phase: 'sailing', last: action.now };
   if (state.phase !== 'sailing') return state;
   const rules = voyages[state.mode];
-  const elapsed = Math.min(rules.duration, state.elapsed + Math.max(0, action.now - state.last));
+  const delta = Math.max(0, action.now - state.last);
+  const boosted = Math.min(delta, Math.max(0,state.boostUntil-state.elapsed)/2);
+  const elapsed = Math.min(rules.duration, state.elapsed + delta + boosted);
   let s = { ...state, last: action.now, elapsed };
   while (s.phase === 'sailing') {
-    const event = s.mode === 'rescue' ? encounters[s.nextEncounter] : undefined;
+    const event = s.mode === 'rescue' ? stages[s.level-1].route[s.nextEncounter] : undefined;
     const crossing = event ? event.at * rules.duration : Infinity;
     const gate = gates[s.marks.length];
     const expiry = gate === undefined ? Infinity : gate * rules.duration + rules.window;
@@ -102,6 +110,7 @@ export function advance(state: State, action: Action): State {
   if (s.phase === 'lost') return s;
   if (elapsed >= rules.duration) return { ...s, phase: 'arrived', message: '邮船已靠岸' };
   if (action.type === 'pause') return { ...s, phase: 'paused' };
+  if (action.type === 'learn' || action.type === 'cast') return useSkill(s,action);
   if (action.type === 'helm') {
     if (s.mode !== 'rescue' || action.lane === s.lane) return s;
     return { ...s, lane: action.lane, turn: { at: elapsed, ...steering(s) } };
@@ -116,9 +125,9 @@ export function advance(state: State, action: Action): State {
 }
 
 // 每次开航拥有一套时钟和监听。暂停只替换输入分支，累计航程留在外层 scan 中。
-export function voyageStates(start: Observable<Mode>, toggle: Observable<unknown>, hide: Observable<unknown>,
-  flash: Observable<unknown>, frames: Observable<unknown>, now: () => number, helm: Observable<Lane> = NEVER): Observable<State> {
-  return start.pipe(switchMap(mode => {
+export function voyageStates(start: Observable<Mode | State>, toggle: Observable<unknown>, hide: Observable<unknown>,
+  flash: Observable<unknown>, frames: Observable<unknown>, now: () => number, helm: Observable<Lane> = NEVER, skills: Observable<SkillCommand> = NEVER): Observable<State> {
+  return start.pipe(switchMap(seed => {
     const sailing = merge(toggle.pipe(map(() => 'toggle')), hide.pipe(map(() => 'pause'))).pipe(
       scan((active, event) => event === 'toggle' ? !active : false, true),
       startWith(true), distinctUntilChanged(),
@@ -128,9 +137,10 @@ export function voyageStates(start: Observable<Mode>, toggle: Observable<unknown
         defer(() => of<Action>({ type: 'resume', now: now() })),
         merge(frames.pipe(map((): Action => ({ type: 'frame', now: now() }))),
           flash.pipe(map((): Action => ({ type: 'flash', now: now() }))),
+          skills.pipe(map((command): Action => ({ ...command, now:now() }))),
           helm.pipe(map((lane): Action => ({ type: 'helm', lane, now: now() })))),
       ) : of<Action>({ type: 'pause', now: now() })),
-      scan(advance, initial(mode)),
+      scan(advance, typeof seed === 'string' ? initial(seed) : seed),
       takeWhile(s => s.phase !== 'arrived' && s.phase !== 'lost', true),
     );
   }));
