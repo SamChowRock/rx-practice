@@ -166,13 +166,14 @@ function section(title, entries) {
   }).join('');
   return '<section class="part"><h3>' + title + '</h3><div class="chapter-list">' + rows + '</div></section>';
 }
-function gameCard(id, level, name, guide, play, topics, guideLabel = '阅读教程') {
+function gameCard(id, level, name, guide, play, topics, guideLabel = '阅读教程', experiment) {
   const items = topics.map(({title, href}) =>
     `<li><a href="${escape(href)}">${escape(title)}</a></li>`).join('');
   return `<section class="game-card" id="${escape(id)}">
     <h3>${escape(level)} · ${escape(name)}</h3>
     <div class="game-actions"><a class="start" aria-label="阅读《${name}》教程" href="${guide}">${escape(guideLabel)}</a>
-    <a aria-label="试玩《${name}》" href="${play}">试玩游戏 →</a></div>
+    <a aria-label="试玩《${name}》" href="${play}">试玩游戏 →</a>
+    ${experiment ? `<a href="${escape(experiment.href)}">${escape(experiment.title)}</a>` : ''}</div>
     <ul aria-label="《${name}》教程目录">${items}</ul></section>`;
 }
 const intro = load(md.render(await readFile(path.join(root,'README.md'),'utf8')), {}, false);
@@ -188,21 +189,31 @@ const outline = groups.map(([title, count]) => {
   return section(title, entries);
 }).join('');
 if (cursor !== chapters.length) throw new Error('请为新增章节指定目录分组');
-const references = [...titles.keys()].filter(file => !readingOrder.includes(file));
 await writePage('index.html', siteTitle, `<main class="contents">
   <header class="overview"><div class="overview-copy"><h1>${escape(siteTitle)}</h1>
   <p>${escape(intro('p').first().text())}</p><a class="start" href="book/00.html">从第 0 章开始 →</a></div>
   <div class="overview-index"><strong>本页索引</strong><a href="#chapters">课程正文<span>↘</span></a>
   <a href="#stars">入门实战 · 接星星<span>↘</span></a>
-  <a href="#harbor">进阶实战 · 从零搭建雾港引航<span>↘</span></a><a href="#references">索引与配套资料<span>↘</span></a></div></header>
+  <a href="#harbor">进阶实战 · 从零搭建雾港引航<span>↘</span></a><a href="#references">配套练习与 API 查阅<span>↘</span></a></div></header>
   <details class="intro"><summary>第一次跟做？查看运行方式</summary><p>使用 Node.js 24，在项目根目录运行
   <code>npm ci</code> 和 <code>npm run lab -- 01</code>。<a href="guide.html">完整阅读指南</a></p></details>
-  <h2 id="chapters"><span id="practice">课程正文</span></h2>${outline}
+  <h2 id="chapters"><span id="practice">课程正文</span></h2>
+  <p><a href="RxJS-教程大纲.html">查看各章学习目标与闭卷题</a></p>${outline}
   <h2 id="game">游戏实战</h2>
   ${gameCard('stars', '入门实战', '接星星', 'game/index.html#接星星', 'game/play.html',
       lessons.map(file => ({ title: titles.get(file), href: htmlPath(file) })))}
-  ${gameCard('harbor', '进阶实战', '雾港引航', harborTopics[0].href, 'game/harbor/play.html', harborTopics, '从空目录开始搭建')}
-  <h2 id="references">索引与配套资料</h2>${section('学习参考', references)}</main>`);
+  ${gameCard('harbor', '进阶实战', '雾港引航', harborTopics[0].href, 'game/harbor/play.html', harborTopics,
+      '从空目录开始搭建', {href: 'game/harbor/replay.html', title: '航程回放实验'})}
+  <h2 id="references">配套练习与 API 查阅</h2>
+  <section class="part"><h3>动手练习</h3><dl class="resource-list">
+    <dt><a href="发散练习导航.html">按章节选练习</a></dt><dd>第 1 至 17 章的题目、参考解法与可运行实验。</dd>
+    <dt><a href="book/控制台装配.html">组装实时控制台</a></dt><dd>把各章写过的读取、筛选和共享连接接进同一个页面。</dd>
+  </dl></section>
+  <section class="part"><h3>查阅 API</h3><dl class="resource-list">
+    <dt><a href="API-正文索引.html">按 API 名找例子</a></dt><dd>跳到使用这个 API 的正文章节和对应实验。</dd>
+    <dt><a href="RxJS-7.8.2-API清单.html">浏览 7.8.2 的公开 API</a></dt><dd>按入口查阅导出名称和声明。</dd>
+    <dt><a href="book/声明也要会用.html">读懂类型声明</a></dt><dd>从函数签名推断空值、报错和退订时的行为，再写实验验证。</dd>
+  </dl></section></main>`);
 for (const game of ['game/play.html', 'game/harbor/play.html']) await save(game, await readFile(path.join(root, game)));
 await save('assets/book.css', bookCss);
 await save('assets/theme.js', await readFile(path.join(here, 'theme.js')));
