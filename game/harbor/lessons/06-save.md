@@ -1,5 +1,112 @@
 # 6 · 刷新时该把哪些东西带走？
 
+## 动手搭建 · 给当前一局和长期进度分别存档
+
+做一个刷新实验：船上有一人，刚打过右舵，下一块红礁已被清掉。新页面要接回船的位置、乘员、过线游标和已经清掉的礁，还要沿用冷却。浏览器的 `performance.now()` 却从新的时间原点开始；恢复时该填入新 `last`。另一个问题只在通关后出现：下一关可以选了，旧乘员和旧冷却应该清零，已取得的两种鱼仍应随船出港。这是两种不同寿命的数据。
+
+新建 `log.js`。给自己做的游戏用独立键名。一次写入同时记录进度和当前一局，避免解锁新关后又恢复到旧关的终点。本地记录损坏时退回出港页。这个单人版本面向一个标签页；同时开两页共用同一键，最后一次写入会覆盖前一次。
+
+```js
+import { modes, initial } from './rules.js'
+import { routes } from './routes.js'
+const key = 'my-harbor-v1'
+export function load() {
+  const fresh = { highest: 0, shark: false, sail: false, mode: '普通', trip: null }
+  try {
+    const data = JSON.parse(localStorage.getItem(key))
+    if (!data || !Number.isInteger(data.highest) || !routes[data.highest] ||
+        !Object.hasOwn(modes, data.mode)) return fresh
+    const book = { ...fresh, highest: data.highest, mode: data.mode,
+      shark: data.shark === true, sail: data.sail === true }
+    const s = data.trip
+    if (!s || !Number.isInteger(s.level) || !routes[s.level] || s.level > book.highest ||
+        !Object.hasOwn(modes, s.mode) || !['暂停','航行'].includes(s.phase)) return book
+    const seed = initial(s.level, s.mode)
+    for (const [name, value] of Object.entries(seed)) {
+      if (typeof value === 'number' && !Number.isFinite(s[name])) return book
+    }
+    if (!Array.isArray(s.cleared) || !s.cleared.every(Number.isInteger) ||
+        !Number.isInteger(s.cursor) || s.cursor < 0 || s.cursor > routes[s.level].events.length ||
+        !Number.isInteger(s.gate) || s.gate < 0 || s.gate > routes[s.level].gates.length ||
+        s.t < 0 || s.t > modes[s.mode].duration) return book
+    book.trip = { ...s, phase: '暂停', last: 0, shark: book.shark, sail: book.sail }
+    return book
+  } catch { return fresh }
+}
+export function store(book) {
+  try { localStorage.setItem(key, JSON.stringify(book)); return true }
+  catch { return false }
+}
+```
+
+把 `main.js` 整个替换为下面的收尾版。沿着“首次救援 → 放弃 → 再启航”跟读：第一次救援把两份资格之一写进日志；放弃只把 `trip` 清空；下次 `initial` 创建一艘空船，再从日志领回资格。沿着“点击别的标签页 → 刷新”再跟读一次：页面隐藏会先暂停，重开时用 `active:false` 建立会话，只有点击继续才会订阅帧。
+
+```js
+import { animationFrames, filter, fromEvent, map, merge, Subject } from 'rxjs'
+import { el, clicks, helm, keys } from './controls.js'
+import { sessions } from './session.js'
+import { initial, advance } from './rules.js'
+import { routes } from './routes.js'
+import { combos } from './skills.js'
+import { draw } from './view.js'
+import { load, store } from './log.js'
+
+const book = load(), starts = new Subject(), docks = clicks('dock')
+const moves = merge(helm, combos(keys, () => performance.now()),
+  ...['shark','sail'].map(fish => clicks(fish).pipe(map(() => ({ type: 'cast', fish })))))
+const route = el('route'), mode = el('mode')
+route.replaceChildren(...routes.map((r,i) => new Option(r.name, String(i))))
+route.value = String(book.trip?.level ?? book.highest)
+mode.value = book.trip?.mode ?? book.mode
+let written = -Infinity
+function persist() {
+  if (!store(book)) el('status').append(' ｜ 本机写入失败')
+  written = performance.now()
+}
+function ready() {
+  route.disabled = mode.disabled = false
+  el('start').disabled = Number(route.value) > book.highest
+  const seed = initial(Number(route.value), mode.value)
+  draw({ ...seed, phase: el('start').disabled ? '尚未解锁' : '待出港', shark: book.shark, sail: book.sail })
+}
+sessions({
+  starts, docks, moves, frames: animationFrames(),
+  toggles: merge(clicks('pause'), keys.pipe(filter(k => k === 'KeyP'))),
+  hides: fromEvent(document, 'visibilitychange').pipe(filter(() => document.hidden)),
+  now: () => performance.now(), step: advance
+}).subscribe(s => {
+  const live = ['暂停','航行'].includes(s.phase)
+  route.disabled = mode.disabled = live
+  book.shark ||= s.shark
+  book.sail ||= s.sail
+  book.mode = s.mode
+  book.trip = live ? s : null
+  if (s.phase === '抵港') {
+    book.highest = Math.max(book.highest, Math.min(routes.length-1, s.level+1))
+    route.value = String(Math.min(routes.length-1, s.level+1))
+  }
+  el('start').disabled = live || Number(route.value) > book.highest
+  draw(s)
+  if (!live || s.phase === '暂停' || performance.now()-written >= 500) persist()
+})
+clicks('start').subscribe(() => {
+  const level = Number(route.value)
+  if (level > book.highest) return
+  const seed = { ...initial(level, mode.value), shark: book.shark, sail: book.sail }
+  starts.next({ seed, active: true })
+})
+docks.subscribe(() => { book.trip = null; ready(); persist() })
+fromEvent(route, 'change').subscribe(ready)
+fromEvent(mode, 'change').subscribe(ready)
+fromEvent(window, 'pagehide').subscribe(persist)
+if (book.trip) starts.next({ seed: book.trip, active: false })
+else ready()
+```
+
+在第十关预览页确认「启航」禁用，再选回第一关接人、清礁、刷新。页面应显示暂停，点继续时刚清掉的礁仍然消失。整段运行中内存里的 `trip` 每帧更新，磁盘大约每半秒写一次；正常离页会立即写，进程突然被杀掉可能回退到最近一次写入。若刷新后出现第二次救到同一个人的情况，比较刷新前后的 `cursor`；只保存时间和分数不足以说明哪些物件已经结算。
+
+## 对照试玩版的存档边界
+
 普通难度第一关接起一人，召唤锤头鲨，等红礁消失再刷新。你希望重新看见同一名乘员和同一条安全航道，也希望船停下来等你按继续。把所有东西原样序列化，会碰到两个问题：浏览器刚换了计时起点，上一页的事件订阅也随它一起消失了。
 
 ## 先给正在发生的事分配归属

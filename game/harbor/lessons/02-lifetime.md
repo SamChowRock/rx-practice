@@ -1,5 +1,92 @@
 # 2 · 暂停、恢复和放弃，分别收走什么？
 
+## 动手搭建 · 做一只可以暂停的航行钟
+
+接着用第一节的页面。给一次操作记录两个时间：浏览器的时刻 `now` 可能在暂停期间走过五秒，玩家的有效航时 `t` 只在航行期间增加。假设最后一帧是 980，按暂停是 1000，按恢复是 6000。暂停动作也得结清 20 毫秒；恢复只换采样起点。否则会丢掉按暂停前的航程，或一继续就跳过整个海湾。
+
+新建 `rules.js`。以后同一套规则要能重放，函数内部因此只使用传进来的时刻。启航之前先用暂停态作种子。
+
+```js
+export function initial(level, mode) {
+  return { level, mode, phase: '暂停', last: 0, t: 0, lane: 0 }
+}
+export function advance(old, action) {
+  if (action.type === 'resume') return { ...old, phase: '航行', last: action.now }
+  if (old.phase !== '航行') return old
+  const t = old.t + Math.max(0, action.now - old.last)
+  return { ...old, t, last: action.now,
+    phase: action.type === 'pause' ? '暂停' : '航行',
+    lane: action.type === 'steer' ? action.lane : old.lane }
+}
+```
+
+新建 `session.js`。这里有两层不同寿命的订阅。外层每次收到一艘待出港的船，就创建全新的计分本；内层按暂停只收起帧和舵台监听，继续时仍用原来的计分本。沿着代码找到两个 `scan`，分别想想它们记的是什么。
+
+```js
+import { merge, of, switchMap, scan, map, startWith, distinctUntilChanged,
+  takeUntil, takeWhile } from 'rxjs'
+
+export function sessions({ starts, toggles, hides, docks, frames, moves, now, step }) {
+  return starts.pipe(switchMap(({ seed, active }) => {
+    const running = merge(toggles.pipe(map(() => 'toggle')), hides.pipe(map(() => 'hide'))).pipe(
+      scan((on, change) => change === 'toggle' ? !on : false, active),
+      startWith(active), distinctUntilChanged()
+    )
+    return running.pipe(
+      switchMap(on => on
+        ? merge(frames.pipe(map(() => ({ type: 'tick' }))), moves).pipe(startWith({ type: 'resume' }))
+        : of({ type: 'pause' })),
+      map(action => ({ ...action, now: now() })),
+      scan(step, seed),
+      takeWhile(s => ['航行', '暂停'].includes(s.phase), true),
+      takeUntil(docks)
+    )
+  }))
+}
+```
+
+新建 `view.js`。先用文字观察毫秒和目标舵位；下一节即使海图还没画好，也能从这里看清状态。
+
+```js
+import { el } from './controls.js'
+export function draw(s) {
+  el('status').textContent = JSON.stringify(s)
+}
+```
+
+用下面的内容替换 `main.js`。启航时读取选择；游戏中再切难度会使已排定的救援时刻失效，因此要到下次出港才允许改。页面隐藏发的是强制暂停指令，回到标签页由玩家继续。
+
+```js
+import { animationFrames, filter, fromEvent, merge, Subject } from 'rxjs'
+import { el, clicks, helm, keys } from './controls.js'
+import { sessions } from './session.js'
+import { advance, initial } from './rules.js'
+import { draw } from './view.js'
+
+const starts = new Subject()
+const docks = clicks('dock')
+function busy(on) {
+  for (const id of ['route', 'mode', 'start']) el(id).disabled = on
+}
+sessions({
+  starts, docks, moves: helm, frames: animationFrames(),
+  toggles: merge(clicks('pause'), keys.pipe(filter(k => k === 'KeyP'))),
+  hides: fromEvent(document, 'visibilitychange').pipe(filter(() => document.hidden)),
+  now: () => performance.now(), step: advance
+}).subscribe(s => {
+  busy(['暂停', '航行'].includes(s.phase))
+  draw(s)
+})
+clicks('start').subscribe(() => {
+  starts.next({ seed: initial(Number(el('route').value), el('mode').value), active: true })
+})
+docks.subscribe(() => { busy(false); el('status').textContent = '待出港' })
+```
+
+刷新后启航，按 P，记下 `t`，等几秒再按 P。数值应从刚才的位置往上走。暂停期间点右舷，恢复后 `lane` 应保留暂停前的值；放弃再开时 `t` 会重新从零起算。若恢复后回零，把保存船状态的 `scan(step, seed)` 和内层 `switchMap` 的括号位置对照一遍。
+
+## 对照试玩版的订阅寿命
+
 先开一局，接到人后按 P。切到别的标签页再回来：船仍然暂停，在船人数还在。按「继续航行」，人数沿用之前的值。若改点「放弃本局，返回出港准备」，再启航时船舱应当清空。这两个操作都能让画面停下来，但需要保留的数据不同。
 
 ## 用两层订阅围出一局游戏

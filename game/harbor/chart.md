@@ -1,5 +1,124 @@
 # 同一座航标，换个难度该几点灯？
 
+## 动手搭建 · 把同一艘船开进十张海图
+
+上一节可以只看数字通关。这一节把“还要多久过线”变成可以用眼睛判断的距离。先画第一关和第四关的草图：首关从西南驶向东北，第四关从西侧出发绕过半岛，最后又回到西侧。若把横坐标写成 `进度 × 画布宽度`，第四关的回程永远画不出来。
+
+在 `routes.js` 最后追加其余九关。每一行依次给出交接目标、救生圈、侧礁、中礁和五个航标。试着先只读第二关的第一个 8：它让第一个救生圈出现在右舷，与第一关迫使玩家左转形成区别。
+
+```js
+routes.push(
+  route('顺风海峡',3,[8,-25,41,-59,77],[35,-54,92],[20,68],[.14,.33,.48,.72,.88]),
+  route('双礁湾',3,[-8,24,-40,60,-79],[-12,28,-45,95],[20,64],[.16,.31,.52,.7,.89]),
+  route('折返水道',4,[8,-23,40,-57,62,-78],[19,-28,45,-65],[35,92],[.15,.33,.51,.70,.88]),
+  route('白浪岬',4,[-7,23,37,-56,62,78],[-27,42,-53,84],[19,66],[.15,.30,.49,.69,.90]),
+  route('浮标群岛',4,[7,-22,39,55,-61,-77],[11,-26,58,-82],[19,44,94],[.16,.32,.48,.71,.89]),
+  route('逆流弯',4,[-8,-24,39,-56,62,78],[19,-29,44,-59,92],[35,65],[.15,.31,.5,.7,.87]),
+  route('暮色浅滩',5,[8,23,-38,56,-62,78],[12,28,-43,65,83],[19,54,95],[.16,.32,.49,.7,.9]),
+  route('长礁走廊',5,[-7,23,-39,55,-61,-77],[-12,27,-44,58,-83],[18,36,65],[.14,.31,.5,.7,.89]),
+  route('东港接力',6,[7,-23,39,-55,61,-77],[11,-28,44,-58,-82],[19,35,65,94],[.15,.32,.51,.7,.88])
+)
+```
+
+新建 `chart.js`。每个点是航道中线经过的位置，坐标原点在画布左上。下列十组点与关卡表逐行对应。要制作新关，可以先把第四行最后一点移高，观察入港方向，再调整航标；改外形和改救援顺序是两项独立的工作。
+
+```js
+const paths = [
+  [[45,335],[190,300],[310,180],[500,205],[635,120],[755,60]],
+  [[45,190],[220,180],[380,230],[560,170],[755,185]],
+  [[45,285],[195,270],[325,90],[460,105],[590,295],[755,265]],
+  [[60,80],[360,75],[640,95],[715,190],[640,295],[360,305],[60,300]],
+  [[175,345],[280,255],[530,180],[555,80],[390,55],[195,95]],
+  [[55,95],[180,155],[300,295],[425,250],[555,105],[655,135],[755,265]],
+  [[750,300],[590,275],[455,150],[300,235],[195,165],[65,65]],
+  [[50,220],[210,155],[350,170],[510,265],[650,275],[755,210]],
+  [[120,340],[255,285],[390,165],[505,100],[625,75],[735,95]],
+  [[55,335],[150,255],[160,140],[260,65],[385,120],[480,260],[600,290],[740,85]]
+]
+function survey(points) {
+  const samples = []
+  let length = 0
+  for (let i = 0; i < points.length - 1; i++) {
+    const [a,b,c,d] = [-1,0,1,2].map(k => points[Math.max(0, Math.min(points.length-1, i+k))])
+    for (let j = i === 0 ? 0 : 1; j <= 24; j++) {
+      const t = j / 24
+      const [x,y] = [0,1].map(k => .5 * (2*b[k] + (-a[k]+c[k])*t
+        + (2*a[k]-5*b[k]+4*c[k]-d[k])*t*t + (-a[k]+3*b[k]-3*c[k]+d[k])*t*t*t))
+      const prev = samples.at(-1)
+      if (prev) length += Math.hypot(x-prev.x, y-prev.y)
+      samples.push({ x, y, length })
+    }
+  }
+  return samples
+}
+export const maps = paths.map(survey)
+export function locate(level, fraction, lane = 0) {
+  const line = maps[level], target = Math.max(0, Math.min(1, fraction)) * line.at(-1).length
+  const i = line.findIndex((p, i) => i > 0 && p.length >= target)
+  const a = line[i-1], b = line[i]
+  const blend = (target-a.length) / (b.length-a.length)
+  const angle = Math.atan2(b.y-a.y, b.x-a.x)
+  return { x: a.x + blend*(b.x-a.x) - 20*lane*Math.sin(angle),
+    y: a.y + blend*(b.y-a.y) + 20*lane*Math.cos(angle), angle }
+}
+```
+
+先拆开曲线公式看。当前段从 b 走到 c；t 取 0 和 1 时，式子分别还原为 b 和 c。a、d 是前后邻点，它们让出发方向顺着 c−a、抵达方向顺着 d−b。下一段也沿着同一个接缝方向出发，于是船经过控制点时会转弯。首尾没有邻点，就用端点自身补齐。这条穿过控制点的曲线叫 Catmull–Rom 样条。可以把每段采样的 24 同时改成 2，一眼就能看到粗折线如何影响船头。
+
+为什么先采样再查距离？设两段水道分别长 10 和 90 像素，走完全程一半应该在第二段内 40 像素处。简单按段号取一半却会停在第一段终点。`survey` 用相邻采样点的直线距离近似曲线弧长，只在加载时计算一次。`locate` 在包围目标距离的两个样本间插值，顺便得到船头方向。Canvas 的 y 轴朝下，所以当船头朝右时，右舷应在画面下方；向下游转弯时，左右舷也跟着旋转。
+
+替换 `view.js`。每一帧先擦去上帧，再画中线、尚未经过的物件和船。过去的灯和救生圈天然落在 `gate` 和 `cursor` 前面。船头局部坐标朝右，先平移到船位再转向，最后恢复画笔坐标，以免下一帧整张海图一起旋转。
+
+```js
+import { el } from './controls.js'
+import { routes } from './routes.js'
+import { modes, position } from './rules.js'
+import { maps, locate } from './chart.js'
+const ctx = document.querySelector('canvas').getContext('2d')
+function dot(p, radius, color) {
+  ctx.beginPath(); ctx.arc(p.x, p.y, radius, 0, 2*Math.PI)
+  ctx.fillStyle = color; ctx.fill()
+}
+export function draw(s) {
+  const water = routes[s.level], cfg = modes[s.mode]
+  ctx.clearRect(0, 0, 800, 400)
+  ctx.beginPath()
+  for (const [i,p] of maps[s.level].entries()) {
+    if (i === 0) ctx.moveTo(p.x, p.y)
+    else ctx.lineTo(p.x, p.y)
+  }
+  ctx.strokeStyle = '#205362'; ctx.lineWidth = 50; ctx.stroke()
+  ctx.strokeStyle = '#77a8af'; ctx.lineWidth = 1; ctx.stroke()
+  water.gates.slice(s.gate).forEach(g => dot(locate(s.level, g), 8, '#ffc04d'))
+  water.events.forEach((e,i) => {
+    if (i >= s.cursor) dot(locate(s.level, e.at, e.lane), 5,
+      e.kind === 'reef' ? '#f36d76' : '#57e5ce')
+  })
+  const p = locate(s.level, s.t/cfg.duration, position(s, s.t))
+  ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle)
+  ctx.beginPath(); ctx.moveTo(11,0); ctx.lineTo(-8,-6); ctx.lineTo(-5,0); ctx.lineTo(-8,6)
+  ctx.closePath(); ctx.fillStyle = 'white'; ctx.fill(); ctx.restore()
+  el('status').textContent = [water.name, s.phase, (s.t/1000).toFixed(1)+' 秒',
+    '在船 '+s.aboard+'/2', '交接 '+s.delivered+'/'+water.goal, '损伤 '+s.damage+'/'+cfg.limit,
+    s.score+' 分', '绿圈接人 · 红礁避让 · 回中线在黄灯处点灯'].join(' ｜ ')
+}
+```
+
+在 `main.js` 末尾追加选图预览。此时可以直接选择任意一关调试；第六节才给出港加上进度限制。
+
+```js
+import { routes } from './routes.js'
+el('route').replaceChildren(...routes.map((r,i) => new Option(r.name, String(i))))
+function preview() { draw(initial(Number(el('route').value), el('mode').value)) }
+fromEvent(el('route'), 'change').subscribe(preview)
+fromEvent(el('mode'), 'change').subscribe(preview)
+preview()
+```
+
+选第四关，检查起点和终点都在左侧。选第七关，船头要朝左上，绿圈仍然在船的正确舷侧。切换难度，路线轮廓和黄灯位置应重合，抵达同一黄灯所需秒数会变。若物件和船在弯道对不上，先确认两个绘制分支都调用了同一个 `locate`。
+
+## 对照试玩版的弧长与灯窗
+
 打开[雾港引航](play.html)，在「出港准备」预览第 4 关「折返水道」。北汊口和回湾渡都在海图左侧，船要绕过右边的半岛才能抵达。切换简单和困难，注意第一座航标仍在原处，绿色光圈的大小却变了。还没解锁这一关也能做这个观察。
 
 假设你给普通难度录了一条指令：“启航后第 6750 毫秒点灯”。把这条指令原样交给简单难度，会提前、正中，还是迟到？我们用游戏自己的函数算一遍，再看看 RxJS 怎样驱动画面。

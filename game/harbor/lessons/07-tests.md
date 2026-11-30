@@ -1,5 +1,93 @@
 # 7 · 把一局游戏压进几十个虚拟时刻
 
+## 动手搭建 · 用你自己写的模块验收十关
+
+先不要开浏览器。要证明第十关困难档也能送够人，只需给出一条合法的输入记录。所有实际按键仍然交给自己的 `advance`；测试可以决定玩家何时转向或点灯，却不能直接改乘员数。另一个问题是“暂停时有没有继续监听时钟”，它需要真的订阅 `sessions` 才能发现。
+
+新建 `harbor.test.js`。先把边界钉住。给完左舵以后，故意不在救生圈处发帧，直接把下一帧跳到 4000。若实现偷偷用帧结束的位置，晚打舵的玩家也会接到人，这条测试就会红。
+
+```js
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { NEVER } from 'rxjs'
+import { TestScheduler } from 'rxjs/testing'
+import { initial, advance, modes } from './rules.js'
+import { routes } from './routes.js'
+import { combos } from './skills.js'
+import { sessions } from './session.js'
+
+function launch(level = 0, mode = '普通') {
+  return advance(initial(level, mode), { type: 'resume', now: 0 })
+}
+test('同一帧越过救生圈，按过线时的位置接人', () => {
+  function arrive(turn) {
+    const s = advance(launch(), { type: 'steer', lane: -1, now: turn })
+    return advance(s, { type: 'tick', now: 4000 })
+  }
+  assert.equal(arrive(2375).aboard, 1)
+  assert.equal(arrive(3325).aboard, 0)
+  const fish = advance(arrive(2375), { type: 'cast', fish: 'shark', now: 4000 })
+  assert.equal(fish.cleared.length, 1)
+  assert.deepEqual(advance(fish, { type: 'cast', fish: 'shark', now: 4010 }).cleared, fish.cleared)
+})
+test('800 毫秒的招式成功，801 毫秒超时', () => {
+  for (const [gap, ok] of [[800,true],[801,false]]) {
+    const ts = new TestScheduler((a,b) => assert.deepEqual(a,b))
+    ts.run(({ hot, flush }) => {
+      const keys = hot('a b '+(gap-2)+'ms c|', { a:'ArrowDown', b:'ArrowRight', c:'KeyA' })
+      const got = []
+      combos(keys, () => ts.now()).subscribe(v => got.push(v.fish))
+      flush()
+      assert.deepEqual(got, ok ? ['shark'] : [])
+    })
+  }
+})
+test('暂停与放弃都会释放帧来源', () => {
+  const ts = new TestScheduler((a,b) => assert.deepEqual(a,b))
+  ts.run(({ hot, cold, expectSubscriptions, flush }) => {
+    const frames = cold('-x-x-x-x-x')
+    const got = []
+    sessions({ starts: hot('s', { s:{ seed:initial(0,'普通'), active:true } }),
+      toggles: hot('---p---p'), docks: hot('----------d'), hides: NEVER,
+      frames, moves: NEVER, now: () => ts.now(), step: advance
+    }).subscribe(s => got.push([s.phase, s.t]))
+    expectSubscriptions(frames.subscriptions).toBe(['^--!', '-------^--!'])
+    flush()
+    assert.deepEqual(got.find(v => v[0] === '暂停'), ['暂停',3])
+    assert.deepEqual(got.at(-1), ['航行',4])
+  })
+})
+```
+
+再把下面一段接在 `harbor.test.js` 末尾。给自动舵手的约束与人类相同：船必须花时间从上一条航道靠向下一条。策略是刚经过上一物件就给下一物件打舵，在过线的瞬间只允许发一次点灯或帧。侧礁走中线，中礁靠右，每一枚救生圈都尝试接。若以后把某两处物件排得太近，这个航行记录可能失败；此时先打印关名、难度和失败位置，区分关卡设计与结算错误。
+
+```js
+for (const [level, water] of routes.entries()) {
+  for (const [mode, cfg] of Object.entries(modes)) {
+    test(water.name+' / '+mode, () => {
+      const points = [...water.events, ...water.gates.map(at => ({ at, lane: 0, kind: 'gate' }))]
+        .sort((a,b) => a.at-b.at)
+      let s = launch(level, mode)
+      for (const p of points) {
+        const lane = p.kind === 'reef' ? (p.lane === 0 ? 1 : 0) : p.lane
+        s = advance(s, { type:'steer', lane, now:s.last })
+        s = advance(s, { type:p.kind === 'gate' ? 'flash' : 'tick', now:p.at*cfg.duration })
+      }
+      s = advance(s, { type:'tick', now:cfg.duration })
+      assert.equal(s.phase, '抵港')
+      assert.ok(s.delivered >= water.goal)
+      assert.equal(s.damage, 0)
+    })
+  }
+}
+```
+
+在自己的目录运行 `node --test harbor.test.js`，应通过 33 项。做一次有意的破坏：把窗口的 `<= 800` 改成 `< 800`，确认只有招式边界那项失败，再还原。即使这 33 项全绿，也请在浏览器实际按一次键、点一次按钮、带着乘员刷新一次；前两项经过浏览器事件翻译，后一项要跨一次页面卸载。
+
+**合上答案自己改一关。** 把第四关的第一名乘员从右舷 8% 改到左舷 10%，保持原来的回湾地形。先写出普通档的新过线时刻和新坐标应落在哪一舷，再打开页面验证。然后让“只用键盘”和“只用鼠标”的两名玩家完成同一次召唤。若你的改动需要分别修改两份清礁代码，回到第五节找出两条输入本应汇合的位置。
+
+## 对照试玩版的整局验收
+
 测试游戏时有三种不同的问题。第 3375 毫秒是否接到人，可以直接调用 `advance`。暂停以后时钟还有没有订阅，要观察 RxJS。玩家能否用键盘开船、刷新后按钮写的是不是「继续航行」，则要在页面上操作。本节给它们各写一条验收，让一个通过的断言只承担它能证明的事情。
 
 ## 先把一次转换钉死

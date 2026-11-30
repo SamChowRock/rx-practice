@@ -1,5 +1,98 @@
 # 从一串按键到一条救援指令
 
+## 动手搭建 · 成就给资格，两种输入共用一次结算
+
+在第一关试想两种操作：先点锤头鲨按钮，再在半秒内按 ↓ → A。即使按钮变灰，键盘仍可能送来第二条释放指令。哪一层能保证只清一块礁？把招式识别当作意图，把资格、目标和冷却留给 `advance`。这样重放同一串动作也能得到同样的结果。
+
+新建 `skills.js`。每次恢复航行都会重新订阅这条输入流，因此半个招式不会从暂停前接到暂停后。只让真实键盘进入招式窗口，舵台按钮依然可以独立操舵。
+
+```js
+import { map, scan, filter } from 'rxjs'
+export function combos(keys, now) {
+  return keys.pipe(
+    map(code => ({ code, at: now() })),
+    scan((recent, key) => [...recent.slice(-2), key], []),
+    filter(r => r.length === 3 && r[2].at-r[0].at <= 800 &&
+      ['ArrowLeft','ArrowDown'].includes(r[0].code) &&
+      r[1].code === 'ArrowRight' && r[2].code === 'KeyA'),
+    map(r => ({ type: 'cast', fish: r[0].code === 'ArrowDown' ? 'shark' : 'sail' }))
+  )
+}
+export function cast(s, fish, events) {
+  if (fish === 'shark' && s.shark && s.t >= s.sharkReady) {
+    const target = events.findIndex((e,i) => i >= s.cursor && e.kind === 'reef' && !s.cleared.includes(i))
+    if (target < 0) return
+    s.cleared = [...s.cleared, target]
+    s.sharkReady = s.t + 10000
+  }
+  if (fish === 'sail' && s.sail && s.t >= s.sailReady) {
+    s.boostUntil = s.t + 3600
+    s.sailReady = s.t + 8000
+  }
+}
+```
+
+在 `rules.js` 顶部导入 `cast`，在 `initial` 返回的对象里增加下面的字段。两个布尔值记录成就，两个 Ready 值记录下次可用的**航程时刻**。暂停时这几个计时都应冻结。
+
+```js
+// rules.js 顶部
+import { cast } from './skills.js'
+```
+
+```js
+// initial 返回的对象内，与 score 同级（前一个字段后加逗号）
+shark: false, sail: false, sharkReady: 0, sailReady: 0, boostUntil: 0, cleared: []
+```
+
+在 `cross` 里把“救生圈加一、否则扣血”的两行替换为：
+
+```js
+  if (event.kind === 'raft') {
+    s.aboard = Math.min(2, s.aboard + 1)
+    s.shark = true
+  } else if (!s.cleared.includes(s.cursor)) s.damage++
+```
+
+在 `advance` 中，紧接 `s.delivered += s.aboard` 写入 `if (s.delivered >= 3) s.sail = true`。两条成就的触发时机不同：接起第一人时立即获得锤头鲨；已经接过三人，但还有一人没送到时，旗鱼仍锁定。在判断 `end === cfg.duration` 的那一行**之前**加入 `if (action.type === 'cast') cast(s, action.fish, water.events)`。最后把定义 `end` 的一行换成：
+
+```js
+  const boosted = Math.min(delta, Math.max(0, (s.boostUntil - old.t) / 2))
+  const end = Math.min(cfg.duration, old.t + delta + boosted)
+```
+
+用一个跨过冲刺终点的长帧验算：剩 600 毫秒双倍航程，本帧现实经过 500 毫秒。前 300 毫秒走 600，后 200 毫秒走 200，总共前进 800。原来的过线循环会把这 800 毫秒中遇到的每件事依次结清。若直接用整帧乘二，这一帧会凭空多驶 200 毫秒。
+
+给 `index.html` 的空 `fish` 容器放入两个按钮：
+
+```html
+<div id="fish"><button id="shark" disabled>锤头鲨 ↓ → A</button>
+<button id="sail" disabled>旗鱼 ← → A</button></div>
+```
+
+在 `main.js` 顶部增加下面的导入和输入流，然后将传给 `sessions` 的 `moves: helm` 改为 `moves: moves`。
+
+```js
+import { map } from 'rxjs'
+import { combos } from './skills.js'
+const moves = merge(helm, combos(keys, () => performance.now()),
+  ...['shark','sail'].map(fish => clicks(fish).pipe(map(() => ({ type: 'cast', fish })))))
+```
+
+在 `view.js` 的 `draw` 中把 `i >= s.cursor` 改为 `i >= s.cursor && !s.cleared.includes(i)`。在同一函数末尾、右花括号前补上技能状态：
+
+```js
+  for (const [fish, label] of [['shark','锤头鲨 ↓ → A'], ['sail','旗鱼 ← → A']]) {
+    const left = Math.max(0, s[fish+'Ready'] - s.t)
+    const button = el(fish)
+    button.disabled = !s[fish] || left > 0 || s.phase !== '航行'
+    button.textContent = label + (!s[fish] ? ' · 未获得' : left ? ' · '+Math.ceil(left/1000)+' 秒' : ' · 已获得')
+  }
+```
+
+普通档向左接第一人，先用按钮清礁，观察最近的一块红点消失。立刻手挫一次，红点数应保持；航时走满十秒后再手挫，第二块才会消失。注意招式里的 → 也会打右舵，召唤后要为下个救生圈重新定舵。若画面清掉的礁仍然扣血，检查 `cross` 和 `draw` 是否都读取同一份索引表。
+
+## 对照试玩版的技能记录
+
 打开[离线试玩](play.html)，在「出港准备」选普通难度，展开「航海日志与教学」里的技能事件记录。启航后向左舷接起第一名船员，达成「首次救援」，锤头鲨会自动加入。看一眼成就记录，再盯着海图上的第一块红礁，依次按 **↓、→、字母 A**，三个键可以逐个松开。看到鲨鱼游向暗礁、礁石消失、按钮进入冷却，说明释放成功。观察区会留下「按键序列 → cast(breaker) → 清除一处暗礁」。趁冷却再输一次，比较最后一项。方向键同时可以操舵，准备接人时记得看一眼船头。
 
 ## 一个按钮和三个键，怎样召唤同一条鱼？

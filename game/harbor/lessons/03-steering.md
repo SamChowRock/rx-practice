@@ -1,5 +1,105 @@
 # 3 · 已经按了左舵，为什么还会错过救生圈？
 
+## 动手搭建 · 用一份过线记录做出第一关
+
+这一节先在文字仪表上玩通第一关。把海面想成一条展开的纸带：船从 0 走到 1，救生圈在 0.075，航标在 0.15。普通难度全程 45000 毫秒，第一次接人的时刻就是 3375。把地图坐标留给下一节，结算只问“何时过线、当时在哪条航道”。
+
+新建 `routes.js`。在每关的表里用负百分数表示左边、正百分数表示右边，中线礁石单独列一组。提前排序让一帧跨过两个物件时，先接人再触礁的顺序仍然明确。
+
+```js
+export function route(name, goal, rafts, reefs, middle, gates) {
+  function sides(values, kind) {
+    return values.map(n => ({ at: Math.abs(n) / 100, lane: Math.sign(n), kind }))
+  }
+  const events = [...sides(rafts, 'raft'), ...sides(reefs, 'reef'),
+    ...middle.map(n => ({ at: n / 100, lane: 0, kind: 'reef' }))]
+  return { name, goal, events: events.sort((a, b) => a.at - b.at), gates }
+}
+export const routes = [
+  route('西湾首航', 3, [-7.5,25.5,-39,56,-61,76], [-44.5,80.5], [21.5,64,94.5], [.15,.32,.5,.69,.87])
+]
+```
+
+先在纸上算一次转舵。设船从中线 0 去左舷 −1，离目标的距离每 180 毫秒变为原来的约 37%。那么提前 50 毫秒转舵，到过线时距离左舷还有约 0.76，超出 0.32 的救援范围；提前一秒则只剩约 0.004。相同的公式既能询问“现在画在哪”，也能回到“救生圈刚好经过船头时在哪”。如果只比较 `lane === event.lane`，晚到的指令会像瞬移一样救到人。
+
+替换 `rules.js`。先写文件的前半段：
+
+```js
+import { routes } from './routes.js'
+export const modes = {
+  简单: { duration: 54000, window: 1200, perfect: 460, limit: 4 },
+  普通: { duration: 45000, window: 1100, perfect: 360, limit: 3 },
+  困难: { duration: 36000, window: 650, perfect: 210, limit: 2 }
+}
+export function initial(level, mode) {
+  return { level, mode, phase: '暂停', last: 0, t: 0, lane: 0, from: 0, turned: 0,
+    cursor: 0, gate: 0, aboard: 0, delivered: 0, damage: 0, score: 0 }
+}
+export function position(s, t) {
+  return s.lane + (s.from - s.lane) * Math.exp(-(t - s.turned) / 180)
+}
+function cross(s, event, time) {
+  if (Math.abs(position(s, time) - event.lane) > .32) return
+  if (event.kind === 'raft') s.aboard = Math.min(2, s.aboard + 1)
+  else s.damage++
+}
+```
+
+还差一个容易漏的对象：一盏灯的**最后期限**。例如同一帧跨过灯的期限和一块暗礁，若错过灯已经导致失败，就应当停在灯那里。分别看下一件物品和下一盏灯的期限，取较早的来结算，直到它们都在本次航程之外。灯窗右端允许点亮，故期限只在严格越过时算错过。物件正好在船头时就要结算，用小于等于。
+
+把下面这段接在同一个 `rules.js` 末尾：
+
+```js
+export function advance(old, action) {
+  if (action.type === 'resume') return { ...old, phase: '航行', last: action.now }
+  if (old.phase !== '航行') return old
+  const s = { ...old, last: action.now }
+  const cfg = modes[s.mode], water = routes[s.level]
+  const delta = Math.max(0, action.now - old.last)
+  const end = Math.min(cfg.duration, old.t + delta)
+  while (true) {
+    const event = water.events[s.cursor]
+    const at = event ? event.at * cfg.duration : Infinity
+    const center = water.gates[s.gate] * cfg.duration
+    const deadline = Number.isFinite(center) ? center + cfg.window : Infinity
+    if (at <= end && at <= deadline) {
+      cross(s, event, at)
+      s.cursor++
+      s.t = at
+    } else if (deadline < end) {
+      s.damage++
+      s.gate++
+      s.t = deadline
+    } else break
+    if (s.damage >= cfg.limit) return { ...s, phase: '失航' }
+  }
+  s.t = end
+  if (action.type === 'steer') {
+    s.from = position(s, end)
+    s.turned = end
+    s.lane = action.lane
+  }
+  if (action.type === 'flash') {
+    const error = Math.abs(end - water.gates[s.gate] * cfg.duration)
+    if (error <= cfg.window && Math.abs(position(s, end)) <= .32) {
+      s.score += (error <= cfg.perfect ? 150 : 100) + 200 * s.aboard
+      s.delivered += s.aboard
+      s.aboard = 0
+      s.gate++
+    }
+  }
+  if (end === cfg.duration) s.phase = s.delivered >= water.goal ? '抵港' : '失航'
+  else if (action.type === 'pause') s.phase = '暂停'
+  return s
+}
+```
+
+在简单档先给左舵，等 `aboard` 变成 1 就回中线。第一座灯在 8100 毫秒，约第八秒点「点灯」，看到 `delivered:1`、`aboard:0`；正中得 350 分。先点灯后才回中线会怎样？`flash` 当场检查实际位置，按钮不会替你保留一次待执行的交接。试着故意错过一盏灯，观察 `gate` 和 `damage` 同时加一。等到画面里出现红礁后，用同一条规则就能解释撞礁和错过灯为什么都会缩短航程。
+
+## 对照试玩版的转舵轨迹
+
+下面分析试玩版采用的带横向速度的转向模型。你刚写的指数趋近已经能平滑移动，但反向打舵的瞬间速度会改变；试玩版再保留转舵瞬间的速度，让船身回摆也连续。
+
 第一关普通难度全程 45000 毫秒，第一个救生圈在全程 7.5% 的左舷，也就是第 3375 毫秒。设两名玩家都按了左键，一人在 2375 毫秒按，另一人在 3325 毫秒按。下一帧如果都在 4000 才到，此时两艘船都已靠左。只检查这一帧的船位，会给谁多救一人？
 
 ## 舵台上的三个位置，其实有两种读法

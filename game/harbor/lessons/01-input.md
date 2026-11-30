@@ -1,5 +1,84 @@
 # 1 · 点一下「启航」，谁开始接收输入？
 
+## 动手搭建 · 先让两种输入说同一种话
+
+这七节共用你自己的目录。最后的作品用 Canvas 2D 画十条水道，靠舵位接人、在航标交接，达成成就后能用按钮或组合键召唤鱼。先做最小的一步：按左键和点左舷按钮时，页面都显示同一条动作。此时还不需要船，也不用下载成品源码。
+
+在终端用 Node.js 24+ 建一个空工程。后面写到的文件都放在这里。esbuild 会把浏览器读不懂的包名解析到本地安装的 RxJS，并在保存文件后重新构建。
+
+```sh
+mkdir my-harbor
+cd my-harbor
+npm init -y
+npm pkg set type=module
+npm install rxjs@7.8.2
+npm install -D esbuild@0.25.1
+npm pkg set 'scripts.dev=esbuild main.js --bundle --outfile=bundle.js --servedir=. --serve=127.0.0.1:8080'
+```
+
+新建 `index.html`。选择框留给出港设置，画布用固定的逻辑坐标；手机缩小时只改变显示宽度。把按钮放在画布外面，浏览器本来就支持用 Tab 键找到它们。
+
+```html
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的雾港</title>
+<style>
+  body { max-width: 50rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui }
+  canvas { display: block; width: 100%; background: #123b49; margin: 1rem 0 }
+  button, select { font: inherit; margin: .2rem }
+</style>
+<h1>我的雾港</h1>
+<label>航线 <select id="route"><option value="0">西湾首航</option></select></label>
+<label>难度 <select id="mode"><option>简单</option><option selected>普通</option><option>困难</option></select></label>
+<button id="start">启航</button><button id="pause">暂停 / 继续</button><button id="dock">放弃本局</button>
+<canvas width="800" height="400" aria-label="航线与船位"></canvas>
+<p id="status">待出港</p>
+<div id="helm">
+  <button data-code="ArrowLeft">左舷</button><button data-code="ArrowUp">中线</button>
+  <button data-code="ArrowRight">右舷</button><button data-code="Space">点灯</button>
+</div>
+<div id="fish"></div>
+<script src="./bundle.js"></script>
+</html>
+```
+
+新建 `controls.js`。先问“哪些浏览器事件应该进入游戏”。例如按住方向键会产生重复的 keydown，选择难度时也要用方向键。入口过滤掉这两种情况。键盘和按钮各自提取一个字符串，合并以后才翻译成动作。一旦进入结算层，鼠标玩家和键盘玩家就遵循同一条规则。
+
+```js
+import { fromEvent, merge, filter, map, share } from 'rxjs'
+export const el = id => document.getElementById(id)
+export const clicks = id => fromEvent(el(id), 'click')
+const lanes = { ArrowLeft: -1, ArrowUp: 0, ArrowRight: 1 }
+const accepted = [...Object.keys(lanes), 'ArrowDown', 'KeyA', 'KeyP', 'Space']
+export const keys = fromEvent(document, 'keydown').pipe(
+  filter(e => !e.repeat && !e.target.closest?.('select,input,textarea')),
+  filter(e => accepted.includes(e.code)),
+  filter(e => !(e.code === 'Space' && e.target.closest?.('button'))),
+  map(e => { e.preventDefault(); return e.code }),
+  share()
+)
+const buttons = clicks('helm').pipe(map(e => e.target.closest('button')?.dataset.code))
+export const helm = merge(keys, buttons).pipe(
+  filter(code => code in lanes || code === 'Space'),
+  map(code => code === 'Space' ? { type: 'flash' } : { type: 'steer', lane: lanes[code] })
+)
+```
+
+新建 `main.js`。这是本节完整的入口文件。
+
+```js
+import { el, helm } from './controls.js'
+helm.subscribe(action => { el('status').textContent = JSON.stringify(action) })
+```
+
+运行 `npm run dev`，打开终端显示的本机地址。点「左舷」，再点画布并按 ←，两次都应显示 `{"type":"steer","lane":-1}`。按 ↓ 此时不会给舵，它留给第五节的招式。若方向键移动了下拉框，先把焦点移回画布区域。后续每节保存后刷新同一地址；中断学习后回到这个目录再运行同一条命令。
+
+## 对照试玩版的输入
+
+下面的实验可在另一个终端进入教程仓库运行。后续标有“对照试玩版”的段落也使用仓库里的 TypeScript，自己的小游戏只需跟做每节开头的“动手搭建”。
+
 在[离线游戏](../play.html)选择第 1 关、普通难度。先点「启航」，马上按一下左方向键。注意两个反馈发生的先后：舵台先选中「左舷」，随后船才逐渐靠向左边。前一个变化只需要一次按键，后一个变化需要时间经过。我们先搭出能表达这两件事的输入流，第 3 节再让船真正转弯。
 
 ## 从浏览器事件提取游戏需要的东西
