@@ -1,0 +1,86 @@
+# 1 · 点一下「启航」，谁开始接收输入？
+
+在[离线游戏](../play.html)选择第 1 关、普通难度。先点「启航」，马上按一下左方向键。注意两个反馈发生的先后：舵台先选中「左舷」，随后船才逐渐靠向左边。前一个变化只需要一次按键，后一个变化需要时间经过。我们先搭出能表达这两件事的输入流，第 3 节再让船真正转弯。
+
+## 从浏览器事件提取游戏需要的东西
+
+点击事件携带目标元素、鼠标坐标等信息。游戏按钮却有三种含义：待出港时开始一局，航行时点灯，暂停时继续。打开浏览器入口，先读 `primary()` 的三个分支，再往上读 `start()`。第一次点击会把初始状态送进 `start$`；进入航行后再次点击，会给 `flash$` 送一个通知。按钮仍是页面上同一个按钮，含义取决于当时的 `phase`。[浏览器接线](../main.ts)
+
+这里的 `Subject` 可以从两边看：事件回调拿着它调用 `next`，把通知送进去；游戏订阅它，取得从订阅时刻起发生的通知。普通的 `Subject` 不保存以前的按键。方向键处理还有一步，将当前目标航道加一或减一，限制在 -1、0、1，再发给 `helm$`。直接点击「左舷」则发出 -1。这样下游处理的是目标航道，鼠标和键盘都能驱动它。
+
+## 先接一条线，再把时钟接进来
+
+在项目根目录使用 Node.js 24+，安装过依赖后运行 `node`。每节从一个新的 Node 会话开始，本节内按顺序粘贴。下面的 `now` 代替浏览器的 `performance.now()`，可以让一个按键恰好发生在两帧之间。
+
+```js
+const { Subject, merge, map, scan } = await import('rxjs')
+const { advance, initial } = await import('./game/harbor/game.ts')
+const frame = new Subject()
+const helm = new Subject()
+let now = 0
+const actions = merge(
+  frame.pipe(map(() => ({ type: 'frame', now }))),
+  helm.pipe(map(lane => ({ type: 'helm', lane, now })))
+)
+const audit = actions.subscribe(a => console.log(a.type, a.now))
+now = 16
+frame.next()
+now = 21
+helm.next(-1)
+now = 32
+frame.next()
+audit.unsubscribe()
+```
+
+输出依次是 `frame 16`、`helm 21`、`frame 32`。读一遍 `merge` 里面的两条支路：两者都可以主动发出动作。倘若改为只在每次绘图时读取“最新方向”，第 21 毫秒就不会有独立的动作可供规则结算。一个按下又反向的过程甚至可能被压缩成最后一个目标。
+
+现在给动作流接上 `scan`。它把上次返回的状态交给下一次调用；多个动作靠这个返回值前后衔接。下面重新从时刻 0 启航，故意将浏览器时钟拨回 0，代表一场独立实验。
+
+```js
+now = 0
+const seed = advance(initial('rescue'), { type: 'resume', now })
+const game = actions.pipe(scan(advance, seed)).subscribe(s => {
+  console.log(s.phase, s.elapsed, s.lane, s.turn.at)
+})
+now = 16
+frame.next()
+now = 21
+helm.next(-1)
+now = 32
+frame.next()
+game.unsubscribe()
+```
+
+| 收到动作 | 局内航程 elapsed | 目标 lane | 这次转舵的起点 turn.at |
+|---|---:|---:|---:|
+| 第一帧 | 16 | 0 | 0 |
+| 左舵 | 21 | -1 | 21 |
+| 下一帧 | 32 | -1 | 21 |
+
+这里有两个容易在实现时碰到的细节。首先，给 `scan` 提供初始值，并不会单独输出这个初始值。页面开航时就需要显示「航行中」，因此真实实现用 `concat` 先交付一个带当前时刻的 `resume` 动作，再订阅帧、点灯、操舵和技能。其次，动作发生时要先算到该时刻，再安装新的舵向。否则 16 到 21 毫秒之间的一段旧航程，会被误算进新转弯。[航行流与状态更新](../game.ts)
+
+## 自己补上 `scan` 里面的三行
+
+先只支持帧和舵，自己实现一个最小的累计函数。它需要记住上一个时刻和目标航道。若你写成每收到一次通知就让航程加 16，连续两次同步按键也会把船凭空往前推 32 毫秒。下面用同一时刻连续打两次舵来挑出这个错误。
+
+```js
+function steerOnly(previous, action) {
+  const delta = action.now - previous.last
+  const lane = action.type === 'helm' ? action.lane : previous.lane
+  return { last: action.now, elapsed: previous.elapsed + delta, lane }
+}
+const minimal = actions.pipe(scan(steerOnly, {last:0,elapsed:0,lane:0}))
+  .subscribe(s => console.log(s.elapsed,s.lane))
+now = 21
+helm.next(-1)
+helm.next(1)
+now = 32
+frame.next()
+minimal.unsubscribe()
+```
+
+三行应为 `21 -1`、`21 1`、`32 1`。第二次打舵时，时间差为零，目标仍可以改变；下一个帧动作没带航道，沿用上次的 1。这个小函数假定时钟单调向前，只有一种航速。翻回真实的 `advance`，就能给多出来的代码找到出处：它先将负时间差限制为零，按冲刺剩余量算本次能走多远，再限制船不会越过终点。读者可以从这三行开始，一条规则一条规则地往回加。
+
+**自己改一次。** 重跑使用 `advance` 的那段，把 `helm.next(-1)` 移到第 32 毫秒的 `frame.next()` 后面。你应看到第 32 毫秒先产生一份居中状态，随后同一时刻再产生一份左舵状态。时间戳相同，两个同步调用仍有先后。这一点也会决定压在救生圈边缘换道时能不能接到人。
+
+[下一节 · 暂停和重开分别收走什么](02-lifetime.md)

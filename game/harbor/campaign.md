@@ -49,3 +49,33 @@ for (const end of [801, 800]) {
 达到交接目标并抵港后，点「进入下一关」，在出港页确定难度后启航。出港前能从关卡菜单预览所有海图，以及重玩已经解锁的航线。试着依次预览「折返水道」和「逆流弯」，看第四座航标在哪一段弯道，两张海图的终点分别在哪一边。想知道同一关换难度时，画面怎样对齐新的点灯窗口，可以在[海图与 Canvas 2D 实验](chart.md)重放同一次点灯。本地记录跟随当前浏览器和页面位置。页面若提示存储不可用，仍可在本次打开期间连续游玩。
 
 退出 Node 提示符（`.exit`），在项目根目录运行 `node --test game/harbor/campaign.test.ts`。第一条测试让同一艘船依次走完十张事件表，每次过关都写入并重新读取日志。读这条测试时可以追问：只检查「已抵港」，能发现末关少接一个人吗？看看它在哪一步还比较了交接人数和本关目标。
+
+## 把一次召唤拆到最后一次写状态
+
+清礁有三个可观察的时刻。第一名乘员上船，`crossEncounter` 更新 `aboard` 并把新状态交给 `awardSkills`。解锁锤头鲨的条件读取 `aboard + delivered`，所以把人交出去以后，这项成就仍成立。等到累计交接第三人，另一个条件单独读取 `delivered`，才授予旗鱼。若误把两个条件都写成上船人数，船上一直只有两个座位，第二项成就可能永远无法触发。
+
+获得技能后，点按钮或按完三键才会产生召唤请求。页面用 `tap` 留下输入来源，方便教学面板展示；真正改变航程的是进入 `scan` 的动作。手挫只接受非重复的按键通知，因此按住方向键等系统自动重复，不能靠重复事件拼出整招。识别函数只检查最近三个键，掺入一个其他字母就会破坏这一串顺序。
+
+最后看看规则怎样修改状态。在项目根目录新开 `node`。实验从已有锤头鲨的第一关开始，这样可以只研究一次释放，不用反复开船解锁。
+
+```js
+const { advance, initial } = await import('./game/harbor/game.ts')
+const sailing = advance(initial('rescue',1,['breaker']), {type:'resume',now:0})
+const cast = (s, now) => advance(s,{type:'cast',skill:'breaker',now})
+const firstCast = cast(sailing,100)
+const repeated = cast(firstCast,200)
+const pastReef = advance(repeated,{type:'frame',now:9700})
+for (const s of [sailing,firstCast,repeated,pastReef]) {
+  console.log(s.elapsed, s.cleared, s.readyAt.breaker, s.nextEncounter, s.groundings)
+}
+```
+
+沿着输出依次核对：
+
+1. 第一次召唤从索引 0 开始寻找尚未经过的暗礁。索引 0 是救生圈，索引 1 才是礁石。结果 `cleared` 变为 `[1]`。这一步也把下次可用时刻设为 `100 + 10000 = 10100`，单位是局内航程毫秒。
+2. 第 200 毫秒再次请求。航程已推进到 200，但当前航程小于 10100，暗礁清单和下次可用时刻都沿用上次的值。若每次按键都延长冷却，玩家连续尝试反而会一直无法召唤。
+3. 第 9700 毫秒船已跨过第一个救生圈和第一块礁石，`nextEncounter` 到 2，船损中的触礁次数仍是 0。`cleared` 存的是事件索引；保留原事件表顺序，后来遇见同一索引便能跳过伤害。画面也用这份清单隐藏红礁。鲨鱼游向目标的短动画由 `cast.at` 驱动，动画掉帧不会改变清礁时刻。
+
+**换一项条件。** 把 `cast(firstCast,200)` 改成 `cast(firstCast,10100)`，只打印这次释放后的状态。正好到期可以再发，索引 1 已经过，下一块侧礁在索引 4，于是清单应为 `[1,4]`。先写出你预期的冷却截止时刻，再对照 `readyAt.breaker`。继续做存档实验时，这两个索引和截止时刻都值得保存。
+
+[下一节 · 刷新时该把哪些东西带走](lessons/06-save.md)
