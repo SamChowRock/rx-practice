@@ -1,5 +1,5 @@
 import { Subject, animationFrames, fromEvent } from 'rxjs';
-import { damage, encounters, laneNames, gates, initial, offset, voyageStates, voyages, type Lane, type Mode, type State } from './game.ts';
+import { inLane, damage, encounters, laneNames, gates, initial, offset, voyageStates, voyages, type Lane, type Mode, type State } from './game.ts';
 import { chart } from './chart.ts';
 
 function el<T extends HTMLElement>(id: string) { return document.getElementById(id) as T; }
@@ -56,7 +56,7 @@ function render(s:State) {
   }
   if(s.phase==='paused')feedback='航程已暂停，继续后从这里出发。';
   if(s.phase==='lost')feedback='本次航行已结束，可以重新启航。';
-  if(rescue && s.phase==='sailing' && !freshFeedback && s.lane!==0 && Math.abs(delta)<=v.window)feedback='航标已到 · 回中线点灯';
+  if(rescue && s.phase==='sailing' && !freshFeedback && !inLane(s,0) && Math.abs(delta)<=v.window)feedback='航标已到 · 回中线点灯';
   write('feedback',feedback);
   el('overlay').hidden=!ended&&s.phase!=='paused';
   if(!el('overlay').hidden){

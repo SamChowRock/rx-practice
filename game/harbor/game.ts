@@ -29,16 +29,34 @@ export type Mark = 'perfect' | 'lit' | 'miss';
 export type Phase = 'idle' | 'sailing' | 'paused' | 'arrived' | 'lost';
 export type State = {
   mode: Mode; phase: Phase; elapsed: number; last: number; marks: Mark[];
-  lane: Lane; nextEncounter: number; aboard: number; delivered: number; groundings: number;
+  lane: Lane; turn: { at: number; position: number; velocity: number };
+  nextEncounter: number; aboard: number; delivered: number; groundings: number;
   score: number; message: string; flashAt: number; feedbackAt: number;
 };
 type Action = { type: 'resume' | 'pause' | 'frame' | 'flash'; now: number } | { type: 'helm'; lane: Lane; now: number };
 
 export function initial(mode: Mode): State {
   return { mode, phase: 'idle', elapsed: 0, last: 0, marks: [], score: 0,
-    lane: 0, nextEncounter: 0, aboard: 0, delivered: 0, groundings: 0,
+    lane: 0, turn: { at: 0, position: 0, velocity: 0 }, nextEncounter: 0, aboard: 0, delivered: 0, groundings: 0,
     message: '船头进入绿色光圈时点灯。', flashAt: -Infinity, feedbackAt: -Infinity };
 }
+// 临界阻尼转向，速度单位为航道宽度/秒。换目标时沿用当时的船位和横向速度。
+export function steering(s: State, elapsed = s.elapsed) {
+  const seconds = Math.max(0, elapsed - s.turn.at) / 1000;
+  const rate = 4.5;
+  const distance = s.turn.position - s.lane;
+  const coefficient = s.turn.velocity + rate * distance;
+  const decay = Math.exp(-rate * seconds);
+  return {
+    position: s.lane + (distance + coefficient * seconds) * decay,
+    velocity: (s.turn.velocity - rate * coefficient * seconds) * decay,
+  };
+}
+
+export function inLane(s: State, lane: Lane, elapsed = s.elapsed) {
+  return Math.abs(steering(s, elapsed).position - lane) <= .32;
+}
+
 export function offset(s: State) {
   const gate = gates[s.marks.length];
   return gate === undefined ? Infinity : s.elapsed - gate * voyages[s.mode].duration;
@@ -54,7 +72,7 @@ function mark(s: State, result: Mark, message: string): State {
 // 每次向前推进时依次结算经过的位置。低帧率下也不能跳过暗礁或重复接人。
 function crossEncounter(s: State, event: Encounter): State {
   const next = { ...s, nextEncounter: s.nextEncounter + 1 };
-  if (s.lane !== event.lane) return next;
+  if (!inLane(s, event.lane, event.at * voyages[s.mode].duration)) return next;
   if (event.kind === 'raft') {
     const full = s.aboard === 2;
     return { ...next, aboard: full ? 2 : s.aboard + 1, feedbackAt: s.elapsed,
@@ -84,9 +102,12 @@ export function advance(state: State, action: Action): State {
   if (s.phase === 'lost') return s;
   if (elapsed >= rules.duration) return { ...s, phase: 'arrived', message: '邮船已靠岸' };
   if (action.type === 'pause') return { ...s, phase: 'paused' };
-  if (action.type === 'helm') return s.mode === 'rescue' ? { ...s, lane: action.lane } : s;
+  if (action.type === 'helm') {
+    if (s.mode !== 'rescue' || action.lane === s.lane) return s;
+    return { ...s, lane: action.lane, turn: { at: elapsed, ...steering(s) } };
+  }
   if (action.type !== 'flash' || s.marks.length === gates.length || elapsed - s.flashAt < 350) return s;
-  if (s.lane !== 0) return { ...s, message: '回到中线再点灯', feedbackAt: elapsed };
+  if (!inLane(s, 0)) return { ...s, message: '回到中线再点灯', feedbackAt: elapsed };
   const distance = Math.abs(offset(s));
   s = { ...s, flashAt: elapsed, feedbackAt: elapsed };
   if (distance > 1250) return { ...s, message: '航标还远，再等一等' };

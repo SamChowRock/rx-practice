@@ -1,4 +1,4 @@
-import { encounters, gates, voyages, type Lane, type State } from './game.ts';
+import { encounters, gates, voyages, steering, type State } from './game.ts';
 
 type Point = [number, number];
 type Pen = CanvasRenderingContext2D;
@@ -23,11 +23,13 @@ function position(f: number): Point {
   const a=route[i-1], b=route[i], t=(target-lengths[i-1])/(lengths[i]-lengths[i-1]);
   return [a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])];
 }
-function lanePosition(f: number, lane: Lane): Point {
+function lanePosition(f: number, lane: number): Point {
   const [x,y] = position(f);
   const ahead = position(f + .003), behind = position(f - .003);
   const angle = Math.atan2(ahead[1] - behind[1], ahead[0] - behind[0]);
-  const shift = lane * 30 * Math.min(1, f / .05, (1 - f) / .04);
+  const taper = Math.min(1, f / .05, (1 - f) / .04);
+  const width = 32 + 6 * Math.sin(4 * Math.PI * f + lane);
+  const shift = lane * width * taper * taper * (3 - 2 * taper);
   return [x - Math.sin(angle) * shift, y + Math.cos(angle) * shift];
 }
 
@@ -121,7 +123,6 @@ function baseChart():HTMLCanvasElement {
 }
 function ship(c:Pen,x:number,y:number,angle:number) {
   c.save();c.translate(x,y);c.rotate(angle);
-  line(c,[[-24,-4],[-34,-6],[-46,-5]],'#cee6d19a',1.7);line(c,[[-24,3],[-40,5],[-53,4]],'#cee6d17a',1.5);
   shape(c,[[2,3],[-10,11],[-27,9],[-27,-3],[-9,-5]],'#092d34aa');
   shape(c,[[0,0],[-9,7],[-23,7],[-27,3],[-27,-5],[-22,-8],[-9,-7]],'#f5ddac');
   shape(c,[[-2,0],[-10,5],[-22,5],[-24,2],[-24,-4],[-20,-6],[-10,-5]],'#c47748');
@@ -138,6 +139,7 @@ export function chart(canvas: HTMLCanvasElement) {
   for (const lane of [-1,1] as const) {
     line(sea,Array.from({length:151},(_,i)=>lanePosition(i/150,lane)),'#add8d577');
   }
+  const wake: { time: number; left: Point; right: Point }[] = [];
   return (s:State)=>{
     c.drawImage(s.mode === 'rescue' ? rescueBase : base,0,0,W,H);
     const v=voyages[s.mode], f=s.elapsed/v.duration;
@@ -159,8 +161,30 @@ export function chart(canvas: HTMLCanvasElement) {
       else circle(c,x,y,mark?4:2,color,true);
       label(c,'0'+(i+1),x-7,y-(active?r:9)-10,color,11);
     });
-    const p=lanePosition(f,s.lane), ahead=position(Math.min(1,f+.003)), behind=position(Math.max(0,f-.003));
+    const motion = steering(s);
+    const p = lanePosition(f, motion.position);
+    // 沿当前船速取切线，让船首同时反映航道弯度与换舷速度。
+    const sample = .02;
+    const fore = lanePosition(Math.min(1,f + sample*1000/v.duration), motion.position + motion.velocity*sample);
+    const aft = lanePosition(Math.max(0,f - sample*1000/v.duration), motion.position - motion.velocity*sample);
+    const angle = Math.atan2(fore[1]-aft[1],fore[0]-aft[0]);
+    if (!s.elapsed || (wake.length && s.elapsed < wake[wake.length-1].time)) wake.length = 0;
+    while (wake.length && s.elapsed - wake[0].time > 1200) wake.shift();
+    const stern = (side: number): Point => [
+      p[0] - 24*Math.cos(angle) - side*4*Math.sin(angle),
+      p[1] - 24*Math.sin(angle) + side*4*Math.cos(angle),
+    ];
+    if (s.phase === 'sailing' && (!wake.length || s.elapsed - wake[wake.length-1].time >= 45)) {
+      wake.push({time:s.elapsed,left:stern(-1),right:stern(1)});
+    }
+    for (let i=1;i<wake.length;i++) {
+      const before=wake[i-1], after=wake[i];
+      c.save(); c.globalAlpha=.55*(1-(s.elapsed-before.time)/1200);
+      line(c,[before.left,after.left],'#cee6d1',1.4);
+      line(c,[before.right,after.right],'#cee6d1',1.4);
+      c.restore();
+    }
     if(s.elapsed-s.flashAt<430){const t=(s.elapsed-s.flashAt)/430;c.save();c.globalAlpha=1-t;circle(c,p[0],p[1],6+35*t,'#ffdb81');c.restore();}
-    ship(c,...p,Math.atan2(ahead[1]-behind[1],ahead[0]-behind[0]));
+    ship(c,...p,angle);
   };
 }

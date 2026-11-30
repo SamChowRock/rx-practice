@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { NEVER } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
-import { advance, gates, initial, voyageStates, voyages, type State } from './game.ts';
+import { steering, advance, gates, initial, voyageStates, voyages, type State } from './game.ts';
 
 const leave = () => advance(initial('calm'), { type: 'resume', now: 0 });
 const first = gates[0] * voyages.calm.duration;
@@ -67,9 +67,9 @@ test('重新启航撤掉旧时钟，迷航时发出最后一帧并清理', () =>
 test('救生圈按过线时的航道结算，船员在中线点灯后交接', () => {
   let s = advance(initial('rescue'), { type: 'resume', now: 0 });
   s = advance(s, { type: 'helm', lane: -1, now: 1000 });
-  s = advance(s, { type: 'flash', now: 6750 });
+  s = advance(s, { type: 'flash', now: 5800 });
   assert.deepEqual([s.aboard,s.marks,s.score],[1,[],0]);
-  s = advance(s, { type: 'helm', lane: 0, now: 6800 });
+  s = advance(s, { type: 'helm', lane: 0, now: 5900 });
   s = advance(s, { type: 'flash', now: 6850 });
   assert.deepEqual([s.delivered,s.aboard,s.score],[1,0,350]);
   s = advance(s, { type: 'helm', lane: 1, now: 10000 });
@@ -100,4 +100,28 @@ test('救援航线可满载交接并完成任务，最后一座航标后仍要�
   helm(1,32000); helm(0,35000); signal(39150); helm(-1,41000);
   s = advance(s,{type:'frame',now:45000});
   assert.deepEqual([s.phase,s.delivered,s.score,s.groundings],['arrived',6,1950,0]);
+});
+
+test('反打舵保留船位和转向速度，暂停期间舵效冻结', () => {
+  let s = advance(initial('rescue'), {type:'resume',now:0});
+  s = advance(s,{type:'helm',lane:-1,now:1000});
+  const moving = steering(s,1250);
+  assert.ok(moving.position < 0 && moving.position > -1 && moving.velocity < 0);
+  s = advance(s,{type:'helm',lane:1,now:1250});
+  assert.ok(Math.abs(steering(s).position - moving.position) < 1e-12);
+  assert.equal(steering(s).velocity,moving.velocity);
+  s = advance(s,{type:'pause',now:1300});
+  const frozen = steering(s);
+  s = advance(s,{type:'resume',now:9000});
+  assert.deepEqual(steering(s),frozen);
+  s = advance(s,{type:'frame',now:11000});
+  assert.ok(steering(s).position > .99);
+});
+
+test('临过线才打舵，大步跳帧也按经过救生圈那一刻的船位判定', () => {
+  let s = advance(initial('rescue'), {type:'resume',now:0});
+  s = advance(s,{type:'helm',lane:-1,now:3325});
+  s = advance(s,{type:'frame',now:4800});
+  assert.ok(steering(s).position < -.98);
+  assert.equal(s.aboard,0);
 });
