@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="310" viewBox="0 0 448 310" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">关窗时撤掉的是哪个函数？</title>
+  <desc id="desc">订阅前监听名单为空。listenForLines 登记 forward，并把能撤掉同一个 forward 的函数返回给 RxJS。发送正在打包时 forward 仍在名单中。主动退订触发清理后名单重新变空。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
+    .f-ink { fill: #203647; }
+    .f-muted { fill: #455d6a; }
+    .f-paper { fill: #f6f9fb; }
+    .f-purple { fill: #614488; }
+    .f-purplebg { fill: #eee9f7; }
+    .f-surface { fill: #ffffff; }
+    .s-grid { stroke: #becdd5; }
+    .s-purple { stroke: #614488; }
+    @media (prefers-color-scheme: dark) {
+      .f-ink { fill: #edf4fa; }
+      .f-muted { fill: #c0d1df; }
+      .f-paper { fill: #192735; }
+      .f-purple { fill: #d6c2f5; }
+      .f-purplebg { fill: #393246; }
+      .f-surface { fill: #203242; }
+      .s-grid { stroke: #465c6b; }
+      .s-purple { stroke: #d6c2f5; }
+    }
+  </style>
+  <defs>
+    <marker id="end-purple" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-purple"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="308" rx="12" class="f-paper s-grid" stroke-width="1"/>
+  <text x="19" y="34" class="f-ink" font-size="24" font-weight="650" text-anchor="start">关窗时撤掉的是哪个函数？</text>
+  <text x="20" y="68" class="f-muted" font-size="17" font-weight="650" text-anchor="start">执行到这里</text>
+  <text x="279" y="68" class="f-muted" font-size="17" font-weight="650" text-anchor="start">line 的监听名单</text>
+  <path d="M19 78 L428 78" class="s-grid" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31 103 L31 266" class="s-purple" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-purple)"/>
+  <circle cx="31" cy="103" r="5" class="f-paper s-purple" stroke-width="2"/>
+  <text x="49" y="105" class="f-ink" font-size="18" font-weight="620" text-anchor="start">订阅前</text>
+  <text x="49" y="126" class="f-muted" font-size="15.8" font-weight="500" text-anchor="start">已经创建 liveExample</text>
+  <rect x="284" y="90" width="137" height="33" rx="6" class="f-surface s-grid" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="352.5" y="112" class="f-muted" font-size="17" font-weight="500" text-anchor="middle">空 · 0 个</text>
+  <circle cx="31" cy="159" r="5" class="f-paper s-purple" stroke-width="2"/>
+  <text x="49" y="161" class="f-ink" font-size="18" font-weight="620" text-anchor="start">打开面板</text>
+  <text x="49" y="182" class="f-muted" font-size="15.8" font-weight="500" text-anchor="start">on 登记这一次的 forward</text>
+  <rect x="284" y="146" width="137" height="33" rx="7" class="f-purplebg s-purple" stroke-width="1.5"/>
+  <text x="352.5" y="168.3" class="f-purple mono" font-size="17" font-weight="600" text-anchor="middle">[forward]</text>
+  <circle cx="31" cy="215" r="5" class="f-paper s-purple" stroke-width="2"/>
+  <text x="49" y="217" class="f-ink" font-size="18" font-weight="620" text-anchor="start">发出「正在打包」</text>
+  <text x="49" y="238" class="f-muted" font-size="15.8" font-weight="500" text-anchor="start">forward 把这一行送给面板</text>
+  <rect x="284" y="202" width="137" height="33" rx="7" class="f-purplebg s-purple" stroke-width="1.5"/>
+  <text x="352.5" y="224.3" class="f-purple mono" font-size="17" font-weight="600" text-anchor="middle">[forward]</text>
+  <circle cx="31" cy="271" r="5" class="f-paper s-purple" stroke-width="2"/>
+  <text x="49" y="273" class="f-ink" font-size="18" font-weight="620" text-anchor="start">调用 unsubscribe()</text>
+  <text x="49" y="294" class="f-muted" font-size="15.8" font-weight="500" text-anchor="start">off 撤掉同一个 forward</text>
+  <rect x="284" y="258" width="137" height="33" rx="6" class="f-surface s-grid" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="352.5" y="280" class="f-muted" font-size="17" font-weight="500" text-anchor="middle">空 · 0 个</text>
+</svg>

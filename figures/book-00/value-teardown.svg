@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="242" viewBox="0 0 448 242" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">最后一条错误和退订各往哪儿走？</title>
+  <desc id="desc">第二条错误从 live，经 concat、filter 和 take 传到面板。取够两条时，take 完成这次提醒，退订沿着已有订阅向来源传回。fromEvent 因而撤下监听器，监听数回到 0。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
+    .f-blue { fill: #235786; }
+    .f-bluebg { fill: #e4eef9; }
+    .f-green { fill: #096755; }
+    .f-greenbg { fill: #ddf3eb; }
+    .f-ink { fill: #203647; }
+    .f-muted { fill: #455d6a; }
+    .f-paper { fill: #f6f9fb; }
+    .f-purple { fill: #614488; }
+    .f-purplebg { fill: #eee9f7; }
+    .s-blue { stroke: #235786; }
+    .s-green { stroke: #096755; }
+    .s-grid { stroke: #becdd5; }
+    .s-muted { stroke: #455d6a; }
+    .s-purple { stroke: #614488; }
+    @media (prefers-color-scheme: dark) {
+      .f-blue { fill: #accffa; }
+      .f-bluebg { fill: #243d56; }
+      .f-green { fill: #92dfc2; }
+      .f-greenbg { fill: #193e39; }
+      .f-ink { fill: #edf4fa; }
+      .f-muted { fill: #c0d1df; }
+      .f-paper { fill: #192735; }
+      .f-purple { fill: #d6c2f5; }
+      .f-purplebg { fill: #393246; }
+      .s-blue { stroke: #accffa; }
+      .s-green { stroke: #92dfc2; }
+      .s-grid { stroke: #465c6b; }
+      .s-muted { stroke: #c0d1df; }
+      .s-purple { stroke: #d6c2f5; }
+    }
+  </style>
+  <defs>
+    <marker id="end-blue" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-blue"/></marker>
+    <marker id="end-muted" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-muted"/></marker>
+    <marker id="end-purple" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-purple"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="240" rx="12" class="f-paper s-grid" stroke-width="1"/>
+  <text x="19" y="34" class="f-ink" font-size="24" font-weight="650" text-anchor="start">最后一条错误和退订各往哪儿走？</text>
+  <text x="20" y="73" class="f-blue" font-size="18" font-weight="650" text-anchor="start">第二条错误交给面板</text>
+  <path d="M48 88 L403 88" class="s-blue" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-blue)"/>
+  <rect x="16" y="107" width="65" height="39" rx="7" class="f-bluebg s-blue" stroke-width="1.5"/>
+  <text x="48.5" y="132.1" class="f-blue mono" font-size="16.5" font-weight="600" text-anchor="middle">live</text>
+  <rect x="99" y="107" width="76" height="39" rx="7" class="f-bluebg s-blue" stroke-width="1.5"/>
+  <text x="137.0" y="132.1" class="f-blue mono" font-size="16.5" font-weight="600" text-anchor="middle">concat</text>
+  <rect x="194" y="107" width="70" height="39" rx="7" class="f-bluebg s-blue" stroke-width="1.5"/>
+  <text x="229.0" y="132.1" class="f-blue mono" font-size="16.5" font-weight="600" text-anchor="middle">filter</text>
+  <rect x="283" y="107" width="78" height="39" rx="7" class="f-purplebg s-purple" stroke-width="1.5"/>
+  <text x="322.0" y="132.1" class="f-purple mono" font-size="16.5" font-weight="600" text-anchor="middle">take(2)</text>
+  <rect x="378" y="107" width="56" height="39" rx="7" class="f-greenbg s-green" stroke-width="1.5"/>
+  <text x="406.0" y="132.1" class="f-green" font-size="16.5" font-weight="600" text-anchor="middle">面板</text>
+  <path d="M82 127 L96 127" class="s-muted" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-muted)"/>
+  <path d="M176 127 L191 127" class="s-muted" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-muted)"/>
+  <path d="M265 127 L280 127" class="s-muted" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-muted)"/>
+  <path d="M362 127 L375 127" class="s-muted" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-muted)"/>
+  <path d="M322 149 V178 H49 V149" class="s-purple" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-purple)"/>
+  <text x="335" y="174" class="f-purple" font-size="16.5" font-weight="650" text-anchor="start">取够两条</text>
+  <text x="20" y="203" class="f-purple" font-size="17" font-weight="650" text-anchor="start">退订传回 live</text>
+  <text x="20" y="226" class="f-ink" font-size="17" font-weight="500" text-anchor="start">fromEvent 移除监听器，监听数回到 0。</text>
+</svg>

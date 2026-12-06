@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="312" viewBox="0 0 448 312" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">返回的清理函数何时被调用？</title>
+  <desc id="desc">保留 complete 时，面板先读完。来源返回清理函数时订阅已关闭，立即释放，然后 subscribe 返回 closed 为 true 的订阅。省略 complete，来源返回的清理函数先被保存，subscribe 返回时 closed 为 false，稍后主动退订才释放。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
+    .f-green { fill: #096755; }
+    .f-ink { fill: #203647; }
+    .f-muted { fill: #455d6a; }
+    .f-paper { fill: #f6f9fb; }
+    .f-purple { fill: #614488; }
+    .s-green { stroke: #096755; }
+    .s-grid { stroke: #becdd5; }
+    .s-purple { stroke: #614488; }
+    @media (prefers-color-scheme: dark) {
+      .f-green { fill: #92dfc2; }
+      .f-ink { fill: #edf4fa; }
+      .f-muted { fill: #c0d1df; }
+      .f-paper { fill: #192735; }
+      .f-purple { fill: #d6c2f5; }
+      .s-green { stroke: #92dfc2; }
+      .s-grid { stroke: #465c6b; }
+      .s-purple { stroke: #d6c2f5; }
+    }
+  </style>
+  <defs>
+    <marker id="end-green" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-green"/></marker>
+    <marker id="end-purple" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-purple"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="310" rx="12" class="f-paper s-grid" stroke-width="1"/>
+  <text x="19" y="34" class="f-ink" font-size="24" font-weight="650" text-anchor="start">返回的清理函数何时被调用？</text>
+  <text x="20" y="68" class="f-green" font-size="18" font-weight="650" text-anchor="start">来源调用了 complete()</text>
+  <path d="M42 88 L42 163" class="s-green" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-green)"/>
+  <circle cx="42" cy="91" r="4.3" class="f-green" stroke-width="2"/>
+  <text x="58" y="97" class="f-ink" font-size="17" font-weight="620" text-anchor="start">面板读完</text>
+  <text x="211" y="97" class="f-muted" font-size="15.8" font-weight="500" text-anchor="start">complete() 报告结束</text>
+  <circle cx="42" cy="126" r="4.3" class="f-green" stroke-width="2"/>
+  <text x="58" y="132" class="f-ink" font-size="17" font-weight="620" text-anchor="start">释放读取</text>
+  <text x="211" y="132" class="f-muted" font-size="15.8" font-weight="500" text-anchor="start">返回的清理函数立即执行</text>
+  <circle cx="42" cy="161" r="4.3" class="f-green" stroke-width="2"/>
+  <text x="58" y="167" class="f-ink" font-size="17" font-weight="620" text-anchor="start">subscribe 返回</text>
+  <text x="211" y="167" class="f-muted" font-size="15.8" font-weight="500" text-anchor="start">checked.closed 为 true</text>
+  <path d="M19 186 L429 186" class="s-grid" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="20" y="212" class="f-purple" font-size="18" font-weight="650" text-anchor="start">如果省略 complete()</text>
+  <path d="M42 232 L42 287" class="s-purple" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-purple)"/>
+  <circle cx="42" cy="239" r="4.3" class="f-purple" stroke-width="2"/>
+  <text x="58" y="245" class="f-ink" font-size="17" font-weight="620" text-anchor="start">subscribe 返回</text>
+  <text x="211" y="245" class="f-muted" font-size="15.8" font-weight="500" text-anchor="start">checked.closed 为 false</text>
+  <circle cx="42" cy="281" r="4.3" class="f-purple" stroke-width="2"/>
+  <text x="58" y="287" class="f-ink" font-size="17" font-weight="620" text-anchor="start">释放读取</text>
+  <text x="211" y="287" class="f-muted" font-size="15.8" font-weight="500" text-anchor="start">后来主动 unsubscribe()</text>
+</svg>

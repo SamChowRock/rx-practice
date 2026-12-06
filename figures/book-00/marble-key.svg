@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="254" viewBox="0 0 448 254" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">一颗弹珠表示一次 next</title>
+  <desc id="desc">三行分别是三次读取。历史先发出 A 和 B，再由一条竖线表示 complete。中间空着的横线还在等。最后一行发出 A，再用叉号表示 error。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
+    .f-amber { fill: #904a22; }
+    .f-blue { fill: #235786; }
+    .f-bluebg { fill: #e4eef9; }
+    .f-green { fill: #096755; }
+    .f-greenbg { fill: #ddf3eb; }
+    .f-ink { fill: #203647; }
+    .f-muted { fill: #455d6a; }
+    .f-paper { fill: #f6f9fb; }
+    .f-purple { fill: #614488; }
+    .s-amber { stroke: #904a22; }
+    .s-blue { stroke: #235786; }
+    .s-green { stroke: #096755; }
+    .s-grid { stroke: #becdd5; }
+    .s-muted { stroke: #455d6a; }
+    .s-purple { stroke: #614488; }
+    @media (prefers-color-scheme: dark) {
+      .f-amber { fill: #ffca9e; }
+      .f-blue { fill: #accffa; }
+      .f-bluebg { fill: #243d56; }
+      .f-green { fill: #92dfc2; }
+      .f-greenbg { fill: #193e39; }
+      .f-ink { fill: #edf4fa; }
+      .f-muted { fill: #c0d1df; }
+      .f-paper { fill: #192735; }
+      .f-purple { fill: #d6c2f5; }
+      .s-amber { stroke: #ffca9e; }
+      .s-blue { stroke: #accffa; }
+      .s-green { stroke: #92dfc2; }
+      .s-grid { stroke: #465c6b; }
+      .s-muted { stroke: #c0d1df; }
+      .s-purple { stroke: #d6c2f5; }
+    }
+  </style>
+  <defs>
+    <marker id="end-muted" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-muted"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="252" rx="12" class="f-paper s-grid" stroke-width="1"/>
+  <text x="19" y="34" class="f-ink" font-size="24" font-weight="650" text-anchor="start">一颗弹珠表示一次 next</text>
+  <text x="20" y="65" class="f-muted" font-size="17" font-weight="500" text-anchor="start">三次读取分别看，沿横线从左向右读。</text>
+  <text x="18" y="105" class="f-ink" font-size="16.5" font-weight="620" text-anchor="start">读历史</text>
+  <path d="M100 99 L270 99" class="s-muted" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="139" cy="99" r="15" class="f-bluebg s-blue" stroke-width="2.1"/>
+  <text x="139" y="105" class="f-blue mono" font-size="18" font-weight="650" text-anchor="middle">A</text>
+  <circle cx="213" cy="99" r="15" class="f-greenbg s-green" stroke-width="2.1"/>
+  <text x="213" y="105" class="f-green mono" font-size="18" font-weight="650" text-anchor="middle">B</text>
+  <path d="M270 86 L270 112" class="s-purple" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="292" y="105" class="f-purple" font-size="17" font-weight="600" text-anchor="start">正常完成</text>
+  <text x="18" y="157" class="f-ink" font-size="16.5" font-weight="620" text-anchor="start">仍在等</text>
+  <path d="M100 151 L374 151" class="s-muted" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-muted)"/>
+  <text x="18" y="207" class="f-ink" font-size="16.5" font-weight="620" text-anchor="start">读取失败</text>
+  <path d="M100 201 L270 201" class="s-muted" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="139" cy="201" r="15" class="f-bluebg s-blue" stroke-width="2.1"/>
+  <text x="139" y="207" class="f-blue mono" font-size="18" font-weight="650" text-anchor="middle">A</text>
+  <path d="M262 193 L278 209" class="s-amber" fill="none" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M262 209 L278 193" class="s-amber" fill="none" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="292" y="207" class="f-amber" font-size="17" font-weight="600" text-anchor="start">读取出错</text>
+  <text x="20" y="239" class="f-blue" font-size="16.5" font-weight="500" text-anchor="start">A  开始构建</text>
+  <text x="192" y="239" class="f-green" font-size="16.5" font-weight="500" text-anchor="start">B  错误：找不到入口文件</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="325" viewBox="0 0 448 325" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">历史里没找到，才开始监听</title>
+  <desc id="desc">find 命中时，直接显示已有的错误。没有命中时登记 onLine。每来一条普通行就继续等，遇到第一条错误先撤监听，再显示这行。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
+    .f-blue { fill: #235786; }
+    .f-bluebg { fill: #e4eef9; }
+    .f-green { fill: #096755; }
+    .f-greenbg { fill: #ddf3eb; }
+    .f-ink { fill: #203647; }
+    .f-paper { fill: #f6f9fb; }
+    .f-purple { fill: #614488; }
+    .f-purplebg { fill: #eee9f7; }
+    .s-blue { stroke: #235786; }
+    .s-green { stroke: #096755; }
+    .s-grid { stroke: #becdd5; }
+    .s-purple { stroke: #614488; }
+    @media (prefers-color-scheme: dark) {
+      .f-blue { fill: #accffa; }
+      .f-bluebg { fill: #243d56; }
+      .f-green { fill: #92dfc2; }
+      .f-greenbg { fill: #193e39; }
+      .f-ink { fill: #edf4fa; }
+      .f-paper { fill: #192735; }
+      .f-purple { fill: #d6c2f5; }
+      .f-purplebg { fill: #393246; }
+      .s-blue { stroke: #accffa; }
+      .s-green { stroke: #92dfc2; }
+      .s-grid { stroke: #465c6b; }
+      .s-purple { stroke: #d6c2f5; }
+    }
+  </style>
+  <defs>
+    <marker id="end-blue" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-blue"/></marker>
+    <marker id="end-green" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-green"/></marker>
+    <marker id="end-purple" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-purple"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="323" rx="12" class="f-paper s-grid" stroke-width="1"/>
+  <text x="19" y="34" class="f-ink" font-size="24" font-weight="650" text-anchor="start">历史里没找到，才开始监听</text>
+  <rect x="126" y="54" width="196" height="40" rx="7" class="f-bluebg s-blue" stroke-width="1.5"/>
+  <text x="224.0" y="79.4" class="f-blue mono" font-size="16" font-weight="600" text-anchor="middle">saved.find(isError)</text>
+  <path d="M224 94 V108 H102 V148" class="s-blue" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-blue)"/>
+  <path d="M224 108 H304 V148" class="s-purple" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-purple)"/>
+  <text x="116" y="136" class="f-blue" font-size="17" font-weight="500" text-anchor="start">找到了</text>
+  <text x="318" y="136" class="f-purple" font-size="17" font-weight="500" text-anchor="start">没找到</text>
+  <rect x="19" y="151" width="167" height="58" rx="6" class="f-greenbg s-green" stroke-width="1.6"/>
+  <text x="102" y="177" class="f-green mono" font-size="18" font-weight="600" text-anchor="middle">show(found)</text>
+  <text x="102" y="198" class="f-green" font-size="16" font-weight="500" text-anchor="middle">显示历史里的错误</text>
+  <rect x="222" y="151" width="166" height="58" rx="6" class="f-purplebg s-purple" stroke-width="1.6"/>
+  <text x="305" y="175" class="f-purple" font-size="18" font-weight="600" text-anchor="middle">登记 onLine</text>
+  <text x="305" y="198" class="f-purple" font-size="16" font-weight="500" text-anchor="middle">等待下一行</text>
+  <path d="M390 180 H422 V244 H319 V212" class="s-purple" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-purple)"/>
+  <text x="367" y="233" class="f-purple" font-size="16" font-weight="600" text-anchor="middle">普通行</text>
+  <path d="M259 211 L259 269" class="s-green" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-green)"/>
+  <text x="208" y="249" class="f-green" font-size="16" font-weight="500" text-anchor="start">错误行</text>
+  <rect x="139" y="273" width="240" height="38" rx="7" class="f-greenbg s-green" stroke-width="1.5"/>
+  <text x="259.0" y="298.1" class="f-green" font-size="18" font-weight="600" text-anchor="middle">先 off，再 show(line)</text>
+</svg>

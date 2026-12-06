@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="247" viewBox="0 0 448 247" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">上传窗口会在哪个数值提醒？</title>
+  <desc id="desc">从左向右是已经保存的 20、60，以及打开窗口后收到的 75、90、100。虚线标出 90% 的提醒阈值。请判断哪一次进度更新应当显示，以及什么时候可以撤掉监听。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
+    .f-amber { fill: #904a22; }
+    .f-blue { fill: #235786; }
+    .f-ink { fill: #203647; }
+    .f-muted { fill: #455d6a; }
+    .f-paper { fill: #f6f9fb; }
+    .f-purple { fill: #614488; }
+    .s-amber { stroke: #904a22; }
+    .s-blue { stroke: #235786; }
+    .s-grid { stroke: #becdd5; }
+    .s-muted { stroke: #455d6a; }
+    .s-purple { stroke: #614488; }
+    @media (prefers-color-scheme: dark) {
+      .f-amber { fill: #ffca9e; }
+      .f-blue { fill: #accffa; }
+      .f-ink { fill: #edf4fa; }
+      .f-muted { fill: #c0d1df; }
+      .f-paper { fill: #192735; }
+      .f-purple { fill: #d6c2f5; }
+      .s-amber { stroke: #ffca9e; }
+      .s-blue { stroke: #accffa; }
+      .s-grid { stroke: #465c6b; }
+      .s-muted { stroke: #c0d1df; }
+      .s-purple { stroke: #d6c2f5; }
+    }
+  </style>
+  <defs>
+    <marker id="end-muted" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-muted"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="245" rx="12" class="f-paper s-grid" stroke-width="1"/>
+  <text x="19" y="34" class="f-ink" font-size="24" font-weight="650" text-anchor="start">上传窗口会在哪个数值提醒？</text>
+  <path d="M42 196 L428 196" class="s-muted" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-muted)"/>
+  <path d="M190 57 L190 202" class="s-grid" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <path d="M50 88.0 L425 88.0" class="s-amber" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <text x="42" y="94.0" class="f-amber" font-size="16" font-weight="620" text-anchor="end">90%</text>
+  <path d="M64 195 L64 172.0" class="s-blue" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="172.0" r="5.5" class="f-paper s-blue" stroke-width="2.6"/>
+  <text x="64" y="161.0" class="f-blue" font-size="18" font-weight="650" text-anchor="middle">20</text>
+  <path d="M132 195 L132 124.0" class="s-blue" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="124.0" r="5.5" class="f-paper s-blue" stroke-width="2.6"/>
+  <text x="132" y="113.0" class="f-blue" font-size="18" font-weight="650" text-anchor="middle">60</text>
+  <path d="M243 195 L243 106.0" class="s-purple" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="243" cy="106.0" r="5.5" class="f-paper s-purple" stroke-width="2.6"/>
+  <text x="253" y="128.0" class="f-purple" font-size="18" font-weight="650" text-anchor="start">75</text>
+  <path d="M313 195 L313 88.0" class="s-purple" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="313" cy="88.0" r="5.5" class="f-paper s-purple" stroke-width="2.6"/>
+  <text x="323" y="110.0" class="f-purple" font-size="18" font-weight="650" text-anchor="start">90</text>
+  <path d="M388 195 L388 76.0" class="s-purple" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="388" cy="76.0" r="5.5" class="f-paper s-purple" stroke-width="2.6"/>
+  <text x="388" y="65.0" class="f-purple" font-size="18" font-weight="650" text-anchor="middle">100</text>
+  <text x="98" y="226" class="f-blue" font-size="17" font-weight="650" text-anchor="middle">保存的进度</text>
+  <text x="313" y="226" class="f-purple" font-size="17" font-weight="650" text-anchor="middle">打开后报告的进度</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="352" viewBox="0 0 448 352" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">concat 何时开始听 live？</title>
+  <desc id="desc">两条输入上，past 依次送出 A、B 并完成。此时才订阅 live，live 送出 C、D。concat 的输出行在原位置送出 A、B、C、D，开着的 live 仍能继续发值。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
+    .f-blue { fill: #235786; }
+    .f-bluebg { fill: #e4eef9; }
+    .f-green { fill: #096755; }
+    .f-greenbg { fill: #ddf3eb; }
+    .f-ink { fill: #203647; }
+    .f-muted { fill: #455d6a; }
+    .f-paper { fill: #f6f9fb; }
+    .f-purple { fill: #614488; }
+    .f-purplebg { fill: #eee9f7; }
+    .s-blue { stroke: #235786; }
+    .s-green { stroke: #096755; }
+    .s-grid { stroke: #becdd5; }
+    .s-muted { stroke: #455d6a; }
+    .s-purple { stroke: #614488; }
+    @media (prefers-color-scheme: dark) {
+      .f-blue { fill: #accffa; }
+      .f-bluebg { fill: #243d56; }
+      .f-green { fill: #92dfc2; }
+      .f-greenbg { fill: #193e39; }
+      .f-ink { fill: #edf4fa; }
+      .f-muted { fill: #c0d1df; }
+      .f-paper { fill: #192735; }
+      .f-purple { fill: #d6c2f5; }
+      .f-purplebg { fill: #393246; }
+      .s-blue { stroke: #accffa; }
+      .s-green { stroke: #92dfc2; }
+      .s-grid { stroke: #465c6b; }
+      .s-muted { stroke: #c0d1df; }
+      .s-purple { stroke: #d6c2f5; }
+    }
+  </style>
+  <defs>
+    <marker id="end-muted" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-muted"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="350" rx="12" class="f-paper s-grid" stroke-width="1"/>
+  <text x="19" y="34" class="f-ink" font-size="24" font-weight="650" text-anchor="start">concat 何时开始听 live？</text>
+  <text x="239" y="63" class="f-purple" font-size="17" font-weight="600" text-anchor="middle">past 读完，才接入 live</text>
+  <path d="M239 70 L239 153" class="s-grid" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <text x="18" y="99" class="f-ink mono" font-size="16.5" font-weight="620" text-anchor="start">past</text>
+  <path d="M98 93 L239 93" class="s-muted" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="130" cy="93" r="15" class="f-bluebg s-blue" stroke-width="2.1"/>
+  <text x="130" y="99" class="f-blue mono" font-size="18" font-weight="650" text-anchor="middle">A</text>
+  <circle cx="193" cy="93" r="15" class="f-greenbg s-green" stroke-width="2.1"/>
+  <text x="193" y="99" class="f-green mono" font-size="18" font-weight="650" text-anchor="middle">B</text>
+  <path d="M239 80 L239 106" class="s-purple" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="147" class="f-ink mono" font-size="16.5" font-weight="620" text-anchor="start">live</text>
+  <path d="M239 141 L427 141" class="s-muted" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-muted)"/>
+  <circle cx="302" cy="141" r="15" class="f-bluebg s-blue" stroke-width="2.1"/>
+  <text x="302" y="147" class="f-blue mono" font-size="18" font-weight="650" text-anchor="middle">C</text>
+  <circle cx="373" cy="141" r="15" class="f-greenbg s-green" stroke-width="2.1"/>
+  <text x="373" y="147" class="f-green mono" font-size="18" font-weight="650" text-anchor="middle">D</text>
+  <rect x="98" y="169" width="331" height="34" rx="6" class="f-purplebg s-purple" stroke-width="1.6"/>
+  <text x="263.5" y="192" class="f-purple mono" font-size="17" font-weight="620" text-anchor="middle">concat(past, live)</text>
+  <text x="18" y="239" class="f-ink mono" font-size="16.5" font-weight="620" text-anchor="start">allLines</text>
+  <path d="M107 233 L427 233" class="s-muted" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-muted)"/>
+  <circle cx="130" cy="233" r="15" class="f-bluebg s-blue" stroke-width="2.1"/>
+  <text x="130" y="239" class="f-blue mono" font-size="18" font-weight="650" text-anchor="middle">A</text>
+  <circle cx="193" cy="233" r="15" class="f-greenbg s-green" stroke-width="2.1"/>
+  <text x="193" y="239" class="f-green mono" font-size="18" font-weight="650" text-anchor="middle">B</text>
+  <circle cx="302" cy="233" r="15" class="f-bluebg s-blue" stroke-width="2.1"/>
+  <text x="302" y="239" class="f-blue mono" font-size="18" font-weight="650" text-anchor="middle">C</text>
+  <circle cx="373" cy="233" r="15" class="f-greenbg s-green" stroke-width="2.1"/>
+  <text x="373" y="239" class="f-green mono" font-size="18" font-weight="650" text-anchor="middle">D</text>
+  <text x="20" y="273" class="f-muted" font-size="17" font-weight="600" text-anchor="start">line 监听数</text>
+  <text x="154" y="273" class="f-blue" font-size="17" font-weight="500" text-anchor="middle">读历史时 0</text>
+  <path d="M213 267 L260 267" class="s-muted" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-muted)"/>
+  <text x="343" y="273" class="f-purple" font-size="17" font-weight="500" text-anchor="middle">接入 live 后 1</text>
+  <path d="M19 287 L429 287" class="s-grid" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="21" y="310" class="f-blue" font-size="17" font-weight="500" text-anchor="start">A  开始构建</text>
+  <text x="195" y="310" class="f-green" font-size="17" font-weight="500" text-anchor="start">B  错误：找不到入口文件</text>
+  <text x="21" y="335" class="f-blue" font-size="17" font-weight="500" text-anchor="start">C  正在写入文件</text>
+  <text x="195" y="335" class="f-green" font-size="17" font-weight="500" text-anchor="start">D  错误：打包失败</text>
+</svg>

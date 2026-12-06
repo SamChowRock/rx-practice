@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="221" viewBox="0 0 448 221" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">打开面板前后的三行日志</title>
+  <desc id="desc">打开以前已经有「开始构建」和「错误：找不到入口文件」。打开以后才来「错误：打包失败」。只接收新事件会错过第一条错误。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
+    .f-amberbg { fill: #f9ebdc; }
+    .f-blue { fill: #235786; }
+    .f-bluebg { fill: #e4eef9; }
+    .f-ink { fill: #203647; }
+    .f-muted { fill: #455d6a; }
+    .f-paper { fill: #f6f9fb; }
+    .f-purple { fill: #614488; }
+    .f-surface { fill: #ffffff; }
+    .s-amber { stroke: #904a22; }
+    .s-blue { stroke: #235786; }
+    .s-grid { stroke: #becdd5; }
+    .s-muted { stroke: #455d6a; }
+    .s-purple { stroke: #614488; }
+    @media (prefers-color-scheme: dark) {
+      .f-amberbg { fill: #49362b; }
+      .f-blue { fill: #accffa; }
+      .f-bluebg { fill: #243d56; }
+      .f-ink { fill: #edf4fa; }
+      .f-muted { fill: #c0d1df; }
+      .f-paper { fill: #192735; }
+      .f-purple { fill: #d6c2f5; }
+      .f-surface { fill: #203242; }
+      .s-amber { stroke: #ffca9e; }
+      .s-blue { stroke: #accffa; }
+      .s-grid { stroke: #465c6b; }
+      .s-muted { stroke: #c0d1df; }
+      .s-purple { stroke: #d6c2f5; }
+    }
+  </style>
+  <defs>
+    <marker id="end-muted" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-muted"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="219" rx="12" class="f-paper s-grid" stroke-width="1"/>
+  <text x="19" y="34" class="f-ink" font-size="24" font-weight="650" text-anchor="start">打开面板前后的三行日志</text>
+  <rect x="17" y="53" width="229" height="138" rx="8" class="f-bluebg" stroke-width="1.6"/>
+  <rect x="263" y="53" width="168" height="138" rx="8" class="f-surface" stroke-width="1.6"/>
+  <text x="31" y="80" class="f-blue" font-size="18" font-weight="650" text-anchor="start">已存入历史</text>
+  <text x="281" y="80" class="f-muted" font-size="18" font-weight="650" text-anchor="start">后来才到</text>
+  <path d="M30 113 L420 113" class="s-muted" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-muted)"/>
+  <path d="M254 82 L254 188" class="s-purple" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <circle cx="66" cy="113" r="6" class="f-surface s-blue" stroke-width="2"/>
+  <path d="M177 105 l8 8 l-8 8 l-8 -8 Z" class="f-amberbg s-amber" stroke-width="2"/>
+  <path d="M354 105 l8 8 l-8 8 l-8 -8 Z" class="f-amberbg s-amber" stroke-width="2"/>
+  <text x="66" y="148" class="f-ink" font-size="17" font-weight="600" text-anchor="middle">开始构建</text>
+  <text x="66" y="173" class="f-muted" font-size="16" font-weight="500" text-anchor="middle">普通行</text>
+  <text x="177" y="148" class="f-ink" font-size="17" font-weight="600" text-anchor="middle">找不到入口文件</text>
+  <text x="177" y="173" class="f-muted" font-size="16" font-weight="500" text-anchor="middle">第一条错误</text>
+  <text x="354" y="148" class="f-ink" font-size="17" font-weight="600" text-anchor="middle">打包失败</text>
+  <text x="354" y="173" class="f-muted" font-size="16" font-weight="500" text-anchor="middle">第二条错误</text>
+  <text x="254" y="207" class="f-purple" font-size="17" font-weight="650" text-anchor="middle">打开面板</text>
+</svg>

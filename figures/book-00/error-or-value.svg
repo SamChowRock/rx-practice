@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="240" viewBox="0 0 448 240" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">日志报错时，走哪一个回调？</title>
+  <desc id="desc">两种情况分别看。收到一条写着错误的日志，来源用 next 交给面板，后面还可以有新行。读取本身失败时，来源可用 error 报告原因，这次读取随即结束。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
+    .f-amber { fill: #904a22; }
+    .f-amberbg { fill: #f9ebdc; }
+    .f-blue { fill: #235786; }
+    .f-bluebg { fill: #e4eef9; }
+    .f-green { fill: #096755; }
+    .f-ink { fill: #203647; }
+    .f-paper { fill: #f6f9fb; }
+    .s-amber { stroke: #904a22; }
+    .s-blue { stroke: #235786; }
+    .s-grid { stroke: #becdd5; }
+    @media (prefers-color-scheme: dark) {
+      .f-amber { fill: #ffca9e; }
+      .f-amberbg { fill: #49362b; }
+      .f-blue { fill: #accffa; }
+      .f-bluebg { fill: #243d56; }
+      .f-green { fill: #92dfc2; }
+      .f-ink { fill: #edf4fa; }
+      .f-paper { fill: #192735; }
+      .s-amber { stroke: #ffca9e; }
+      .s-blue { stroke: #accffa; }
+      .s-grid { stroke: #465c6b; }
+    }
+  </style>
+  <defs>
+    <marker id="end-amber" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-amber"/></marker>
+    <marker id="end-blue" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-blue"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="238" rx="12" class="f-paper s-grid" stroke-width="1"/>
+  <text x="19" y="34" class="f-ink" font-size="24" font-weight="650" text-anchor="start">日志报错时，走哪一个回调？</text>
+  <rect x="18" y="53" width="412" height="79" rx="6" class="f-bluebg" stroke-width="1.6"/>
+  <text x="31" y="79" class="f-ink" font-size="18" font-weight="600" text-anchor="start">读到一行「错误：找不到入口文件」</text>
+  <text x="31" y="113" class="f-blue mono" font-size="18" font-weight="500" text-anchor="start">next(这行文字)</text>
+  <path d="M185 106 L225 106" class="s-blue" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-blue)"/>
+  <text x="238" y="113" class="f-green" font-size="18" font-weight="600" text-anchor="start">面板收到一行日志</text>
+  <rect x="18" y="145" width="412" height="79" rx="6" class="f-amberbg" stroke-width="1.6"/>
+  <text x="31" y="171" class="f-ink" font-size="18" font-weight="600" text-anchor="start">来源报告这次读取失败</text>
+  <text x="31" y="205" class="f-amber mono" font-size="18" font-weight="500" text-anchor="start">error(原因)</text>
+  <path d="M185 198 L225 198" class="s-amber" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-amber)"/>
+  <text x="238" y="205" class="f-amber" font-size="18" font-weight="600" text-anchor="start">这次读取结束</text>
+</svg>

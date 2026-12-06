@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="254" viewBox="0 0 448 254" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">普通调用里的 reader 从哪里来？</title>
+  <desc id="desc">手动调用 sendOne 时，传入的对象就是参数 reader。reader.next 调到对象中的 show，显示开始构建。reader.complete 调到另一个函数，打印我收完了。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
+    .f-blue { fill: #235786; }
+    .f-bluebg { fill: #e4eef9; }
+    .f-green { fill: #096755; }
+    .f-ink { fill: #203647; }
+    .f-muted { fill: #455d6a; }
+    .f-paper { fill: #f6f9fb; }
+    .s-blue { stroke: #235786; }
+    .s-green { stroke: #096755; }
+    .s-grid { stroke: #becdd5; }
+    @media (prefers-color-scheme: dark) {
+      .f-blue { fill: #accffa; }
+      .f-bluebg { fill: #243d56; }
+      .f-green { fill: #92dfc2; }
+      .f-ink { fill: #edf4fa; }
+      .f-muted { fill: #c0d1df; }
+      .f-paper { fill: #192735; }
+      .s-blue { stroke: #accffa; }
+      .s-green { stroke: #92dfc2; }
+      .s-grid { stroke: #465c6b; }
+    }
+  </style>
+  <defs>
+    <marker id="end-blue" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-blue"/></marker>
+    <marker id="end-green" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-green"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="252" rx="12" class="f-paper s-grid" stroke-width="1"/>
+  <text x="19" y="34" class="f-ink" font-size="24" font-weight="650" text-anchor="start">普通调用里的 reader 从哪里来？</text>
+  <rect x="19" y="57" width="175" height="42" rx="7" class="f-bluebg s-blue" stroke-width="1.5"/>
+  <text x="106.5" y="84.1" class="f-blue" font-size="18" font-weight="600" text-anchor="middle">传入的那个对象</text>
+  <path d="M199 78 L250 78" class="s-blue" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-blue)"/>
+  <rect x="255" y="57" width="171" height="42" rx="7" class="f-bluebg s-blue" stroke-width="1.5"/>
+  <text x="340.5" y="84.1" class="f-blue" font-size="18" font-weight="600" text-anchor="middle">形参 reader</text>
+  <text x="23" y="132" class="f-muted" font-size="17" font-weight="650" text-anchor="start">sendOne 里调用</text>
+  <text x="259" y="132" class="f-muted" font-size="17" font-weight="650" text-anchor="start">对象上找到的函数</text>
+  <path d="M19 143 L429 143" class="s-grid" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="22" y="171" class="f-blue mono" font-size="18" font-weight="500" text-anchor="start">reader.next(…)</text>
+  <path d="M184 165 L236 165" class="s-green" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-green)"/>
+  <text x="248" y="171" class="f-green mono" font-size="17" font-weight="500" text-anchor="start">show(&#x27;开始构建&#x27;)</text>
+  <path d="M19 191 L429 191" class="s-grid" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <text x="22" y="220" class="f-blue mono" font-size="17" font-weight="500" text-anchor="start">reader.complete()</text>
+  <path d="M204 214 L236 214" class="s-green" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-green)"/>
+  <text x="248" y="220" class="f-green" font-size="18" font-weight="500" text-anchor="start">打印「我收完了」</text>
+</svg>

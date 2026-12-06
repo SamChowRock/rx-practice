@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="268" viewBox="0 0 448 268" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">filter 让哪些值原样通过？</title>
+  <desc id="desc">allLines 的输入为 A、B、C、D。filter(isError) 的输出线上只出现 B 和 D，位置与输入对齐。A 和 C 所在的列空着，时间线仍向右继续。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
+    .f-blue { fill: #235786; }
+    .f-bluebg { fill: #e4eef9; }
+    .f-green { fill: #096755; }
+    .f-greenbg { fill: #ddf3eb; }
+    .f-ink { fill: #203647; }
+    .f-muted { fill: #455d6a; }
+    .f-paper { fill: #f6f9fb; }
+    .f-purple { fill: #614488; }
+    .f-purplebg { fill: #eee9f7; }
+    .s-blue { stroke: #235786; }
+    .s-green { stroke: #096755; }
+    .s-grid { stroke: #becdd5; }
+    .s-muted { stroke: #455d6a; }
+    .s-purple { stroke: #614488; }
+    @media (prefers-color-scheme: dark) {
+      .f-blue { fill: #accffa; }
+      .f-bluebg { fill: #243d56; }
+      .f-green { fill: #92dfc2; }
+      .f-greenbg { fill: #193e39; }
+      .f-ink { fill: #edf4fa; }
+      .f-muted { fill: #c0d1df; }
+      .f-paper { fill: #192735; }
+      .f-purple { fill: #d6c2f5; }
+      .f-purplebg { fill: #393246; }
+      .s-blue { stroke: #accffa; }
+      .s-green { stroke: #92dfc2; }
+      .s-grid { stroke: #465c6b; }
+      .s-muted { stroke: #c0d1df; }
+      .s-purple { stroke: #d6c2f5; }
+    }
+  </style>
+  <defs>
+    <marker id="end-muted" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-muted"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="266" rx="12" class="f-paper s-grid" stroke-width="1"/>
+  <text x="19" y="34" class="f-ink" font-size="24" font-weight="650" text-anchor="start">filter 让哪些值原样通过？</text>
+  <path d="M130 88 L130 174" class="s-grid" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <path d="M193 88 L193 174" class="s-grid" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <path d="M302 88 L302 174" class="s-grid" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <path d="M373 88 L373 174" class="s-grid" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="18" y="83" class="f-ink mono" font-size="16.5" font-weight="620" text-anchor="start">allLines</text>
+  <path d="M107 77 L427 77" class="s-muted" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-muted)"/>
+  <circle cx="130" cy="77" r="15" class="f-bluebg s-blue" stroke-width="2.1"/>
+  <text x="130" y="83" class="f-blue mono" font-size="18" font-weight="650" text-anchor="middle">A</text>
+  <circle cx="193" cy="77" r="15" class="f-greenbg s-green" stroke-width="2.1"/>
+  <text x="193" y="83" class="f-green mono" font-size="18" font-weight="650" text-anchor="middle">B</text>
+  <circle cx="302" cy="77" r="15" class="f-bluebg s-blue" stroke-width="2.1"/>
+  <text x="302" y="83" class="f-blue mono" font-size="18" font-weight="650" text-anchor="middle">C</text>
+  <circle cx="373" cy="77" r="15" class="f-greenbg s-green" stroke-width="2.1"/>
+  <text x="373" y="83" class="f-green mono" font-size="18" font-weight="650" text-anchor="middle">D</text>
+  <rect x="98" y="110" width="331" height="34" rx="6" class="f-purplebg s-purple" stroke-width="1.6"/>
+  <text x="263.5" y="133" class="f-purple mono" font-size="17" font-weight="620" text-anchor="middle">filter(isError)</text>
+  <text x="18" y="185" class="f-ink mono" font-size="16.5" font-weight="620" text-anchor="start">errors</text>
+  <path d="M98 179 L427 179" class="s-muted" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-muted)"/>
+  <circle cx="193" cy="179" r="15" class="f-greenbg s-green" stroke-width="2.1"/>
+  <text x="193" y="185" class="f-green mono" font-size="18" font-weight="650" text-anchor="middle">B</text>
+  <circle cx="373" cy="179" r="15" class="f-greenbg s-green" stroke-width="2.1"/>
+  <text x="373" y="185" class="f-green mono" font-size="18" font-weight="650" text-anchor="middle">D</text>
+  <path d="M19 200 L429 200" class="s-grid" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="21" y="223" class="f-blue" font-size="17" font-weight="500" text-anchor="start">A  开始构建</text>
+  <text x="195" y="223" class="f-green" font-size="17" font-weight="500" text-anchor="start">B  错误：找不到入口文件</text>
+  <text x="21" y="248" class="f-blue" font-size="17" font-weight="500" text-anchor="start">C  正在写入文件</text>
+  <text x="195" y="248" class="f-green" font-size="17" font-weight="500" text-anchor="start">D  错误：打包失败</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="360" viewBox="0 0 448 360" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">订阅以后，是谁在调用谁？</title>
+  <desc id="desc">new Observable(sendOne) 只保存函数。面板订阅时，RxJS 把 reader 传给 sendOne。来源调用 next 交出字符串，RxJS 调用 show 显示这行。随后来源调用 complete。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
+    .f-blue { fill: #235786; }
+    .f-green { fill: #096755; }
+    .f-ink { fill: #203647; }
+    .f-mist { fill: #eaf0f3; }
+    .f-muted { fill: #455d6a; }
+    .f-paper { fill: #f6f9fb; }
+    .f-purple { fill: #614488; }
+    .s-blue { stroke: #235786; }
+    .s-green { stroke: #096755; }
+    .s-grid { stroke: #becdd5; }
+    .s-purple { stroke: #614488; }
+    @media (prefers-color-scheme: dark) {
+      .f-blue { fill: #accffa; }
+      .f-green { fill: #92dfc2; }
+      .f-ink { fill: #edf4fa; }
+      .f-mist { fill: #273846; }
+      .f-muted { fill: #c0d1df; }
+      .f-paper { fill: #192735; }
+      .f-purple { fill: #d6c2f5; }
+      .s-blue { stroke: #accffa; }
+      .s-green { stroke: #92dfc2; }
+      .s-grid { stroke: #465c6b; }
+      .s-purple { stroke: #d6c2f5; }
+    }
+  </style>
+  <defs>
+    <marker id="end-blue" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-blue"/></marker>
+    <marker id="end-green" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-green"/></marker>
+    <marker id="end-purple" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-purple"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="358" rx="12" class="f-paper s-grid" stroke-width="1"/>
+  <text x="19" y="34" class="f-ink" font-size="24" font-weight="650" text-anchor="start">订阅以后，是谁在调用谁？</text>
+  <rect x="18" y="51" width="412" height="36" rx="6" class="f-mist" stroke-width="1.6"/>
+  <text x="30" y="75" class="f-ink mono" font-size="16" font-weight="500" text-anchor="start">new Observable(sendOne)</text>
+  <text x="418" y="75" class="f-muted" font-size="17" font-weight="500" text-anchor="end">先保存函数</text>
+  <text x="66" y="119" class="f-green" font-size="19" font-weight="650" text-anchor="middle">面板</text>
+  <path d="M66 127 L66 335" class="s-grid" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <text x="223" y="119" class="f-purple" font-size="19" font-weight="650" text-anchor="middle">RxJS</text>
+  <path d="M223 127 L223 335" class="s-grid" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <text x="382" y="119" class="f-blue" font-size="19" font-weight="650" text-anchor="middle">sendOne</text>
+  <path d="M382 127 L382 335" class="s-grid" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <text x="144.5" y="147" class="f-purple mono" font-size="16" font-weight="600" text-anchor="middle">subscribe(show)</text>
+  <path d="M66 156 L223 156" class="s-purple" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-purple)"/>
+  <text x="302.5" y="190" class="f-blue" font-size="16" font-weight="600" text-anchor="middle">传入 reader</text>
+  <path d="M223 199 L382 199" class="s-blue" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-blue)"/>
+  <text x="302.5" y="233" class="f-blue mono" font-size="16" font-weight="600" text-anchor="middle">next(&#x27;开始构建&#x27;)</text>
+  <path d="M382 242 L223 242" class="s-blue" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-blue)"/>
+  <text x="144.5" y="276" class="f-green mono" font-size="16" font-weight="600" text-anchor="middle">show(&#x27;开始构建&#x27;)</text>
+  <path d="M223 285 L66 285" class="s-green" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-green)"/>
+  <text x="302.5" y="319" class="f-blue mono" font-size="16" font-weight="600" text-anchor="middle">complete()</text>
+  <path d="M382 328 L223 328" class="s-blue" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-blue)"/>
+</svg>

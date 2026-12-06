@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="280" viewBox="0 0 448 280" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">一次 next 返回前，面板能走到哪步？</title>
+  <desc id="desc">info 进入筛选，条件为假，reader.next 返回到来源的循环。error 进入筛选，条件为真，面板先打印显示 error，然后 reader.next 才返回到循环。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
+    .f-blue { fill: #235786; }
+    .f-bluebg { fill: #e4eef9; }
+    .f-green { fill: #096755; }
+    .f-greenbg { fill: #ddf3eb; }
+    .f-ink { fill: #203647; }
+    .f-muted { fill: #455d6a; }
+    .f-paper { fill: #f6f9fb; }
+    .s-blue { stroke: #235786; }
+    .s-green { stroke: #096755; }
+    .s-grid { stroke: #becdd5; }
+    .s-muted { stroke: #455d6a; }
+    @media (prefers-color-scheme: dark) {
+      .f-blue { fill: #accffa; }
+      .f-bluebg { fill: #243d56; }
+      .f-green { fill: #92dfc2; }
+      .f-greenbg { fill: #193e39; }
+      .f-ink { fill: #edf4fa; }
+      .f-muted { fill: #c0d1df; }
+      .f-paper { fill: #192735; }
+      .s-blue { stroke: #accffa; }
+      .s-green { stroke: #92dfc2; }
+      .s-grid { stroke: #465c6b; }
+      .s-muted { stroke: #c0d1df; }
+    }
+  </style>
+  <defs>
+    <marker id="end-blue" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-blue"/></marker>
+    <marker id="end-green" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-green"/></marker>
+    <marker id="end-muted" viewBox="0 0 9 8" refX="8.3" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L9 4 L0 8 Z" class="f-muted"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="278" rx="12" class="f-paper s-grid" stroke-width="1"/>
+  <text x="19" y="34" class="f-ink" font-size="24" font-weight="650" text-anchor="start">一次 next 返回前，面板能走到哪步？</text>
+  <rect x="18" y="53" width="412" height="91" rx="7" class="f-bluebg s-blue" stroke-width="1.6"/>
+  <text x="32" y="79" class="f-blue mono" font-size="18" font-weight="600" text-anchor="start">reader.next(&#x27;info&#x27;)</text>
+  <text x="32" y="119" class="f-ink" font-size="18" font-weight="500" text-anchor="start">检查 info</text>
+  <path d="M121 113 L155 113" class="s-blue" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-blue)"/>
+  <text x="167" y="119" class="f-muted" font-size="18" font-weight="500" text-anchor="start">不通过</text>
+  <path d="M239 113 L267 113" class="s-muted" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-muted)"/>
+  <text x="279" y="119" class="f-blue" font-size="18" font-weight="600" text-anchor="start">返回循环</text>
+  <rect x="18" y="158" width="412" height="105" rx="7" class="f-greenbg s-green" stroke-width="1.6"/>
+  <text x="32" y="184" class="f-green mono" font-size="18" font-weight="600" text-anchor="start">reader.next(&#x27;error&#x27;)</text>
+  <text x="32" y="219" class="f-ink" font-size="17" font-weight="500" text-anchor="start">检查 error</text>
+  <path d="M134 213 L161 213" class="s-green" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-green)"/>
+  <text x="173" y="219" class="f-ink" font-size="18" font-weight="500" text-anchor="start">通过</text>
+  <path d="M223 213 L251 213" class="s-green" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-green)"/>
+  <text x="263" y="219" class="f-green" font-size="18" font-weight="650" text-anchor="start">显示 error</text>
+  <path d="M319 227 V244 H179" class="s-green" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#end-green)"/>
+  <text x="166" y="250" class="f-green" font-size="17" font-weight="600" text-anchor="end">返回循环</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="305" viewBox="0 0 448 305" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">交换筛选和计数的顺序</title>
+  <desc id="desc">相同的四行，先筛错误再取两条，会显示历史中的找不到入口文件和后来的打包失败。先取两行再筛时，历史里的普通行也占了名额，因此只显示历史错误，实时监听甚至不会开始。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
+    .f-amber { fill: #904a22; }
+    .f-blue { fill: #235786; }
+    .f-bluebg { fill: #e4eef9; }
+    .f-green { fill: #096755; }
+    .f-greenbg { fill: #ddf3eb; }
+    .f-ink { fill: #203647; }
+    .f-mist { fill: #eaf0f3; }
+    .f-muted { fill: #455d6a; }
+    .f-paper { fill: #f6f9fb; }
+    .f-purple { fill: #614488; }
+    .f-purplebg { fill: #eee9f7; }
+    .s-green { stroke: #096755; }
+    .s-grid { stroke: #becdd5; }
+    @media (prefers-color-scheme: dark) {
+      .f-amber { fill: #ffca9e; }
+      .f-blue { fill: #accffa; }
+      .f-bluebg { fill: #243d56; }
+      .f-green { fill: #92dfc2; }
+      .f-greenbg { fill: #193e39; }
+      .f-ink { fill: #edf4fa; }
+      .f-mist { fill: #273846; }
+      .f-muted { fill: #c0d1df; }
+      .f-paper { fill: #192735; }
+      .f-purple { fill: #d6c2f5; }
+      .f-purplebg { fill: #393246; }
+      .s-green { stroke: #92dfc2; }
+      .s-grid { stroke: #465c6b; }
+    }
+  </style>
+  <rect x="1" y="1" width="446" height="303" rx="12" class="f-paper s-grid" stroke-width="1"/>
+  <text x="19" y="34" class="f-ink" font-size="24" font-weight="650" text-anchor="start">交换筛选和计数的顺序</text>
+  <rect x="17" y="52" width="202" height="28" rx="6" class="f-bluebg" stroke-width="1.6"/>
+  <rect x="229" y="52" width="202" height="28" rx="6" class="f-purplebg" stroke-width="1.6"/>
+  <text x="118" y="72" class="f-blue" font-size="17" font-weight="650" text-anchor="middle">打开时的历史</text>
+  <text x="330" y="72" class="f-purple" font-size="17" font-weight="650" text-anchor="middle">打开后的新行</text>
+  <text x="67" y="112" class="f-ink" font-size="18" font-weight="600" text-anchor="middle">开始构建</text>
+  <text x="170" y="102" class="f-ink" font-size="17" font-weight="600" text-anchor="middle">找不到</text>
+  <text x="170" y="123" class="f-ink" font-size="17" font-weight="600" text-anchor="middle">入口文件</text>
+  <text x="278" y="102" class="f-ink" font-size="17" font-weight="600" text-anchor="middle">正在</text>
+  <text x="278" y="123" class="f-ink" font-size="17" font-weight="600" text-anchor="middle">写入文件</text>
+  <text x="383" y="112" class="f-ink" font-size="18" font-weight="600" text-anchor="middle">打包失败</text>
+  <path d="M19 136 L429 136" class="s-grid" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="20" y="161" class="f-ink mono" font-size="17" font-weight="650" text-anchor="start">filter(isError) → take(2)</text>
+  <text x="67" y="195" class="f-muted" font-size="17" font-weight="500" text-anchor="middle">略过</text>
+  <rect x="120" y="173" width="100" height="32" rx="7" class="f-greenbg s-green" stroke-width="1.5"/>
+  <text x="170.0" y="194.6" class="f-green" font-size="16.5" font-weight="600" text-anchor="middle">显示第 1 条</text>
+  <text x="278" y="195" class="f-muted" font-size="17" font-weight="500" text-anchor="middle">略过</text>
+  <rect x="333" y="173" width="100" height="32" rx="7" class="f-greenbg s-green" stroke-width="1.5"/>
+  <text x="383.0" y="194.6" class="f-green" font-size="16.5" font-weight="600" text-anchor="middle">显示第 2 条</text>
+  <path d="M19 218 L429 218" class="s-grid" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <text x="20" y="242" class="f-ink mono" font-size="17" font-weight="650" text-anchor="start">take(2) → filter(isError)</text>
+  <text x="67" y="277" class="f-amber" font-size="17" font-weight="600" text-anchor="middle">占 1 条</text>
+  <text x="67" y="296" class="f-muted" font-size="15.5" font-weight="500" text-anchor="middle">被筛掉</text>
+  <rect x="121" y="254" width="98" height="32" rx="7" class="f-greenbg s-green" stroke-width="1.5"/>
+  <text x="170.0" y="275.8" class="f-green" font-size="17" font-weight="600" text-anchor="middle">显示</text>
+  <rect x="228" y="254" width="202" height="32" rx="5" class="f-mist s-grid" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="329" y="276" class="f-muted" font-size="17" font-weight="500" text-anchor="middle">未开始监听 live</text>
+</svg>

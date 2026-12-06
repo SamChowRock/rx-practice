@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="235" viewBox="0 0 448 235" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">两条错误，共用两个名额</title>
+  <desc id="desc">刚开始两个位置都空着。读完历史，找不到入口文件已经占了一条，还要等一条。新日志报打包失败时恰好填满第二个位置。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
+    .f-green { fill: #096755; }
+    .f-greenbg { fill: #ddf3eb; }
+    .f-ink { fill: #203647; }
+    .f-muted { fill: #455d6a; }
+    .f-paper { fill: #f6f9fb; }
+    .f-surface { fill: #ffffff; }
+    .s-green { stroke: #096755; }
+    .s-grid { stroke: #becdd5; }
+    @media (prefers-color-scheme: dark) {
+      .f-green { fill: #92dfc2; }
+      .f-greenbg { fill: #193e39; }
+      .f-ink { fill: #edf4fa; }
+      .f-muted { fill: #c0d1df; }
+      .f-paper { fill: #192735; }
+      .f-surface { fill: #203242; }
+      .s-green { stroke: #92dfc2; }
+      .s-grid { stroke: #465c6b; }
+    }
+  </style>
+  <rect x="1" y="1" width="446" height="233" rx="12" class="f-paper s-grid" stroke-width="1"/>
+  <text x="19" y="34" class="f-ink" font-size="24" font-weight="650" text-anchor="start">两条错误，共用两个名额</text>
+  <text x="198" y="70" class="f-muted" font-size="18" font-weight="650" text-anchor="middle">第 1 条</text>
+  <text x="353" y="70" class="f-muted" font-size="18" font-weight="650" text-anchor="middle">第 2 条</text>
+  <text x="20" y="108" class="f-ink" font-size="18" font-weight="600" text-anchor="start">开始读</text>
+  <rect x="123" y="82" width="149" height="38" rx="6" class="f-surface s-grid" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="197.5" y="107" class="f-muted" font-size="17" font-weight="500" text-anchor="middle">空</text>
+  <rect x="281" y="82" width="146" height="38" rx="6" class="f-surface s-grid" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="354.0" y="107" class="f-muted" font-size="17" font-weight="500" text-anchor="middle">空</text>
+  <text x="20" y="158" class="f-ink" font-size="18" font-weight="600" text-anchor="start">读完历史</text>
+  <rect x="123" y="132" width="149" height="38" rx="7" class="f-greenbg s-green" stroke-width="1.5"/>
+  <text x="197.5" y="156.8" class="f-green" font-size="17" font-weight="600" text-anchor="middle">找不到入口文件</text>
+  <rect x="281" y="132" width="146" height="38" rx="6" class="f-surface s-grid" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="354.0" y="157" class="f-muted" font-size="17" font-weight="500" text-anchor="middle">还在等</text>
+  <text x="20" y="208" class="f-ink" font-size="18" font-weight="600" text-anchor="start">新错到达</text>
+  <rect x="123" y="182" width="149" height="38" rx="7" class="f-greenbg s-green" stroke-width="1.5"/>
+  <text x="197.5" y="206.8" class="f-green" font-size="17" font-weight="600" text-anchor="middle">找不到入口文件</text>
+  <rect x="281" y="182" width="146" height="38" rx="7" class="f-greenbg s-green" stroke-width="1.5"/>
+  <text x="354.0" y="206.8" class="f-green" font-size="17" font-weight="600" text-anchor="middle">打包失败</text>
+</svg>
