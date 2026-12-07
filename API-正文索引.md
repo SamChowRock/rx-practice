@@ -1,32 +1,34 @@
 # 按 API 查正文和实验
 
-按导出名可以找到 7.8.2 的声明、主讲章节和同章实验。表中的题号直接跳到对应的跨章练习。类型只在编译时检查，运行时行为到实验里看。
+第 0–6 章讲过的操作符，点名字就能读到“什么时候用”的小节。旁边的「声明」给出 RxJS 7.8.2 的签名。「主讲」和「对照实验」按课程大纲编排，题号可以直接打开对应的练习。
+
+要查写在来源名字后面的实例方法，可以点 [`source.pipe`](book/00.md#op-observable-pipe) 或 [`source.forEach`](book/01.md#op-observable-foreach)。
 
 ## 26 个重点的间隔练习
 
-「主讲」链接到首次展开讲解的章节，右栏的题号链接到后续章节里的对应练习。
+可以先读用法，再选一道题试试。
 
 | API | 主讲 | 后续练习 |
 |---|---|---|
-| `Observable` | [第 01 章](book/01.md) | [第 02 章 · 题 1](book/02.md#practice-1)、[第 04 章 · 题 2](book/04.md#practice-2)、[第 08 章 · 题 1](book/08.md#practice-1)、[第 14 章 · 题 1](book/14.md#practice-1)、[第 16 章 · 题 1](book/16.md#practice-1) |
-| `Subscription` | [第 01 章](book/01.md) | [第 02 章 · 题 1](book/02.md#practice-1)、[第 04 章 · 题 2](book/04.md#practice-2)、[第 08 章 · 题 1](book/08.md#practice-1)、[第 14 章 · 题 1](book/14.md#practice-1)、[第 16 章 · 题 1](book/16.md#practice-1) |
-| `finalize` | [第 01 章](book/01.md) | [第 02 章 · 题 1](book/02.md#practice-1)、[第 05 章 · 题 2](book/05.md#practice-2)、[第 06 章 · 题 2](book/06.md#practice-2)、[第 08 章 · 题 1](book/08.md#practice-1)、[第 11 章 · 题 4](book/11.md#practice-4) |
-| `from` | [第 02 章](book/02.md) | [第 03 章 · 题 1](book/03.md#practice-1)、[第 04 章 · 题 3](book/04.md#practice-3)、[第 10 章 · 题 1](book/10.md#practice-1)、[第 14 章 · 题 1](book/14.md#practice-1)、[第 15 章 · 题 1](book/15.md#practice-1) |
-| `fromEvent` | [第 02 章](book/02.md) | [第 03 章 · 题 1](book/03.md#practice-1)、[第 05 章 · 题 1](book/05.md#practice-1)、[第 06 章 · 题 3](book/06.md#practice-3)、[第 10 章 · 题 4](book/10.md#practice-4)、[第 15 章 · 题 1](book/15.md#practice-1) |
-| `defer` | [第 02 章](book/02.md) | [第 06 章 · 题 2](book/06.md#practice-2)、[第 10 章 · 题 1](book/10.md#practice-1)、[第 11 章 · 题 4](book/11.md#practice-4)、[第 15 章 · 题 1](book/15.md#practice-1)、[第 16 章 · 题 2](book/16.md#practice-2) |
-| `map` | [第 03 章](book/03.md) | [第 04 章 · 题 1](book/04.md#practice-1)、[第 05 章 · 题 1](book/05.md#practice-1)、[第 07 章 · 题 1](book/07.md#practice-1)、[第 13 章 · 题 1](book/13.md#practice-1)、[第 14 章 · 题 2](book/14.md#practice-2) |
-| `filter` | [第 03 章](book/03.md) | [第 04 章 · 题 1](book/04.md#practice-1)、[第 07 章 · 题 1](book/07.md#practice-1)、[第 13 章 · 题 1](book/13.md#practice-1)、[第 14 章 · 题 2](book/14.md#practice-2)、[第 16 章 · 题 3](book/16.md#practice-3) |
-| `distinctUntilChanged` | [第 03 章](book/03.md) | [第 05 章 · 题 1](book/05.md#practice-1)、[第 06 章 · 题 1](book/06.md#practice-1)、[第 12 章 · 题 2](book/12.md#practice-2)、[第 14 章 · 题 3](book/14.md#practice-3)、[第 16 章 · 题 3](book/16.md#practice-3) |
-| `scan` | [第 04 章](book/04.md) | [第 07 章 · 题 1](book/07.md#practice-1)、[第 09 章 · 题 1](book/09.md#practice-1)、[第 14 章 · 题 2](book/14.md#practice-2)、[第 16 章 · 题 4](book/16.md#practice-4)、[第 17 章 · 题 3](book/17.md#practice-3) |
-| `takeUntil` | [第 04 章](book/04.md) | [第 05 章 · 题 2](book/05.md#practice-2)、[第 10 章 · 题 2](book/10.md#practice-2)、[第 12 章 · 题 1](book/12.md#practice-1)、[第 15 章 · 题 4](book/15.md#practice-4)、[第 16 章 · 题 5](book/16.md#practice-5) |
-| `debounceTime` | [第 05 章](book/05.md) | [第 06 章 · 题 1](book/06.md#practice-1)、[第 07 章 · 题 3](book/07.md#practice-3)、[第 11 章 · 题 1](book/11.md#practice-1)、[第 12 章 · 题 2](book/12.md#practice-2)、[第 16 章 · 题 3](book/16.md#practice-3) |
-| `switchMap` | [第 06 章](book/06.md) | [第 07 章 · 题 3](book/07.md#practice-3)、[第 10 章 · 题 1](book/10.md#practice-1)、[第 11 章 · 题 1](book/11.md#practice-1)、[第 12 章 · 题 1](book/12.md#practice-1)、[第 17 章 · 题 1](book/17.md#practice-1) |
-| `concatMap` | [第 06 章](book/06.md) | [第 07 章 · 题 2](book/07.md#practice-2)、[第 09 章 · 题 1](book/09.md#practice-1)、[第 11 章 · 题 2](book/11.md#practice-2)、[第 15 章 · 题 2](book/15.md#practice-2)、[第 17 章 · 题 1](book/17.md#practice-1) |
-| `mergeMap` | [第 06 章](book/06.md) | [第 09 章 · 题 1](book/09.md#practice-1)、[第 11 章 · 题 2](book/11.md#practice-2)、[第 15 章 · 题 2](book/15.md#practice-2)、[第 16 章 · 题 5](book/16.md#practice-5)、[第 17 章 · 题 1](book/17.md#practice-1) |
-| `exhaustMap` | [第 06 章](book/06.md) | [第 07 章 · 题 2](book/07.md#practice-2)、[第 10 章 · 题 4](book/10.md#practice-4)、[第 11 章 · 题 2](book/11.md#practice-2)、[第 16 章 · 题 5](book/16.md#practice-5)、[第 17 章 · 题 1](book/17.md#practice-1) |
+| [`Observable`](book/00.md#op-observable) | [第 01 章](book/01.md) | [第 02 章 · 题 1](book/02.md#practice-1)、[第 04 章 · 题 2](book/04.md#practice-2)、[第 08 章 · 题 1](book/08.md#practice-1)、[第 14 章 · 题 1](book/14.md#practice-1)、[第 16 章 · 题 1](book/16.md#practice-1) |
+| [`Subscription`](book/00.md#op-subscription) | [第 01 章](book/01.md) | [第 02 章 · 题 1](book/02.md#practice-1)、[第 04 章 · 题 2](book/04.md#practice-2)、[第 08 章 · 题 1](book/08.md#practice-1)、[第 14 章 · 题 1](book/14.md#practice-1)、[第 16 章 · 题 1](book/16.md#practice-1) |
+| [`finalize`](book/01.md#op-finalize) | [第 01 章](book/01.md) | [第 02 章 · 题 1](book/02.md#practice-1)、[第 05 章 · 题 2](book/05.md#practice-2)、[第 06 章 · 题 2](book/06.md#practice-2)、[第 08 章 · 题 1](book/08.md#practice-1)、[第 11 章 · 题 4](book/11.md#practice-4) |
+| [`from`](book/00.md#op-from) | [第 02 章](book/02.md) | [第 03 章 · 题 1](book/03.md#practice-1)、[第 04 章 · 题 3](book/04.md#practice-3)、[第 10 章 · 题 1](book/10.md#practice-1)、[第 14 章 · 题 1](book/14.md#practice-1)、[第 15 章 · 题 1](book/15.md#practice-1) |
+| [`fromEvent`](book/00.md#op-fromevent) | [第 02 章](book/02.md) | [第 03 章 · 题 1](book/03.md#practice-1)、[第 05 章 · 题 1](book/05.md#practice-1)、[第 06 章 · 题 3](book/06.md#practice-3)、[第 10 章 · 题 4](book/10.md#practice-4)、[第 15 章 · 题 1](book/15.md#practice-1) |
+| [`defer`](book/02.md#op-defer) | [第 02 章](book/02.md) | [第 06 章 · 题 2](book/06.md#practice-2)、[第 10 章 · 题 1](book/10.md#practice-1)、[第 11 章 · 题 4](book/11.md#practice-4)、[第 15 章 · 题 1](book/15.md#practice-1)、[第 16 章 · 题 2](book/16.md#practice-2) |
+| [`map`](book/03.md#op-map) | [第 03 章](book/03.md) | [第 04 章 · 题 1](book/04.md#practice-1)、[第 05 章 · 题 1](book/05.md#practice-1)、[第 07 章 · 题 1](book/07.md#practice-1)、[第 13 章 · 题 1](book/13.md#practice-1)、[第 14 章 · 题 2](book/14.md#practice-2) |
+| [`filter`](book/00.md#op-filter) | [第 03 章](book/03.md) | [第 04 章 · 题 1](book/04.md#practice-1)、[第 07 章 · 题 1](book/07.md#practice-1)、[第 13 章 · 题 1](book/13.md#practice-1)、[第 14 章 · 题 2](book/14.md#practice-2)、[第 16 章 · 题 3](book/16.md#practice-3) |
+| [`distinctUntilChanged`](book/03.md#op-distinctuntilchanged) | [第 03 章](book/03.md) | [第 05 章 · 题 1](book/05.md#practice-1)、[第 06 章 · 题 1](book/06.md#practice-1)、[第 12 章 · 题 2](book/12.md#practice-2)、[第 14 章 · 题 3](book/14.md#practice-3)、[第 16 章 · 题 3](book/16.md#practice-3) |
+| [`scan`](book/04.md#op-scan) | [第 04 章](book/04.md) | [第 07 章 · 题 1](book/07.md#practice-1)、[第 09 章 · 题 1](book/09.md#practice-1)、[第 14 章 · 题 2](book/14.md#practice-2)、[第 16 章 · 题 4](book/16.md#practice-4)、[第 17 章 · 题 3](book/17.md#practice-3) |
+| [`takeUntil`](book/04.md#op-takeuntil) | [第 04 章](book/04.md) | [第 05 章 · 题 2](book/05.md#practice-2)、[第 10 章 · 题 2](book/10.md#practice-2)、[第 12 章 · 题 1](book/12.md#practice-1)、[第 15 章 · 题 4](book/15.md#practice-4)、[第 16 章 · 题 5](book/16.md#practice-5) |
+| [`debounceTime`](book/05.md#op-debouncetime) | [第 05 章](book/05.md) | [第 06 章 · 题 1](book/06.md#practice-1)、[第 07 章 · 题 3](book/07.md#practice-3)、[第 11 章 · 题 1](book/11.md#practice-1)、[第 12 章 · 题 2](book/12.md#practice-2)、[第 16 章 · 题 3](book/16.md#practice-3) |
+| [`switchMap`](book/06.md#op-switchmap) | [第 06 章](book/06.md) | [第 07 章 · 题 3](book/07.md#practice-3)、[第 10 章 · 题 1](book/10.md#practice-1)、[第 11 章 · 题 1](book/11.md#practice-1)、[第 12 章 · 题 1](book/12.md#practice-1)、[第 17 章 · 题 1](book/17.md#practice-1) |
+| [`concatMap`](book/06.md#op-concatmap) | [第 06 章](book/06.md) | [第 07 章 · 题 2](book/07.md#practice-2)、[第 09 章 · 题 1](book/09.md#practice-1)、[第 11 章 · 题 2](book/11.md#practice-2)、[第 15 章 · 题 2](book/15.md#practice-2)、[第 17 章 · 题 1](book/17.md#practice-1) |
+| [`mergeMap`](book/06.md#op-mergemap) | [第 06 章](book/06.md) | [第 09 章 · 题 1](book/09.md#practice-1)、[第 11 章 · 题 2](book/11.md#practice-2)、[第 15 章 · 题 2](book/15.md#practice-2)、[第 16 章 · 题 5](book/16.md#practice-5)、[第 17 章 · 题 1](book/17.md#practice-1) |
+| [`exhaustMap`](book/06.md#op-exhaustmap) | [第 06 章](book/06.md) | [第 07 章 · 题 2](book/07.md#practice-2)、[第 10 章 · 题 4](book/10.md#practice-4)、[第 11 章 · 题 2](book/11.md#practice-2)、[第 16 章 · 题 5](book/16.md#practice-5)、[第 17 章 · 题 1](book/17.md#practice-1) |
 | `combineLatest` | [第 07 章](book/07.md) | [第 08 章 · 题 2](book/08.md#practice-2)、[第 09 章 · 题 3](book/09.md#practice-3)、[第 10 章 · 题 3](book/10.md#practice-3)、[第 14 章 · 题 5](book/14.md#practice-5)、[第 15 章 · 题 3](book/15.md#practice-3) |
 | `withLatestFrom` | [第 07 章](book/07.md) | [第 08 章 · 题 2](book/08.md#practice-2)、[第 09 章 · 题 3](book/09.md#practice-3)、[第 10 章 · 题 3](book/10.md#practice-3)、[第 14 章 · 题 5](book/14.md#practice-5)、[第 15 章 · 题 3](book/15.md#practice-3) |
-| `Subject` | [第 08 章](book/08.md) | [第 09 章 · 题 2](book/09.md#practice-2)、[第 11 章 · 题 3](book/11.md#practice-3)、[第 14 章 · 题 3](book/14.md#practice-3)、[第 16 章 · 题 4](book/16.md#practice-4)、[第 17 章 · 题 3](book/17.md#practice-3) |
+| [`Subject`](book/02.md#op-subject) | [第 08 章](book/08.md) | [第 09 章 · 题 2](book/09.md#practice-2)、[第 11 章 · 题 3](book/11.md#practice-3)、[第 14 章 · 题 3](book/14.md#practice-3)、[第 16 章 · 题 4](book/16.md#practice-4)、[第 17 章 · 题 3](book/17.md#practice-3) |
 | `BehaviorSubject` | [第 08 章](book/08.md) | [第 09 章 · 题 2](book/09.md#practice-2)、[第 11 章 · 题 3](book/11.md#practice-3)、[第 14 章 · 题 3](book/14.md#practice-3)、[第 16 章 · 题 4](book/16.md#practice-4)、[第 17 章 · 题 3](book/17.md#practice-3) |
 | `share` | [第 08 章](book/08.md) | [第 10 章 · 题 2](book/10.md#practice-2)、[第 12 章 · 题 3](book/12.md#practice-3)、[第 13 章 · 题 2](book/13.md#practice-2)、[第 16 章 · 题 1](book/16.md#practice-1)、[第 17 章 · 题 3](book/17.md#practice-3) |
 | `shareReplay` | [第 08 章](book/08.md) | [第 10 章 · 题 2](book/10.md#practice-2)、[第 12 章 · 题 3](book/12.md#practice-3)、[第 13 章 · 题 2](book/13.md#practice-2)、[第 16 章 · 题 1](book/16.md#practice-1)、[第 17 章 · 题 3](book/17.md#practice-3) |
@@ -49,7 +51,7 @@
 | [`Connectable`](RxJS-7.8.2-API清单.md#api-36) | [第 08 章](book/08.md) | [实验 08](labs/08.ts) |
 | [`ConnectableObservable`](RxJS-7.8.2-API清单.md#api-37) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`Cons`](RxJS-7.8.2-API清单.md#api-39) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
-| [`EMPTY`](RxJS-7.8.2-API清单.md#api-53) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
+| [`EMPTY`](book/02.md#op-empty) · [声明](RxJS-7.8.2-API清单.md#api-53) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
 | [`EmptyError`](RxJS-7.8.2-API清单.md#api-54) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
 | [`ErrorNotification`](RxJS-7.8.2-API清单.md#api-56) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
 | [`ErrorObserver`](RxJS-7.8.2-API清单.md#api-57) | [第 01 章](book/01.md) | [实验 01](labs/01.ts) |
@@ -61,14 +63,14 @@
 | [`Head`](RxJS-7.8.2-API清单.md#api-81) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
 | [`InteropObservable`](RxJS-7.8.2-API清单.md#api-85) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
 | [`MonoTypeOperatorFunction`](RxJS-7.8.2-API清单.md#api-102) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
-| [`NEVER`](RxJS-7.8.2-API清单.md#api-105) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
+| [`NEVER`](book/02.md#op-never) · [声明](RxJS-7.8.2-API清单.md#api-105) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
 | [`NextNotification`](RxJS-7.8.2-API清单.md#api-106) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
 | [`NextObserver`](RxJS-7.8.2-API清单.md#api-107) | [第 01 章](book/01.md) | [实验 01](labs/01.ts) |
 | [`NotFoundError`](RxJS-7.8.2-API清单.md#api-109) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
 | [`Notification`](RxJS-7.8.2-API清单.md#api-110) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
 | [`NotificationKind`](RxJS-7.8.2-API清单.md#api-111) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
 | [`ObjectUnsubscribedError`](RxJS-7.8.2-API清单.md#api-112) | [第 08 章](book/08.md) | [实验 08](labs/08.ts) |
-| [`Observable`](RxJS-7.8.2-API清单.md#api-114) | [第 01 章](book/01.md) | [实验 01](labs/01.ts) |
+| [`Observable`](book/00.md#op-observable) · [声明](RxJS-7.8.2-API清单.md#api-114) | [第 01 章](book/01.md) | [实验 01](labs/01.ts) |
 | [`ObservableInput`](RxJS-7.8.2-API清单.md#api-115) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
 | [`ObservableInputTuple`](RxJS-7.8.2-API清单.md#api-116) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
 | [`ObservableLike`](RxJS-7.8.2-API清单.md#api-117) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
@@ -77,7 +79,7 @@
 | [`ObservedValueTupleFromArray`](RxJS-7.8.2-API清单.md#api-121) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
 | [`ObservedValueUnionFromArray`](RxJS-7.8.2-API清单.md#api-122) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
 | [`ObservedValuesFromArray`](RxJS-7.8.2-API清单.md#api-120) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
-| [`Observer`](RxJS-7.8.2-API清单.md#api-124) | [第 01 章](book/01.md) | [实验 01](labs/01.ts) |
+| [`Observer`](book/00.md#op-observer) · [声明](RxJS-7.8.2-API清单.md#api-124) | [第 01 章](book/01.md) | [实验 01](labs/01.ts) |
 | [`Operator`](RxJS-7.8.2-API清单.md#api-128) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`OperatorFunction`](RxJS-7.8.2-API清单.md#api-129) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
 | [`PartialObserver`](RxJS-7.8.2-API清单.md#api-132) | [第 01 章](book/01.md) | [实验 01](labs/01.ts) |
@@ -91,12 +93,12 @@
 | [`SequenceError`](RxJS-7.8.2-API清单.md#api-163) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
 | [`ShareConfig`](RxJS-7.8.2-API清单.md#api-165) | [第 08 章](book/08.md) | [实验 08](labs/08.ts) |
 | [`ShareReplayConfig`](RxJS-7.8.2-API清单.md#api-167) | [第 08 章](book/08.md) | [实验 08](labs/08.ts) |
-| [`Subject`](RxJS-7.8.2-API清单.md#api-174) | [第 08 章](book/08.md) | [实验 08](labs/08.ts) |
+| [`Subject`](book/02.md#op-subject) · [声明](RxJS-7.8.2-API清单.md#api-174) | [第 08 章](book/08.md) | [实验 08](labs/08.ts) |
 | [`SubjectLike`](RxJS-7.8.2-API清单.md#api-175) | [第 08 章](book/08.md) | [实验 08](labs/08.ts) |
 | [`Subscribable`](RxJS-7.8.2-API清单.md#api-176) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
 | [`SubscribableOrPromise`](RxJS-7.8.2-API清单.md#api-177) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
 | [`Subscriber`](RxJS-7.8.2-API清单.md#api-179) | [第 01 章](book/01.md) | [实验 01](labs/01.ts) |
-| [`Subscription`](RxJS-7.8.2-API清单.md#api-180) | [第 01 章](book/01.md) | [实验 01](labs/01.ts) |
+| [`Subscription`](book/00.md#op-subscription) · [声明](RxJS-7.8.2-API清单.md#api-180) | [第 01 章](book/01.md) | [实验 01](labs/01.ts) |
 | [`SubscriptionLike`](RxJS-7.8.2-API清单.md#api-181) | [第 01 章](book/01.md) | [实验 01](labs/01.ts) |
 | [`Tail`](RxJS-7.8.2-API清单.md#api-186) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
 | [`TapObserver`](RxJS-7.8.2-API清单.md#api-192) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
@@ -115,7 +117,7 @@
 | [`ValueFromArray`](RxJS-7.8.2-API清单.md#api-216) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
 | [`ValueFromNotification`](RxJS-7.8.2-API清单.md#api-217) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
 | [`VirtualAction`](RxJS-7.8.2-API清单.md#api-218) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
-| [`VirtualTimeScheduler`](RxJS-7.8.2-API清单.md#api-219) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
+| [`VirtualTimeScheduler`](book/02.md#op-virtualtimescheduler) · [声明](RxJS-7.8.2-API清单.md#api-219) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
 | [`animationFrame`](RxJS-7.8.2-API清单.md#api-1) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`animationFrameScheduler`](RxJS-7.8.2-API清单.md#api-3) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
 | [`animationFrames`](RxJS-7.8.2-API清单.md#api-2) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
@@ -123,10 +125,10 @@
 | [`asapScheduler`](RxJS-7.8.2-API清单.md#api-6) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
 | [`async`](RxJS-7.8.2-API清单.md#api-7) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`asyncScheduler`](RxJS-7.8.2-API清单.md#api-8) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
-| [`audit`](RxJS-7.8.2-API清单.md#api-10) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`auditTime`](RxJS-7.8.2-API清单.md#api-11) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`bindCallback`](RxJS-7.8.2-API清单.md#api-14) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
-| [`bindNodeCallback`](RxJS-7.8.2-API清单.md#api-15) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
+| [`audit`](book/05.md#op-audit) · [声明](RxJS-7.8.2-API清单.md#api-10) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`auditTime`](book/05.md#op-audittime) · [声明](RxJS-7.8.2-API清单.md#api-11) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`bindCallback`](book/02.md#op-bindcallback) · [声明](RxJS-7.8.2-API清单.md#api-14) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
+| [`bindNodeCallback`](book/02.md#op-bindnodecallback) · [声明](RxJS-7.8.2-API清单.md#api-15) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
 | [`buffer`](RxJS-7.8.2-API清单.md#api-16) | [第 09 章](book/09.md) | [实验 09](labs/09.ts) |
 | [`bufferCount`](RxJS-7.8.2-API清单.md#api-17) | [第 09 章](book/09.md) | [实验 09](labs/09.ts) |
 | [`bufferTime`](RxJS-7.8.2-API清单.md#api-18) | [第 09 章](book/09.md) | [实验 09](labs/09.ts) |
@@ -137,127 +139,127 @@
 | [`combineLatest`](RxJS-7.8.2-API清单.md#api-23) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
 | [`combineLatestAll`](RxJS-7.8.2-API清单.md#api-24) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
 | [`combineLatestWith`](RxJS-7.8.2-API清单.md#api-25) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
-| [`concat`](RxJS-7.8.2-API清单.md#api-28) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
-| [`concatAll`](RxJS-7.8.2-API清单.md#api-29) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
-| [`concatMap`](RxJS-7.8.2-API清单.md#api-30) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`concat`](book/00.md#op-concat) · [声明](RxJS-7.8.2-API清单.md#api-28) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
+| [`concatAll`](book/04.md#op-concatall) · [声明](RxJS-7.8.2-API清单.md#api-29) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`concatMap`](book/06.md#op-concatmap) · [声明](RxJS-7.8.2-API清单.md#api-30) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
 | [`concatMapTo`](RxJS-7.8.2-API清单.md#api-31) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`concatWith`](RxJS-7.8.2-API清单.md#api-32) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
 | [`config`](RxJS-7.8.2-API清单.md#api-33) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
 | [`connect`](RxJS-7.8.2-API清单.md#api-34) | [第 08 章](book/08.md) | [实验 08](labs/08.ts) |
 | [`connectable`](RxJS-7.8.2-API清单.md#api-35) | [第 08 章](book/08.md) | [实验 08](labs/08.ts) |
-| [`count`](RxJS-7.8.2-API清单.md#api-40) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`debounce`](RxJS-7.8.2-API清单.md#api-41) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`debounceTime`](RxJS-7.8.2-API清单.md#api-42) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`defaultIfEmpty`](RxJS-7.8.2-API清单.md#api-43) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`defer`](RxJS-7.8.2-API清单.md#api-44) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
-| [`delay`](RxJS-7.8.2-API清单.md#api-45) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`delayWhen`](RxJS-7.8.2-API清单.md#api-46) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`count`](book/04.md#op-count) · [声明](RxJS-7.8.2-API清单.md#api-40) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`debounce`](book/05.md#op-debounce) · [声明](RxJS-7.8.2-API清单.md#api-41) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`debounceTime`](book/05.md#op-debouncetime) · [声明](RxJS-7.8.2-API清单.md#api-42) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`defaultIfEmpty`](book/04.md#op-defaultifempty) · [声明](RxJS-7.8.2-API清单.md#api-43) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`defer`](book/02.md#op-defer) · [声明](RxJS-7.8.2-API清单.md#api-44) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
+| [`delay`](book/05.md#op-delay) · [声明](RxJS-7.8.2-API清单.md#api-45) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`delayWhen`](book/05.md#op-delaywhen) · [声明](RxJS-7.8.2-API清单.md#api-46) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
 | [`dematerialize`](RxJS-7.8.2-API清单.md#api-47) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
-| [`distinct`](RxJS-7.8.2-API清单.md#api-48) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
-| [`distinctUntilChanged`](RxJS-7.8.2-API清单.md#api-49) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
-| [`distinctUntilKeyChanged`](RxJS-7.8.2-API清单.md#api-50) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
-| [`elementAt`](RxJS-7.8.2-API清单.md#api-51) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`distinct`](book/03.md#op-distinct) · [声明](RxJS-7.8.2-API清单.md#api-48) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
+| [`distinctUntilChanged`](book/03.md#op-distinctuntilchanged) · [声明](RxJS-7.8.2-API清单.md#api-49) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
+| [`distinctUntilKeyChanged`](book/03.md#op-distinctuntilkeychanged) · [声明](RxJS-7.8.2-API清单.md#api-50) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
+| [`elementAt`](book/04.md#op-elementat) · [声明](RxJS-7.8.2-API清单.md#api-51) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
 | [`empty`](RxJS-7.8.2-API清单.md#api-52) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
-| [`endWith`](RxJS-7.8.2-API清单.md#api-55) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`every`](RxJS-7.8.2-API清单.md#api-58) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`endWith`](book/04.md#op-endwith) · [声明](RxJS-7.8.2-API清单.md#api-55) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`every`](book/04.md#op-every) · [声明](RxJS-7.8.2-API清单.md#api-58) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
 | [`exhaust`](RxJS-7.8.2-API清单.md#api-59) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
-| [`exhaustAll`](RxJS-7.8.2-API清单.md#api-60) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
-| [`exhaustMap`](RxJS-7.8.2-API清单.md#api-61) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
-| [`expand`](RxJS-7.8.2-API清单.md#api-62) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
-| [`filter`](RxJS-7.8.2-API清单.md#api-65) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
-| [`finalize`](RxJS-7.8.2-API清单.md#api-66) | [第 01 章](book/01.md) | [实验 01](labs/01.ts) |
-| [`find`](RxJS-7.8.2-API清单.md#api-67) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`findIndex`](RxJS-7.8.2-API清单.md#api-68) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`first`](RxJS-7.8.2-API清单.md#api-69) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`firstValueFrom`](RxJS-7.8.2-API清单.md#api-70) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`exhaustAll`](book/06.md#op-exhaustall) · [声明](RxJS-7.8.2-API清单.md#api-60) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`exhaustMap`](book/06.md#op-exhaustmap) · [声明](RxJS-7.8.2-API清单.md#api-61) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`expand`](book/06.md#op-expand) · [声明](RxJS-7.8.2-API清单.md#api-62) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`filter`](book/00.md#op-filter) · [声明](RxJS-7.8.2-API清单.md#api-65) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
+| [`finalize`](book/01.md#op-finalize) · [声明](RxJS-7.8.2-API清单.md#api-66) | [第 01 章](book/01.md) | [实验 01](labs/01.ts) |
+| [`find`](book/04.md#op-find) · [声明](RxJS-7.8.2-API清单.md#api-67) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`findIndex`](book/04.md#op-findindex) · [声明](RxJS-7.8.2-API清单.md#api-68) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`first`](book/04.md#op-first) · [声明](RxJS-7.8.2-API清单.md#api-69) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`firstValueFrom`](book/01.md#op-firstvaluefrom) · [声明](RxJS-7.8.2-API清单.md#api-70) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
 | [`flatMap`](RxJS-7.8.2-API清单.md#api-71) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`forkJoin`](RxJS-7.8.2-API清单.md#api-72) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
-| [`from`](RxJS-7.8.2-API清单.md#api-73) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
-| [`fromEvent`](RxJS-7.8.2-API清单.md#api-74) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
-| [`fromEventPattern`](RxJS-7.8.2-API清单.md#api-75) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
-| [`generate`](RxJS-7.8.2-API清单.md#api-76) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
+| [`from`](book/00.md#op-from) · [声明](RxJS-7.8.2-API清单.md#api-73) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
+| [`fromEvent`](book/00.md#op-fromevent) · [声明](RxJS-7.8.2-API清单.md#api-74) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
+| [`fromEventPattern`](book/02.md#op-fromeventpattern) · [声明](RxJS-7.8.2-API清单.md#api-75) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
+| [`generate`](book/02.md#op-generate) · [声明](RxJS-7.8.2-API清单.md#api-76) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
 | [`groupBy`](RxJS-7.8.2-API清单.md#api-78) | [第 09 章](book/09.md) | [实验 09](labs/09.ts) |
-| [`identity`](RxJS-7.8.2-API清单.md#api-82) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
-| [`ignoreElements`](RxJS-7.8.2-API清单.md#api-83) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
-| [`iif`](RxJS-7.8.2-API清单.md#api-84) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
-| [`interval`](RxJS-7.8.2-API清单.md#api-86) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`isEmpty`](RxJS-7.8.2-API清单.md#api-87) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`isObservable`](RxJS-7.8.2-API清单.md#api-88) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
-| [`last`](RxJS-7.8.2-API清单.md#api-89) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`lastValueFrom`](RxJS-7.8.2-API清单.md#api-90) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`map`](RxJS-7.8.2-API清单.md#api-91) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
+| [`identity`](book/03.md#op-identity) · [声明](RxJS-7.8.2-API清单.md#api-82) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
+| [`ignoreElements`](book/05.md#op-ignoreelements) · [声明](RxJS-7.8.2-API清单.md#api-83) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
+| [`iif`](book/02.md#op-iif) · [声明](RxJS-7.8.2-API清单.md#api-84) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
+| [`interval`](book/05.md#op-interval) · [声明](RxJS-7.8.2-API清单.md#api-86) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`isEmpty`](book/04.md#op-isempty) · [声明](RxJS-7.8.2-API清单.md#api-87) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`isObservable`](book/02.md#op-isobservable) · [声明](RxJS-7.8.2-API清单.md#api-88) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
+| [`last`](book/04.md#op-last) · [声明](RxJS-7.8.2-API清单.md#api-89) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`lastValueFrom`](book/01.md#op-lastvaluefrom) · [声明](RxJS-7.8.2-API清单.md#api-90) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`map`](book/03.md#op-map) · [声明](RxJS-7.8.2-API清单.md#api-91) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
 | [`mapTo`](RxJS-7.8.2-API清单.md#api-92) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`materialize`](RxJS-7.8.2-API清单.md#api-93) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
-| [`max`](RxJS-7.8.2-API清单.md#api-94) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`max`](book/04.md#op-max) · [声明](RxJS-7.8.2-API清单.md#api-94) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
 | [`merge`](RxJS-7.8.2-API清单.md#api-95) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
-| [`mergeAll`](RxJS-7.8.2-API清单.md#api-96) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
-| [`mergeMap`](RxJS-7.8.2-API清单.md#api-97) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`mergeAll`](book/06.md#op-mergeall) · [声明](RxJS-7.8.2-API清单.md#api-96) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`mergeMap`](book/06.md#op-mergemap) · [声明](RxJS-7.8.2-API清单.md#api-97) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
 | [`mergeMapTo`](RxJS-7.8.2-API清单.md#api-98) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
-| [`mergeScan`](RxJS-7.8.2-API清单.md#api-99) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`mergeScan`](book/06.md#op-mergescan) · [声明](RxJS-7.8.2-API清单.md#api-99) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
 | [`mergeWith`](RxJS-7.8.2-API清单.md#api-100) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
-| [`min`](RxJS-7.8.2-API清单.md#api-101) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`min`](book/04.md#op-min) · [声明](RxJS-7.8.2-API清单.md#api-101) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
 | [`multicast`](RxJS-7.8.2-API清单.md#api-103) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`never`](RxJS-7.8.2-API清单.md#api-104) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
-| [`noop`](RxJS-7.8.2-API清单.md#api-108) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
+| [`noop`](book/03.md#op-noop) · [声明](RxJS-7.8.2-API清单.md#api-108) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
 | [`observable`](RxJS-7.8.2-API清单.md#api-113) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
-| [`observeOn`](RxJS-7.8.2-API清单.md#api-123) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
-| [`of`](RxJS-7.8.2-API清单.md#api-125) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
+| [`observeOn`](book/02.md#op-observeon) · [声明](RxJS-7.8.2-API清单.md#api-123) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
+| [`of`](book/01.md#op-of) · [声明](RxJS-7.8.2-API清单.md#api-125) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
 | [`onErrorResumeNext`](RxJS-7.8.2-API清单.md#api-126) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`onErrorResumeNextWith`](RxJS-7.8.2-API清单.md#api-127) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
 | [`pairs`](RxJS-7.8.2-API清单.md#api-130) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
-| [`pairwise`](RxJS-7.8.2-API清单.md#api-131) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
-| [`partition`](RxJS-7.8.2-API清单.md#api-133) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
-| [`pipe`](RxJS-7.8.2-API清单.md#api-134) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
+| [`pairwise`](book/03.md#op-pairwise) · [声明](RxJS-7.8.2-API清单.md#api-131) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
+| [`partition`](book/03.md#op-partition) · [声明](RxJS-7.8.2-API清单.md#api-133) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
+| [`pipe`](book/03.md#op-pipe) · [声明](RxJS-7.8.2-API清单.md#api-134) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
 | [`pluck`](RxJS-7.8.2-API清单.md#api-135) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`publish`](RxJS-7.8.2-API清单.md#api-136) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`publishBehavior`](RxJS-7.8.2-API清单.md#api-137) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`publishLast`](RxJS-7.8.2-API清单.md#api-138) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`publishReplay`](RxJS-7.8.2-API清单.md#api-139) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`queue`](RxJS-7.8.2-API清单.md#api-140) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
-| [`queueScheduler`](RxJS-7.8.2-API清单.md#api-141) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
+| [`queueScheduler`](book/02.md#op-queuescheduler) · [声明](RxJS-7.8.2-API清单.md#api-141) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
 | [`race`](RxJS-7.8.2-API清单.md#api-142) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
 | [`raceWith`](RxJS-7.8.2-API清单.md#api-143) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
-| [`range`](RxJS-7.8.2-API清单.md#api-144) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
-| [`reduce`](RxJS-7.8.2-API清单.md#api-146) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`range`](book/02.md#op-range) · [声明](RxJS-7.8.2-API清单.md#api-144) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
+| [`reduce`](book/04.md#op-reduce) · [声明](RxJS-7.8.2-API清单.md#api-146) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
 | [`refCount`](RxJS-7.8.2-API清单.md#api-147) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`repeat`](RxJS-7.8.2-API清单.md#api-148) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
 | [`repeatWhen`](RxJS-7.8.2-API清单.md#api-150) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`retry`](RxJS-7.8.2-API清单.md#api-152) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
 | [`retryWhen`](RxJS-7.8.2-API清单.md#api-154) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
-| [`sample`](RxJS-7.8.2-API清单.md#api-155) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`sampleTime`](RxJS-7.8.2-API清单.md#api-156) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`scan`](RxJS-7.8.2-API清单.md#api-157) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`scheduled`](RxJS-7.8.2-API清单.md#api-158) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
+| [`sample`](book/05.md#op-sample) · [声明](RxJS-7.8.2-API清单.md#api-155) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`sampleTime`](book/05.md#op-sampletime) · [声明](RxJS-7.8.2-API清单.md#api-156) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`scan`](book/04.md#op-scan) · [声明](RxJS-7.8.2-API清单.md#api-157) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`scheduled`](book/02.md#op-scheduled) · [声明](RxJS-7.8.2-API清单.md#api-158) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
 | [`sequenceEqual`](RxJS-7.8.2-API清单.md#api-162) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
 | [`share`](RxJS-7.8.2-API清单.md#api-164) | [第 08 章](book/08.md) | [实验 08](labs/08.ts) |
 | [`shareReplay`](RxJS-7.8.2-API清单.md#api-166) | [第 08 章](book/08.md) | [实验 08](labs/08.ts) |
-| [`single`](RxJS-7.8.2-API清单.md#api-168) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`skip`](RxJS-7.8.2-API清单.md#api-169) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`skipLast`](RxJS-7.8.2-API清单.md#api-170) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`skipUntil`](RxJS-7.8.2-API清单.md#api-171) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`skipWhile`](RxJS-7.8.2-API清单.md#api-172) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`startWith`](RxJS-7.8.2-API清单.md#api-173) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`subscribeOn`](RxJS-7.8.2-API清单.md#api-178) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
-| [`switchAll`](RxJS-7.8.2-API清单.md#api-182) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
-| [`switchMap`](RxJS-7.8.2-API清单.md#api-183) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`single`](book/04.md#op-single) · [声明](RxJS-7.8.2-API清单.md#api-168) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`skip`](book/04.md#op-skip) · [声明](RxJS-7.8.2-API清单.md#api-169) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`skipLast`](book/04.md#op-skiplast) · [声明](RxJS-7.8.2-API清单.md#api-170) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`skipUntil`](book/04.md#op-skipuntil) · [声明](RxJS-7.8.2-API清单.md#api-171) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`skipWhile`](book/04.md#op-skipwhile) · [声明](RxJS-7.8.2-API清单.md#api-172) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`startWith`](book/04.md#op-startwith) · [声明](RxJS-7.8.2-API清单.md#api-173) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`subscribeOn`](book/02.md#op-subscribeon) · [声明](RxJS-7.8.2-API清单.md#api-178) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
+| [`switchAll`](book/06.md#op-switchall) · [声明](RxJS-7.8.2-API清单.md#api-182) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`switchMap`](book/06.md#op-switchmap) · [声明](RxJS-7.8.2-API清单.md#api-183) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
 | [`switchMapTo`](RxJS-7.8.2-API清单.md#api-184) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
-| [`switchScan`](RxJS-7.8.2-API清单.md#api-185) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
-| [`take`](RxJS-7.8.2-API清单.md#api-187) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`takeLast`](RxJS-7.8.2-API清单.md#api-188) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`takeUntil`](RxJS-7.8.2-API清单.md#api-189) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`takeWhile`](RxJS-7.8.2-API清单.md#api-190) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`tap`](RxJS-7.8.2-API清单.md#api-191) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
-| [`throttle`](RxJS-7.8.2-API清单.md#api-194) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`throttleTime`](RxJS-7.8.2-API清单.md#api-196) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`throwError`](RxJS-7.8.2-API清单.md#api-197) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
-| [`throwIfEmpty`](RxJS-7.8.2-API清单.md#api-198) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`timeInterval`](RxJS-7.8.2-API清单.md#api-199) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`switchScan`](book/06.md#op-switchscan) · [声明](RxJS-7.8.2-API清单.md#api-185) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`take`](book/00.md#op-take) · [声明](RxJS-7.8.2-API清单.md#api-187) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`takeLast`](book/04.md#op-takelast) · [声明](RxJS-7.8.2-API清单.md#api-188) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`takeUntil`](book/04.md#op-takeuntil) · [声明](RxJS-7.8.2-API清单.md#api-189) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`takeWhile`](book/04.md#op-takewhile) · [声明](RxJS-7.8.2-API清单.md#api-190) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`tap`](book/03.md#op-tap) · [声明](RxJS-7.8.2-API清单.md#api-191) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
+| [`throttle`](book/05.md#op-throttle) · [声明](RxJS-7.8.2-API清单.md#api-194) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`throttleTime`](book/05.md#op-throttletime) · [声明](RxJS-7.8.2-API清单.md#api-196) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`throwError`](book/02.md#op-throwerror) · [声明](RxJS-7.8.2-API清单.md#api-197) | [第 02 章](book/02.md) | [实验 02](labs/02.ts) |
+| [`throwIfEmpty`](book/04.md#op-throwifempty) · [声明](RxJS-7.8.2-API清单.md#api-198) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`timeInterval`](book/05.md#op-timeinterval) · [声明](RxJS-7.8.2-API清单.md#api-199) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
 | [`timeout`](RxJS-7.8.2-API清单.md#api-201) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
 | [`timeoutWith`](RxJS-7.8.2-API清单.md#api-205) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
-| [`timer`](RxJS-7.8.2-API清单.md#api-206) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`timestamp`](RxJS-7.8.2-API清单.md#api-207) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`toArray`](RxJS-7.8.2-API清单.md#api-210) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`using`](RxJS-7.8.2-API清单.md#api-215) | [第 01 章](book/01.md) | [实验 01](labs/01.ts) |
+| [`timer`](book/05.md#op-timer) · [声明](RxJS-7.8.2-API清单.md#api-206) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`timestamp`](book/05.md#op-timestamp) · [声明](RxJS-7.8.2-API清单.md#api-207) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`toArray`](book/04.md#op-toarray) · [声明](RxJS-7.8.2-API清单.md#api-210) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`using`](book/01.md#op-using) · [声明](RxJS-7.8.2-API清单.md#api-215) | [第 01 章](book/01.md) | [实验 01](labs/01.ts) |
 | [`window`](RxJS-7.8.2-API清单.md#api-220) | [第 09 章](book/09.md) | [实验 09](labs/09.ts) |
 | [`windowCount`](RxJS-7.8.2-API清单.md#api-221) | [第 09 章](book/09.md) | [实验 09](labs/09.ts) |
 | [`windowTime`](RxJS-7.8.2-API清单.md#api-222) | [第 09 章](book/09.md) | [实验 09](labs/09.ts) |
@@ -301,8 +303,8 @@
 | [`ThrottleConfig`](RxJS-7.8.2-API清单.md#api-195) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
 | [`TimeoutConfig`](RxJS-7.8.2-API清单.md#api-202) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
 | [`TimeoutInfo`](RxJS-7.8.2-API清单.md#api-204) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
-| [`audit`](RxJS-7.8.2-API清单.md#api-10) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`auditTime`](RxJS-7.8.2-API清单.md#api-11) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`audit`](book/05.md#op-audit) · [声明](RxJS-7.8.2-API清单.md#api-10) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`auditTime`](book/05.md#op-audittime) · [声明](RxJS-7.8.2-API清单.md#api-11) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
 | [`buffer`](RxJS-7.8.2-API清单.md#api-16) | [第 09 章](book/09.md) | [实验 09](labs/09.ts) |
 | [`bufferCount`](RxJS-7.8.2-API清单.md#api-17) | [第 09 章](book/09.md) | [实验 09](labs/09.ts) |
 | [`bufferTime`](RxJS-7.8.2-API清单.md#api-18) | [第 09 章](book/09.md) | [实验 09](labs/09.ts) |
@@ -314,53 +316,53 @@
 | [`combineLatestAll`](RxJS-7.8.2-API清单.md#api-24) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
 | [`combineLatestWith`](RxJS-7.8.2-API清单.md#api-25) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
 | [`concat`](RxJS-7.8.2-API清单.md#api-238) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
-| [`concatAll`](RxJS-7.8.2-API清单.md#api-29) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
-| [`concatMap`](RxJS-7.8.2-API清单.md#api-30) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`concatAll`](book/04.md#op-concatall) · [声明](RxJS-7.8.2-API清单.md#api-29) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`concatMap`](book/06.md#op-concatmap) · [声明](RxJS-7.8.2-API清单.md#api-30) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
 | [`concatMapTo`](RxJS-7.8.2-API清单.md#api-31) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`concatWith`](RxJS-7.8.2-API清单.md#api-32) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
 | [`connect`](RxJS-7.8.2-API清单.md#api-34) | [第 08 章](book/08.md) | [实验 08](labs/08.ts) |
-| [`count`](RxJS-7.8.2-API清单.md#api-40) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`debounce`](RxJS-7.8.2-API清单.md#api-41) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`debounceTime`](RxJS-7.8.2-API清单.md#api-42) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`defaultIfEmpty`](RxJS-7.8.2-API清单.md#api-43) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`delay`](RxJS-7.8.2-API清单.md#api-45) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`delayWhen`](RxJS-7.8.2-API清单.md#api-46) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`count`](book/04.md#op-count) · [声明](RxJS-7.8.2-API清单.md#api-40) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`debounce`](book/05.md#op-debounce) · [声明](RxJS-7.8.2-API清单.md#api-41) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`debounceTime`](book/05.md#op-debouncetime) · [声明](RxJS-7.8.2-API清单.md#api-42) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`defaultIfEmpty`](book/04.md#op-defaultifempty) · [声明](RxJS-7.8.2-API清单.md#api-43) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`delay`](book/05.md#op-delay) · [声明](RxJS-7.8.2-API清单.md#api-45) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`delayWhen`](book/05.md#op-delaywhen) · [声明](RxJS-7.8.2-API清单.md#api-46) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
 | [`dematerialize`](RxJS-7.8.2-API清单.md#api-47) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
-| [`distinct`](RxJS-7.8.2-API清单.md#api-48) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
-| [`distinctUntilChanged`](RxJS-7.8.2-API清单.md#api-49) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
-| [`distinctUntilKeyChanged`](RxJS-7.8.2-API清单.md#api-50) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
-| [`elementAt`](RxJS-7.8.2-API清单.md#api-51) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`endWith`](RxJS-7.8.2-API清单.md#api-55) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`every`](RxJS-7.8.2-API清单.md#api-58) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`distinct`](book/03.md#op-distinct) · [声明](RxJS-7.8.2-API清单.md#api-48) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
+| [`distinctUntilChanged`](book/03.md#op-distinctuntilchanged) · [声明](RxJS-7.8.2-API清单.md#api-49) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
+| [`distinctUntilKeyChanged`](book/03.md#op-distinctuntilkeychanged) · [声明](RxJS-7.8.2-API清单.md#api-50) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
+| [`elementAt`](book/04.md#op-elementat) · [声明](RxJS-7.8.2-API清单.md#api-51) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`endWith`](book/04.md#op-endwith) · [声明](RxJS-7.8.2-API清单.md#api-55) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`every`](book/04.md#op-every) · [声明](RxJS-7.8.2-API清单.md#api-58) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
 | [`exhaust`](RxJS-7.8.2-API清单.md#api-59) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
-| [`exhaustAll`](RxJS-7.8.2-API清单.md#api-60) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
-| [`exhaustMap`](RxJS-7.8.2-API清单.md#api-61) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
-| [`expand`](RxJS-7.8.2-API清单.md#api-62) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
-| [`filter`](RxJS-7.8.2-API清单.md#api-65) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
-| [`finalize`](RxJS-7.8.2-API清单.md#api-66) | [第 01 章](book/01.md) | [实验 01](labs/01.ts) |
-| [`find`](RxJS-7.8.2-API清单.md#api-67) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`findIndex`](RxJS-7.8.2-API清单.md#api-68) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`first`](RxJS-7.8.2-API清单.md#api-69) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`exhaustAll`](book/06.md#op-exhaustall) · [声明](RxJS-7.8.2-API清单.md#api-60) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`exhaustMap`](book/06.md#op-exhaustmap) · [声明](RxJS-7.8.2-API清单.md#api-61) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`expand`](book/06.md#op-expand) · [声明](RxJS-7.8.2-API清单.md#api-62) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`filter`](book/00.md#op-filter) · [声明](RxJS-7.8.2-API清单.md#api-65) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
+| [`finalize`](book/01.md#op-finalize) · [声明](RxJS-7.8.2-API清单.md#api-66) | [第 01 章](book/01.md) | [实验 01](labs/01.ts) |
+| [`find`](book/04.md#op-find) · [声明](RxJS-7.8.2-API清单.md#api-67) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`findIndex`](book/04.md#op-findindex) · [声明](RxJS-7.8.2-API清单.md#api-68) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`first`](book/04.md#op-first) · [声明](RxJS-7.8.2-API清单.md#api-69) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
 | [`flatMap`](RxJS-7.8.2-API清单.md#api-71) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`groupBy`](RxJS-7.8.2-API清单.md#api-78) | [第 09 章](book/09.md) | [实验 09](labs/09.ts) |
-| [`ignoreElements`](RxJS-7.8.2-API清单.md#api-83) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
-| [`isEmpty`](RxJS-7.8.2-API清单.md#api-87) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`last`](RxJS-7.8.2-API清单.md#api-89) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`map`](RxJS-7.8.2-API清单.md#api-91) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
+| [`ignoreElements`](book/05.md#op-ignoreelements) · [声明](RxJS-7.8.2-API清单.md#api-83) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
+| [`isEmpty`](book/04.md#op-isempty) · [声明](RxJS-7.8.2-API清单.md#api-87) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`last`](book/04.md#op-last) · [声明](RxJS-7.8.2-API清单.md#api-89) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`map`](book/03.md#op-map) · [声明](RxJS-7.8.2-API清单.md#api-91) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
 | [`mapTo`](RxJS-7.8.2-API清单.md#api-92) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`materialize`](RxJS-7.8.2-API清单.md#api-93) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
-| [`max`](RxJS-7.8.2-API清单.md#api-94) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`max`](book/04.md#op-max) · [声明](RxJS-7.8.2-API清单.md#api-94) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
 | [`merge`](RxJS-7.8.2-API清单.md#api-239) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
-| [`mergeAll`](RxJS-7.8.2-API清单.md#api-96) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
-| [`mergeMap`](RxJS-7.8.2-API清单.md#api-97) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`mergeAll`](book/06.md#op-mergeall) · [声明](RxJS-7.8.2-API清单.md#api-96) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`mergeMap`](book/06.md#op-mergemap) · [声明](RxJS-7.8.2-API清单.md#api-97) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
 | [`mergeMapTo`](RxJS-7.8.2-API清单.md#api-98) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
-| [`mergeScan`](RxJS-7.8.2-API清单.md#api-99) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`mergeScan`](book/06.md#op-mergescan) · [声明](RxJS-7.8.2-API清单.md#api-99) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
 | [`mergeWith`](RxJS-7.8.2-API清单.md#api-100) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
-| [`min`](RxJS-7.8.2-API清单.md#api-101) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`min`](book/04.md#op-min) · [声明](RxJS-7.8.2-API清单.md#api-101) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
 | [`multicast`](RxJS-7.8.2-API清单.md#api-103) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
-| [`observeOn`](RxJS-7.8.2-API清单.md#api-123) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
+| [`observeOn`](book/02.md#op-observeon) · [声明](RxJS-7.8.2-API清单.md#api-123) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
 | [`onErrorResumeNext`](RxJS-7.8.2-API清单.md#api-240) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
-| [`pairwise`](RxJS-7.8.2-API清单.md#api-131) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
+| [`pairwise`](book/03.md#op-pairwise) · [声明](RxJS-7.8.2-API清单.md#api-131) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
 | [`partition`](RxJS-7.8.2-API清单.md#api-241) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`pluck`](RxJS-7.8.2-API清单.md#api-135) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`publish`](RxJS-7.8.2-API清单.md#api-136) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
@@ -369,42 +371,42 @@
 | [`publishReplay`](RxJS-7.8.2-API清单.md#api-139) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`race`](RxJS-7.8.2-API清单.md#api-242) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`raceWith`](RxJS-7.8.2-API清单.md#api-143) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
-| [`reduce`](RxJS-7.8.2-API清单.md#api-146) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`reduce`](book/04.md#op-reduce) · [声明](RxJS-7.8.2-API清单.md#api-146) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
 | [`refCount`](RxJS-7.8.2-API清单.md#api-147) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`repeat`](RxJS-7.8.2-API清单.md#api-148) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
 | [`repeatWhen`](RxJS-7.8.2-API清单.md#api-150) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
 | [`retry`](RxJS-7.8.2-API清单.md#api-152) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
 | [`retryWhen`](RxJS-7.8.2-API清单.md#api-154) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
-| [`sample`](RxJS-7.8.2-API清单.md#api-155) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`sampleTime`](RxJS-7.8.2-API清单.md#api-156) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`scan`](RxJS-7.8.2-API清单.md#api-157) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`sample`](book/05.md#op-sample) · [声明](RxJS-7.8.2-API清单.md#api-155) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`sampleTime`](book/05.md#op-sampletime) · [声明](RxJS-7.8.2-API清单.md#api-156) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`scan`](book/04.md#op-scan) · [声明](RxJS-7.8.2-API清单.md#api-157) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
 | [`sequenceEqual`](RxJS-7.8.2-API清单.md#api-162) | [第 07 章](book/07.md) | [实验 07](labs/07.ts) |
 | [`share`](RxJS-7.8.2-API清单.md#api-164) | [第 08 章](book/08.md) | [实验 08](labs/08.ts) |
 | [`shareReplay`](RxJS-7.8.2-API清单.md#api-166) | [第 08 章](book/08.md) | [实验 08](labs/08.ts) |
-| [`single`](RxJS-7.8.2-API清单.md#api-168) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`skip`](RxJS-7.8.2-API清单.md#api-169) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`skipLast`](RxJS-7.8.2-API清单.md#api-170) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`skipUntil`](RxJS-7.8.2-API清单.md#api-171) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`skipWhile`](RxJS-7.8.2-API清单.md#api-172) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`startWith`](RxJS-7.8.2-API清单.md#api-173) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`subscribeOn`](RxJS-7.8.2-API清单.md#api-178) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
-| [`switchAll`](RxJS-7.8.2-API清单.md#api-182) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
-| [`switchMap`](RxJS-7.8.2-API清单.md#api-183) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`single`](book/04.md#op-single) · [声明](RxJS-7.8.2-API清单.md#api-168) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`skip`](book/04.md#op-skip) · [声明](RxJS-7.8.2-API清单.md#api-169) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`skipLast`](book/04.md#op-skiplast) · [声明](RxJS-7.8.2-API清单.md#api-170) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`skipUntil`](book/04.md#op-skipuntil) · [声明](RxJS-7.8.2-API清单.md#api-171) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`skipWhile`](book/04.md#op-skipwhile) · [声明](RxJS-7.8.2-API清单.md#api-172) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`startWith`](book/04.md#op-startwith) · [声明](RxJS-7.8.2-API清单.md#api-173) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`subscribeOn`](book/02.md#op-subscribeon) · [声明](RxJS-7.8.2-API清单.md#api-178) | [第 12 章](book/12.md) | [实验 12](labs/12.ts) |
+| [`switchAll`](book/06.md#op-switchall) · [声明](RxJS-7.8.2-API清单.md#api-182) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`switchMap`](book/06.md#op-switchmap) · [声明](RxJS-7.8.2-API清单.md#api-183) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
 | [`switchMapTo`](RxJS-7.8.2-API清单.md#api-184) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
-| [`switchScan`](RxJS-7.8.2-API清单.md#api-185) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
-| [`take`](RxJS-7.8.2-API清单.md#api-187) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`takeLast`](RxJS-7.8.2-API清单.md#api-188) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`takeUntil`](RxJS-7.8.2-API清单.md#api-189) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`takeWhile`](RxJS-7.8.2-API清单.md#api-190) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`tap`](RxJS-7.8.2-API清单.md#api-191) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
-| [`throttle`](RxJS-7.8.2-API清单.md#api-194) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`throttleTime`](RxJS-7.8.2-API清单.md#api-196) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`throwIfEmpty`](RxJS-7.8.2-API清单.md#api-198) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
-| [`timeInterval`](RxJS-7.8.2-API清单.md#api-199) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`switchScan`](book/06.md#op-switchscan) · [声明](RxJS-7.8.2-API清单.md#api-185) | [第 06 章](book/06.md) | [实验 06](labs/06.ts) |
+| [`take`](book/00.md#op-take) · [声明](RxJS-7.8.2-API清单.md#api-187) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`takeLast`](book/04.md#op-takelast) · [声明](RxJS-7.8.2-API清单.md#api-188) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`takeUntil`](book/04.md#op-takeuntil) · [声明](RxJS-7.8.2-API清单.md#api-189) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`takeWhile`](book/04.md#op-takewhile) · [声明](RxJS-7.8.2-API清单.md#api-190) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`tap`](book/03.md#op-tap) · [声明](RxJS-7.8.2-API清单.md#api-191) | [第 03 章](book/03.md) | [实验 03](labs/03.ts) |
+| [`throttle`](book/05.md#op-throttle) · [声明](RxJS-7.8.2-API清单.md#api-194) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`throttleTime`](book/05.md#op-throttletime) · [声明](RxJS-7.8.2-API清单.md#api-196) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`throwIfEmpty`](book/04.md#op-throwifempty) · [声明](RxJS-7.8.2-API清单.md#api-198) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`timeInterval`](book/05.md#op-timeinterval) · [声明](RxJS-7.8.2-API清单.md#api-199) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
 | [`timeout`](RxJS-7.8.2-API清单.md#api-201) | [第 11 章](book/11.md) | [实验 11](labs/11.ts) |
 | [`timeoutWith`](RxJS-7.8.2-API清单.md#api-205) | [第 13 章](book/13.md) | [实验 13](labs/13.ts) |
-| [`timestamp`](RxJS-7.8.2-API清单.md#api-207) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
-| [`toArray`](RxJS-7.8.2-API清单.md#api-210) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
+| [`timestamp`](book/05.md#op-timestamp) · [声明](RxJS-7.8.2-API清单.md#api-207) | [第 05 章](book/05.md) | [实验 05](labs/05.ts) |
+| [`toArray`](book/04.md#op-toarray) · [声明](RxJS-7.8.2-API清单.md#api-210) | [第 04 章](book/04.md) | [实验 04](labs/04.ts) |
 | [`window`](RxJS-7.8.2-API清单.md#api-220) | [第 09 章](book/09.md) | [实验 09](labs/09.ts) |
 | [`windowCount`](RxJS-7.8.2-API清单.md#api-221) | [第 09 章](book/09.md) | [实验 09](labs/09.ts) |
 | [`windowTime`](RxJS-7.8.2-API清单.md#api-222) | [第 09 章](book/09.md) | [实验 09](labs/09.ts) |

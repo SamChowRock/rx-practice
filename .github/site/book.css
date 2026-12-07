@@ -91,6 +91,11 @@ h3 { margin-top: 1.75rem; }
 aside strong,summary { color: var(--ink); }
 aside a { display: block; padding: .31rem 0; color: var(--muted); text-decoration: none; font-size: .86rem; line-height: 1.55; }
 aside a:hover { color: var(--blue); text-decoration: underline; }
+.api-lookup { margin-block: .6rem .8rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); }
+.api-lookup strong { font-size: .85rem; }
+.api-links { display: flex; flex-wrap: wrap; gap: .15rem .8rem; margin-top: .25rem; }
+.api-links a { color: var(--blue); font: .8rem/1.5 var(--mono); padding-block: .18rem; }
+.reader :is(h2,h3,h4) > a[id]:empty { display: block; }
 .mobile-index { display: none; }
 img { display: block; height: auto; max-width: 100%; margin: 1.4em auto; }
 figure,.table-scroll { margin: 1.3em 0; border: 1px solid var(--line); background: var(--surface); border-radius: 5px; }

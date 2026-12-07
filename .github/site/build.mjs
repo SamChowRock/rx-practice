@@ -65,8 +65,26 @@ function readerContent($) {
   const sections = headings.toArray().map(el =>
     `<a href="#${escape(encodeURIComponent($(el).attr('id')))}">${escape($(el).text())}</a>`
   ).join('');
-  const rail = sections ? `<aside><details class="mobile-index"><summary>本页目录</summary>${sections}</details>
-    <div class="desktop-index"><strong>本页目录</strong>${sections}</div></aside>` : '';
+  const lessons = $('a[id^="op-"]').toArray().map(el => {
+    const anchor = $(el);
+    const block = anchor.parent().is('p') ? anchor.parent() : anchor;
+    const heading = block.next();
+    const name = heading.find('code').first().text();
+    const id = anchor.attr('id');
+    if (!heading.is('h2,h3,h4') || !name || heading.parents('details').length) {
+      throw new Error('正文小节需要可见的标题和 API 名：' + anchor.attr('id'));
+    }
+    // Scroll to the heading box. Its original Markdown URL remains a working bookmark.
+    anchor.attr('id', heading.attr('id'));
+    heading.attr('id', id).prepend(anchor);
+    if (block.is('p') && !block.children().length && !block.text().trim()) block.remove();
+    return { name, id };
+  }).sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  const lookup = lessons.length ? '<div class="api-lookup"><strong>按 API 名找讲解</strong><div class="api-links">' +
+    lessons.map(({ name, id }) => `<a href="#${escape(id)}">${escape(name)}</a>`).join('') +
+    '</div></div>' : '';
+  const rail = sections ? `<aside><details class="mobile-index"><summary>本页目录</summary>${lookup}${sections}</details>
+    <div class="desktop-index"><strong>本页目录</strong>${lookup}${sections}</div></aside>` : '';
   return `<main class="reader">${rail}<article>${$.html()}</article></main>`;
 }
 
