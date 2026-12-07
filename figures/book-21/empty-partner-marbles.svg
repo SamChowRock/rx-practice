@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="390" viewBox="0 0 448 390" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">同一声「右栏读完」，谁还在等 A？</title>
-  <desc id="desc">右栏先发空清单再完成时，左栏订阅保留到左栏交卷，输出一份 2、0。右栏直接完成时，报告在同一列无值完成，左栏监听当场结束。</desc>
+  <title id="title">右栏读完以后，还要等 A 吗？</title>
+  <desc id="desc">右栏先返回空数组再完成，报告会等 A 读完，显示 2、0。右栏连数组都没返回就完成，报告会马上结束，左栏也没有订阅者了。</desc>
   <style>
     svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
     text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
@@ -14,15 +14,15 @@
     }
   </style>
   <rect x="1" y="1" width="446" height="388" rx="11" class="paper s-grid" stroke-width="1"/>
-  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">同一声「右栏读完」，谁还在等 A？</text>
-  <text x="170" y="73" text-anchor="middle" class="muted" font-size="16.5" font-weight="570">交空表</text>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">右栏读完以后，还要等 A 吗？</text>
+  <text x="170" y="73" text-anchor="middle" class="muted" font-size="16.5" font-weight="570">发空表</text>
   <text x="245" y="73" text-anchor="middle" class="muted" font-size="16.5" font-weight="570">右栏完成</text>
   <text x="386" y="73" text-anchor="middle" class="muted" font-size="16.5" font-weight="570">左栏完成</text>
   <path d="M170 83L170 345" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <path d="M245 83L245 345" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <path d="M386 83L386 345" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
-  <text x="19" y="101" text-anchor="start" class="purple" font-size="17.5" font-weight="640">右栏交过一项</text>
-  <text x="19" y="239" text-anchor="start" class="purple" font-size="17.5" font-weight="640">右栏从未交值</text>
+  <text x="19" y="101" text-anchor="start" class="purple" font-size="17.5" font-weight="640">右栏返回过空表</text>
+  <text x="19" y="239" text-anchor="start" class="purple" font-size="17.5" font-weight="640">右栏没返回数组</text>
   <text x="20" y="126" text-anchor="start" class="ink" font-size="16.5" font-weight="620">右栏</text>
   <text x="20" y="158" text-anchor="start" class="ink" font-size="16.5" font-weight="620">读左栏</text>
   <text x="20" y="192" text-anchor="start" class="ink" font-size="16.5" font-weight="620">报告</text>
@@ -47,5 +47,5 @@
   <path d="M245 315L245 335" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M18 211L430 211" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M18 351L430 351" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="224" y="376" text-anchor="middle" class="muted" font-size="17" font-weight="570">空表贡献一个值，无值完成会提前收工。</text>
+  <text x="224" y="376" text-anchor="middle" class="muted" font-size="17" font-weight="570">空表也算一个值，报告还会等左栏。</text>
 </svg>

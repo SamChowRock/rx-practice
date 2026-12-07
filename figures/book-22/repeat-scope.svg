@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="285" viewBox="0 0 448 285" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">第二次订阅会再分配编号吗？</title>
-  <desc id="desc">repeat 在外面会重复创建和查询，得到 R7、R8。把 repeat 移进查询分支后只创建 R9，第二次也查 R9。</desc>
+  <desc id="desc">repeat 放在创建和查询之后，两步都重新执行，先后查询 R7 和 R8。只在查询内部用 repeat，创建一次 R9，两次查的都是 R9。</desc>
   <style>
     svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
     text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }

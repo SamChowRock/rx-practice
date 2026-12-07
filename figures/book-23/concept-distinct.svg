@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="230" viewBox="0 0 448 230" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">为什么最后一个相同的键仍能通过？</title>
-  <desc id="desc">按对象的 key 比较，输入 a1、a2、b、a1。输出是 a1、b、a1；a2 因为与最近放行的 a1 同键而被跳过，最后的 a1 相邻的是 b，仍能通过。</desc>
+  <title id="title">为什么最后的 a 又显示了一次？</title>
+  <desc id="desc">依次输入 a₁、a₂、b、a₁，按 key 比较会输出 a₁、b、a₁。第二个对象和前一个的 key 都是 a，所以跳过。最后一个 a 紧跟在 b 之后，会再次显示。</desc>
   <style>
     svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
     text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
@@ -14,7 +14,7 @@
     }
   </style>
   <rect x="1" y="1" width="446" height="228" rx="11" class="paper s-grid" stroke-width="1"/>
-  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">为什么最后一个相同的键仍能通过？</text>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">为什么最后的 a 又显示了一次？</text>
   <path d="M126 53L126 158" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <path d="M201 53L201 158" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <path d="M276 53L276 158" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
@@ -41,5 +41,5 @@
   <path d="M398 128L398 148" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M18 173L430 173" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="18" y="198" text-anchor="start" class="muted" font-size="17" font-weight="520">a₁、a₂ 是两个对象，它们的键都是 a。</text>
-  <text x="18" y="220" text-anchor="start" class="muted" font-size="17" font-weight="520">最后一次 a₁ 到达时，上次放行的是 b。</text>
+  <text x="18" y="220" text-anchor="start" class="muted" font-size="17" font-weight="520">最后一次收到 a₁ 时，刚显示的是 b。</text>
 </svg>

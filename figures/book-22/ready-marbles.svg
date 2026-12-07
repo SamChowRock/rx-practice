@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="334" viewBox="0 0 448 334" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">第 13 刻，按钮能收到 ready 吗？</title>
-  <desc id="desc">3、8、13 刻的查询状态是 A、B、R。不包含终态的 takeWhile 在 R 的位置只有完成标记。包含终态时同一刻先交 R 再完成，整轮查询也在此退出。</desc>
+  <desc id="desc">第 3、8、13 刻分别收到 A、B、R。不包含最后一项时，按钮在第 13 刻只收到完成通知。包含最后一项时，按钮在同一刻先收到 R，再收到完成通知。</desc>
   <style>
     svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
     text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
@@ -21,9 +21,9 @@
   <path d="M235 84L235 264" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <text x="354" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">13</text>
   <path d="M354 84L354 264" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
-  <text x="17" y="117" text-anchor="start" class="ink" font-size="17" font-weight="625">查询回信</text>
-  <text x="17" y="164" text-anchor="start" class="ink" font-size="17" font-weight="625">普通停止</text>
-  <text x="17" y="211" text-anchor="start" class="ink" font-size="17" font-weight="625">含末项</text>
+  <text x="17" y="117" text-anchor="start" class="ink" font-size="17" font-weight="625">查询结果</text>
+  <text x="17" y="164" text-anchor="start" class="ink" font-size="17" font-weight="625">默认写法</text>
+  <text x="17" y="211" text-anchor="start" class="ink" font-size="17" font-weight="625">保留末项</text>
   <text x="17" y="258" text-anchor="start" class="ink" font-size="17" font-weight="625">轮询订阅</text>
   <path d="M101 111L406 111" fill="none" class="s-muted" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="133" cy="111" r="14" class="bg-blue s-blue" stroke-width="2"/>
@@ -50,5 +50,5 @@
   <path d="M354 242L354 262" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M18 278L430 278" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="18" y="302" text-anchor="start" class="muted" font-size="17" font-weight="520">A、B 是 writing/1、writing/2。</text>
-  <text x="18" y="325" text-anchor="start" class="muted" font-size="17" font-weight="520">R 是 ready/2。两种停止都在 13 生效。</text>
+  <text x="18" y="325" text-anchor="start" class="muted" font-size="17" font-weight="520">R 是 ready/2。两种写法都在第 13 刻结束。</text>
 </svg>

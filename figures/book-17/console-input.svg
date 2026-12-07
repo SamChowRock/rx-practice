@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="268" viewBox="0 0 448 268" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">控制台留下的输入与来源计划</title>
+  <title id="title">值班员的操作和日志的发送时间</title>
   <desc id="desc">上排在全局 0 打开 A、2 切 B 并隐藏计数、7 重开计数、8 退会话。每个独立来源从启动算在 +1 给 e、+7 给 x。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
@@ -20,7 +20,7 @@
     <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
   </defs>
   <rect x="1" y="1" width="446" height="266" rx="12" class="bg grid" stroke-width="1.2"/>
-  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">控制台留下的输入与来源计划</text>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">值班员的操作和日志的发送时间</text>
   <text x="18" y="66" font-size="17" font-weight="600" text-anchor="start" class="blue">全局操作</text>
   <circle cx="44" cy="95" r="5" class="blue"/>
   <text x="44" y="120" font-size="16" font-weight="600" text-anchor="middle" class="blue">0</text>
@@ -37,7 +37,7 @@
   <path d="M44 95 L395 95" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="1.3"/>
   <text x="143" y="171" font-size="16" font-weight="500" text-anchor="middle" class="muted">隐藏计数</text>
   <path d="M18 185 L430 185" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
-  <text x="18" y="214" font-size="18" font-weight="590" text-anchor="start" class="mint">每条来源从自己打开那一刻另算</text>
+  <text x="18" y="214" font-size="18" font-weight="590" text-anchor="start" class="mint">每个来源的时间都从订阅它时算起</text>
   <text x="18" y="244" font-size="16" font-weight="550" text-anchor="start" class="mint">+0  启动</text>
   <text x="160" y="244" font-size="16" font-weight="550" text-anchor="start" class="mint">+1  送 e</text>
   <text x="312" y="244" font-size="16" font-weight="550" text-anchor="start" class="mint">+7  预定 x</text>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="363" viewBox="0 0 448 363" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">同一声 x，收起入口还是整队？</title>
+  <title id="title">收到 x 后，还写排队的文件吗？</title>
   <desc id="desc">p、q 分别在0和1入队，2发x。只结束入口仍在3得p、7得q、8完成。结束队列的输出在2完成，内部p也在2退出。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
@@ -20,7 +20,7 @@
     <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
   </defs>
   <rect x="1" y="1" width="446" height="361" rx="12" class="bg grid" stroke-width="1.2"/>
-  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">同一声 x，收起入口还是整队？</text>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">收到 x 后，还写排队的文件吗？</text>
   <text x="18" y="65" font-size="16" font-weight="570" text-anchor="start" class="muted">帧</text>
   <text x="128" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">0</text>
   <path d="M128 74 L128 293" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
@@ -51,20 +51,20 @@
   <path d="M128 144 L196.75 144" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <circle cx="196.75" cy="144" r="10" class="bfill blue-ln" stroke-width="1.6"/>
   <text x="196.75" y="149" font-size="14" font-weight="600" text-anchor="middle" class="blue">x</text>
-  <text x="16" y="194" font-size="16" font-weight="590" text-anchor="start" class="mint">入口结束</text>
+  <text x="16" y="194" font-size="16" font-weight="590" text-anchor="start" class="mint">只停新输入</text>
   <path d="M128 188 L403 188" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <circle cx="231.12" cy="188" r="10" class="mfill mint-ln" stroke-width="1.6"/>
   <text x="231.12" y="193" font-size="14" font-weight="600" text-anchor="middle" class="mint">p</text>
   <circle cx="368.62" cy="188" r="10" class="mfill mint-ln" stroke-width="1.6"/>
   <text x="368.62" y="193" font-size="14" font-weight="600" text-anchor="middle" class="mint">q</text>
   <path d="M403 178 L403 198" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
-  <text x="16" y="238" font-size="16" font-weight="590" text-anchor="start" class="amber">整队结束</text>
+  <text x="16" y="238" font-size="16" font-weight="590" text-anchor="start" class="amber">取消整个队列</text>
   <path d="M128 232 L196.75 232" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <path d="M196.75 222 L196.75 242" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
-  <text x="16" y="282" font-size="16" font-weight="590" text-anchor="start" class="amber">后者的 p</text>
+  <text x="16" y="282" font-size="16" font-weight="590" text-anchor="start" class="amber">取消时的 p</text>
   <path d="M128 276 L196.75 276" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <text x="128" y="282" font-size="21" font-weight="710" text-anchor="middle" class="amber">^</text>
   <text x="196.75" y="282" font-size="21" font-weight="710" text-anchor="middle" class="amber">!</text>
   <path d="M18 329 L430 329" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
-  <text x="17" y="352" font-size="15" font-weight="500" text-anchor="start" class="muted">入口结束那一行画的是排队以后送给读者的结果。</text>
+  <text x="17" y="352" font-size="15" font-weight="500" text-anchor="start" class="muted">只停新输入时，队列中已有的 p、q 还能继续。</text>
 </svg>

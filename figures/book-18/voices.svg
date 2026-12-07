@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="235" viewBox="0 0 448 235" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">每一列只交来一份声部</title>
+  <title id="title">哪份来稿使一首曲子凑齐声部？</title>
   <desc id="desc">从左向右是八次实际送达，按曲号分成三行。青收到 L、L、R，金收到 R、L、L、R，灰只收到 R。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
@@ -20,7 +20,7 @@
     <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
   </defs>
   <rect x="1" y="1" width="446" height="233" rx="12" class="bg grid" stroke-width="1.2"/>
-  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">每一列只交来一份声部</text>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">哪份来稿使一首曲子凑齐声部？</text>
   <text x="100" y="63" font-size="16" font-weight="550" text-anchor="middle" class="muted">1</text>
   <path d="M100 73 L100 200" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
   <text x="145" y="63" font-size="16" font-weight="550" text-anchor="middle" class="muted">2</text>
@@ -60,5 +60,5 @@
   <path d="M71 191 L430 191" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
   <rect x="220" y="176" width="30" height="30" rx="6" class="mfill mint-ln" stroke-width="1.2"/>
   <text x="235" y="196.78" font-size="17" font-weight="580" text-anchor="middle" class="mint">R</text>
-  <text x="18" y="221" font-size="16" font-weight="480" text-anchor="start" class="muted">L、R 是左右声部。空格表示这次没收到该曲。</text>
+  <text x="18" y="221" font-size="16" font-weight="480" text-anchor="start" class="muted">L、R 表示左右声部。空白表示该曲没有新稿。</text>
 </svg>

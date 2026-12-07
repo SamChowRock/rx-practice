@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="254" viewBox="0 0 448 254" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">现场来几条，各屏画几次？</title>
+  <title id="title">来了几个告警？两块屏各显示几次？</title>
   <desc id="desc">从左向右依次到达 E1、详情接入、到达 E2。大屏画两个新值，详情补画 E1 再画 E2。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
@@ -20,7 +20,7 @@
     <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
   </defs>
   <rect x="1" y="1" width="446" height="252" rx="12" class="bg grid" stroke-width="1.2"/>
-  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">现场来几条，各屏画几次？</text>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">来了几个告警？两块屏各显示几次？</text>
   <text x="175" y="66" font-size="17" font-weight="590" text-anchor="middle" class="muted">来 E1</text>
   <path d="M175 76 L175 228" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
   <text x="279" y="66" font-size="17" font-weight="590" text-anchor="middle" class="muted">开详情</text>

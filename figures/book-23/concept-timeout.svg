@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="280" viewBox="0 0 448 280" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">首项到了，还会检查下一项吗？</title>
-  <desc id="desc">两路都在第 1 刻收到 a。只有 first:3 的一路继续到第 4 刻收到 b，并在第 5 刻完成。另一路还设 each:2，第 3 刻已超时报错并退出，b 到不了。</desc>
+  <title id="title">第一个值到了，还限制下一项吗？</title>
+  <desc id="desc">两边在第 1 刻都收到 a。只设 first: 3 的订阅还能在第 4 刻收到 b，第 5 刻完成。另一边设置了 each: 2，第 3 刻就已经报错并取消订阅。</desc>
   <style>
     svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
     text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
@@ -14,7 +14,7 @@
     }
   </style>
   <rect x="1" y="1" width="446" height="278" rx="11" class="paper s-grid" stroke-width="1"/>
-  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">首项到了，还会检查下一项吗？</text>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">第一个值到了，还限制下一项吗？</text>
   <text x="128" y="72" text-anchor="middle" class="muted" font-size="16.5" font-weight="570">0</text>
   <path d="M128 81L128 207" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <text x="183" y="72" text-anchor="middle" class="muted" font-size="16.5" font-weight="570">1</text>
@@ -48,6 +48,6 @@
   <circle cx="293" cy="194" r="14" class="bg-red s-red" stroke-width="2"/>
   <text x="293" y="200" text-anchor="middle" class="red" font-size="17" font-weight="680">×</text>
   <path d="M18 220L430 220" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="18" y="244" text-anchor="start" class="muted" font-size="17" font-weight="520">first = 3。第 1 刻的 a 已满足首项期限。</text>
-  <text x="18" y="267" text-anchor="start" class="muted" font-size="17" font-weight="520">each = 2。等不到下一项，1 + 2 时报错。</text>
+  <text x="18" y="244" text-anchor="start" class="muted" font-size="17" font-weight="520">first = 3，a 在第 1 刻就到了。</text>
+  <text x="18" y="267" text-anchor="start" class="muted" font-size="17" font-weight="520">each = 2，直到第 3 刻也没等到 b。</text>
 </svg>

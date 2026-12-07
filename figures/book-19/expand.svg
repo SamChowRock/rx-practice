@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="276" viewBox="0 0 448 276" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">同一页要交给哪两处？</title>
-  <desc id="desc">处理 start 时列表得到 1 行的页，并订阅 k7。处理 k7 时列表收到 0 行的页，并订阅 m2。处理 m2 时列表先收到末页，再由 EMPTY 给出零个后继。</desc>
+  <title id="title">每读完一页，列表会收到什么？</title>
+  <desc id="desc">列表先后收到 1 行、0 行、1 行。首页和空页各提供了下个游标。收到末页后回调返回 EMPTY，再也不用发请求。</desc>
   <style>
     svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
     text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
@@ -17,10 +17,10 @@
     <marker id="to-muted" viewBox="0 0 9 8" refX="8.5" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L9 4L0 8Z" class="muted"/></marker>
   </defs>
   <rect x="1" y="1" width="446" height="274" rx="11" class="paper s-grid" stroke-width="1"/>
-  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">同一页要交给哪两处？</text>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">每读完一页，列表会收到什么？</text>
   <text x="64" y="69" text-anchor="middle" class="muted" font-size="17" font-weight="570">当前页</text>
-  <text x="204" y="69" text-anchor="middle" class="muted" font-size="17" font-weight="570">交给列表</text>
-  <text x="352" y="69" text-anchor="middle" class="muted" font-size="17" font-weight="570">寻找后继</text>
+  <text x="204" y="69" text-anchor="middle" class="muted" font-size="17" font-weight="570">列表收到</text>
+  <text x="352" y="69" text-anchor="middle" class="muted" font-size="17" font-weight="570">读下一页</text>
   <rect x="19" y="83" width="88" height="36" rx="6" class="bg-blue s-blue" stroke-width="1.5"/>
   <text x="63.0" y="107.0" text-anchor="middle" class="blue" font-size="18" font-weight="630">start</text>
   <path d="M113 101L139 101" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#to-muted)"/>
@@ -45,5 +45,5 @@
   <path d="M264 213L284 213" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#to-muted)"/>
   <rect x="291" y="195" width="126" height="36" rx="6" class="bg-purple s-purple" stroke-width="1.5"/>
   <text x="354.0" y="219.0" text-anchor="middle" class="purple" font-size="18" font-weight="630">EMPTY</text>
-  <text x="224" y="258" text-anchor="middle" class="muted" font-size="17" font-weight="570">末页已经交出，EMPTY 才结束寻找。</text>
+  <text x="224" y="258" text-anchor="middle" class="muted" font-size="17" font-weight="570">列表先收到末页，之后不会再发请求。</text>
 </svg>

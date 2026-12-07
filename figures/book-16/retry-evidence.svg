@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="309" viewBox="0 0 448 309" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">甲与乙的屏幕、读源各留下什么？</title>
+  <title id="title">右屏关掉以后，还会再连吗？</title>
   <desc id="desc">左屏两轮都于 3 退出。甲的右屏留下，恢复源占 5 至 7、帧 6 发 v，7 正常完成。乙的右屏也于 4 退出，恢复来源从未启动。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
@@ -20,7 +20,7 @@
     <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
   </defs>
   <rect x="1" y="1" width="446" height="307" rx="12" class="bg grid" stroke-width="1.2"/>
-  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">甲与乙的屏幕、读源各留下什么？</text>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">右屏关掉以后，还会再连吗？</text>
   <text x="18" y="62" font-size="16" font-weight="600" text-anchor="start" class="muted">帧</text>
   <text x="133" y="62" font-size="16" font-weight="540" text-anchor="middle" class="muted">0</text>
   <path d="M133 70 L133 238" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
@@ -53,7 +53,7 @@
   <path d="M133 222 L282.86 222" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="1.7"/>
   <text x="291.86" y="228" font-size="18" font-weight="760" text-anchor="middle" class="amber">!</text>
   <text x="17" y="262" font-size="16" font-weight="580" text-anchor="start" class="amber">乙 · 恢复源</text>
-  <text x="133" y="262" font-size="17" font-weight="600" text-anchor="start" class="amber">从未开工</text>
+  <text x="133" y="262" font-size="17" font-weight="600" text-anchor="start" class="amber">没有订阅</text>
   <path d="M18 275 L430 275" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
   <text x="17" y="298" font-size="16" font-weight="480" text-anchor="start" class="muted">v 是收到的值，| 是正常完成，! 是主动退出。</text>
 </svg>

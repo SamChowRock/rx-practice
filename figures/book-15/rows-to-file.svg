@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="254" viewBox="0 0 448 254" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">哪一帧能拿到整份有序内容？</title>
+  <title id="title">什么时候才能按原顺序写文件？</title>
   <desc id="desc">附件从三个读取分支在 3、4、6 分别给 medium、fast、slow，帧 6 组成有序数组，磁盘帧 8 才给该文件的确认。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
@@ -20,7 +20,7 @@
     <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
   </defs>
   <rect x="1" y="1" width="446" height="252" rx="12" class="bg grid" stroke-width="1.2"/>
-  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">哪一帧能拿到整份有序内容？</text>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">什么时候才能按原顺序写文件？</text>
   <text x="18" y="63" font-size="16" font-weight="600" text-anchor="start" class="muted">帧</text>
   <text x="120" y="63" font-size="16" font-weight="540" text-anchor="middle" class="muted">0</text>
   <path d="M120 71 L120 209" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
@@ -34,7 +34,7 @@
   <path d="M407 71 L407 209" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
   <text x="17" y="111" font-size="17" font-weight="590" text-anchor="start" class="blue">附件到达</text>
   <path d="M120 105 L351.25 105" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="1.3"/>
-  <text x="17" y="156" font-size="17" font-weight="590" text-anchor="start" class="mint">整份内容</text>
+  <text x="17" y="156" font-size="17" font-weight="590" text-anchor="start" class="mint">排序后三行</text>
   <path d="M120 150 L351.25 150" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.3"/>
   <text x="17" y="200" font-size="17" font-weight="590" text-anchor="start" class="amber">文件回执</text>
   <path d="M120 194 L423 194" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="1.3"/>

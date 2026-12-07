@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="293" viewBox="0 0 448 293" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">输入只给 1，输出从哪里得到 2 和 3？</title>
-  <desc id="desc">输入只交 1。投影从 1 交来 2，再从 2 交来 3。输出保留 1、2、3。到 3 返回 EMPTY，直到原始输入也完成，输出才完成。</desc>
+  <desc id="desc">起初只输入 1，回调又依次产生 2 和 3，订阅者收到三个数。读到 3 时回调返回 EMPTY，直到原始输入完成，订阅才结束。</desc>
   <style>
     svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
     text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
@@ -23,7 +23,7 @@
   <path d="M292 84L292 214" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <path d="M383 84L383 214" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <text x="16" y="114" text-anchor="start" class="ink" font-size="17" font-weight="620">原始输入</text>
-  <text x="16" y="163" text-anchor="start" class="ink" font-size="17" font-weight="620">后继来源</text>
+  <text x="16" y="163" text-anchor="start" class="ink" font-size="17" font-weight="620">后续输入</text>
   <text x="16" y="210" text-anchor="start" class="ink" font-size="17" font-weight="620">输出</text>
   <path d="M103 108L383 108" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="143" cy="108" r="14" class="bg-blue s-blue" stroke-width="2"/>
@@ -42,6 +42,6 @@
   <text x="292" y="210" text-anchor="middle" class="green" font-size="17" font-weight="680">3</text>
   <path d="M383 194L383 214" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M18 239L430 239" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="18" y="263" text-anchor="start" class="muted" font-size="17" font-weight="520">读到 3 后该分支返回 EMPTY。</text>
-  <text x="18" y="284" text-anchor="start" class="muted" font-size="17" font-weight="520">原始输入后来完成，输出也在那一列完成。</text>
+  <text x="18" y="263" text-anchor="start" class="muted" font-size="17" font-weight="520">读到 3，回调就返回 EMPTY。</text>
+  <text x="18" y="284" text-anchor="start" class="muted" font-size="17" font-weight="520">原始输入结束时，输出才跟着结束。</text>
 </svg>

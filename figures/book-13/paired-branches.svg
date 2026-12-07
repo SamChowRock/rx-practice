@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="319" viewBox="0 0 448 319" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">两支都在，第一对怎样形成？</title>
+  <title id="title">两个分支何时收到第一对值？</title>
   <desc id="desc">同一轮同步送 2、5，两个分支都已订阅，各自收到同样的输入，输出依次为 [2,2]、[5,5]。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
@@ -20,7 +20,7 @@
     <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
   </defs>
   <rect x="1" y="1" width="446" height="317" rx="12" class="bg grid" stroke-width="1.2"/>
-  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">两支都在，第一对怎样形成？</text>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">两个分支何时收到第一对值？</text>
   <text x="18" y="65" font-size="16" font-weight="570" text-anchor="start" class="muted">先后</text>
   <text x="128" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">订阅</text>
   <path d="M128 74 L128 249" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
@@ -59,5 +59,5 @@
   <text x="311.33" y="236.76" font-size="14" font-weight="580" text-anchor="middle" class="mint">[5,5]</text>
   <path d="M403 222 L403 242" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
   <path d="M18 285 L430 285" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
-  <text x="17" y="308" font-size="15" font-weight="500" text-anchor="start" class="muted">这里横向仅指先后，两个值可以在同次调用中送完。</text>
+  <text x="17" y="308" font-size="15" font-weight="500" text-anchor="start" class="muted">横向只表示先后。一次调用就能发完这两个值。</text>
 </svg>

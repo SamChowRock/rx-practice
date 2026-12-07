@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="363" viewBox="0 0 448 363" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">r 在两个版本里各等多久？</title>
+  <title id="title">r 还需等多久才能开始？</title>
   <desc id="desc">串行输出为 p@6、q@8、r@10，11完成。并行两路输出 q@2、r@4、p@6，7完成。r 的读取区间分别为9到11、3到5。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
@@ -20,7 +20,7 @@
     <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
   </defs>
   <rect x="1" y="1" width="446" height="361" rx="12" class="bg grid" stroke-width="1.2"/>
-  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">r 在两个版本里各等多久？</text>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">r 还需等多久才能开始？</text>
   <text x="18" y="65" font-size="16" font-weight="570" text-anchor="start" class="muted">帧</text>
   <text x="128" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">0</text>
   <path d="M128 74 L128 293" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
@@ -62,7 +62,7 @@
   <circle cx="378" cy="144" r="10" class="mfill mint-ln" stroke-width="1.6"/>
   <text x="378" y="149" font-size="14" font-weight="600" text-anchor="middle" class="mint">r</text>
   <path d="M403 134 L403 154" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
-  <text x="16" y="194" font-size="16" font-weight="590" text-anchor="start" class="amber">两路结果</text>
+  <text x="16" y="194" font-size="16" font-weight="590" text-anchor="start" class="amber">并行两项</text>
   <path d="M128 188 L303 188" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <circle cx="178" cy="188" r="10" class="afill amber-ln" stroke-width="1.6"/>
   <text x="178" y="193" font-size="14" font-weight="600" text-anchor="middle" class="amber">q</text>
@@ -71,14 +71,14 @@
   <circle cx="278" cy="188" r="10" class="afill amber-ln" stroke-width="1.6"/>
   <text x="278" y="193" font-size="14" font-weight="600" text-anchor="middle" class="amber">p</text>
   <path d="M303 178 L303 198" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
-  <text x="16" y="238" font-size="16" font-weight="590" text-anchor="start" class="mint">r · 串行</text>
+  <text x="16" y="238" font-size="16" font-weight="590" text-anchor="start" class="mint">r 的串行订阅</text>
   <path d="M353 232 L403 232" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <text x="353" y="238" font-size="21" font-weight="710" text-anchor="middle" class="mint">^</text>
   <text x="403" y="238" font-size="21" font-weight="710" text-anchor="middle" class="amber">!</text>
-  <text x="16" y="282" font-size="16" font-weight="590" text-anchor="start" class="amber">r · 两路</text>
+  <text x="16" y="282" font-size="16" font-weight="590" text-anchor="start" class="amber">r 的并行订阅</text>
   <path d="M203 276 L253 276" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <text x="203" y="282" font-size="21" font-weight="710" text-anchor="middle" class="amber">^</text>
   <text x="253" y="282" font-size="21" font-weight="710" text-anchor="middle" class="amber">!</text>
   <path d="M18 329 L430 329" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
-  <text x="17" y="352" font-size="15" font-weight="500" text-anchor="start" class="muted">r 已在帧 2 入队。工时从真正订阅它才开始。</text>
+  <text x="17" y="352" font-size="15" font-weight="500" text-anchor="start" class="muted">帧 2 已经收到 r，订阅它时才开始读取。</text>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="227" viewBox="0 0 448 227" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">帧 4 的 r 可以有两段来历</title>
-  <desc id="desc">同样在帧 4 交 r，一种情况从帧 0 一直等，另一种情况在帧 3 超时后重开。</desc>
+  <title id="title">都在帧 4 收到 r，请求过几次？</title>
+  <desc id="desc">两次都在帧 4 收到 r。第一次从帧 0 等到 4。第二次在帧 3 超时，重新连接才收到 r。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
     .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
@@ -20,7 +20,7 @@
     <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
   </defs>
   <rect x="1" y="1" width="446" height="225" rx="12" class="bg grid" stroke-width="1.2"/>
-  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">帧 4 的 r 可以有两段来历</text>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">都在帧 4 收到 r，请求过几次？</text>
   <text x="18" y="60" font-size="16" font-weight="600" text-anchor="start" class="muted">帧</text>
   <text x="115" y="60" font-size="16" font-weight="540" text-anchor="middle" class="muted">0</text>
   <path d="M115 68 L115 193" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
@@ -47,5 +47,5 @@
   <path d="M412 147 L412 163" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.4"/>
   <circle cx="412" cy="155" r="7" class="mint"/>
   <text x="412" y="142" font-size="16" font-weight="650" text-anchor="middle" class="mint">r</text>
-  <text x="337.75" y="199" font-size="16" font-weight="590" text-anchor="middle" class="amber">3 时超时，再开</text>
+  <text x="337.75" y="199" font-size="16" font-weight="590" text-anchor="middle" class="amber">帧 3 超时并重连</text>
 </svg>

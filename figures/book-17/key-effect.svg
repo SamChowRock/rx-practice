@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="319" viewBox="0 0 448 319" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">两次收到 K，要做几次加法？</title>
-  <desc id="desc">K/+2 先后交给接收端两次，第一次入账所得2的回执遗失。第二次以同一键请求时，返回已有结果2，无新的加法。</desc>
+  <desc id="desc">接收方两次收到 K/+2。第一次把计数加到 2，但回执丢失。第二次仍用 K，接收方找出并返回原结果 2，没有再加一次。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
     .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
@@ -22,11 +22,11 @@
   <rect x="1" y="1" width="446" height="317" rx="12" class="bg grid" stroke-width="1.2"/>
   <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">两次收到 K，要做几次加法？</text>
   <text x="18" y="65" font-size="16" font-weight="570" text-anchor="start" class="muted">动作</text>
-  <text x="128" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">初送</text>
+  <text x="128" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">初次发送</text>
   <path d="M128 74 L128 249" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
-  <text x="219.67" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">缺信</text>
+  <text x="219.67" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">回执丢失</text>
   <path d="M219.67 74 L219.67 249" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
-  <text x="311.33" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">重送</text>
+  <text x="311.33" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">再次发送</text>
   <path d="M311.33 74 L311.33 249" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
   <text x="403" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">收到</text>
   <path d="M403 74 L403 249" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
@@ -36,7 +36,7 @@
   <text x="128" y="105" font-size="14" font-weight="600" text-anchor="middle" class="blue">K</text>
   <circle cx="311.33" cy="100" r="10" class="bfill blue-ln" stroke-width="1.6"/>
   <text x="311.33" y="105" font-size="14" font-weight="600" text-anchor="middle" class="blue">K</text>
-  <text x="16" y="150" font-size="16" font-weight="590" text-anchor="start" class="mint">新增效果</text>
+  <text x="16" y="150" font-size="16" font-weight="590" text-anchor="start" class="mint">实际加数</text>
   <path d="M128 144 L403 144" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <circle cx="128" cy="144" r="13" class="mfill mint-ln" stroke-width="1.6"/>
   <text x="128" y="149" font-size="14" font-weight="600" text-anchor="middle" class="mint">+2</text>
@@ -49,5 +49,5 @@
   <circle cx="403" cy="232" r="10" class="mfill mint-ln" stroke-width="1.6"/>
   <text x="403" y="237" font-size="14" font-weight="600" text-anchor="middle" class="mint">2</text>
   <path d="M18 285 L430 285" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
-  <text x="17" y="308" font-size="15" font-weight="500" text-anchor="start" class="muted">K 代表同一笔 +2。「丢」是那封回执没到。</text>
+  <text x="17" y="308" font-size="15" font-weight="500" text-anchor="start" class="muted">K 是这一次加二的编号。「丢」表示回执没到。</text>
 </svg>

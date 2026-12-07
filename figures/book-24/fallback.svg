@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="282" viewBox="0 0 448 282" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">主站断线后，镜像决定哪一种结局？</title>
-  <desc id="desc">主站断线后镜像仍在。镜像交 R7，随即成功退出。若镜像只给 R6，按钮继续等待，直到镜像完成才报缺 R7。</desc>
+  <title id="title">主站断线后，还能下载报告吗？</title>
+  <desc id="desc">主站断线后保留镜像下载。镜像返回 R7，按钮打开文件。镜像只返回 R6 时继续等待，等镜像也完成才报没找到 R7。</desc>
   <style>
     svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
     text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
@@ -18,19 +18,19 @@
     <marker id="to-purple" viewBox="0 0 9 8" refX="8.5" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L9 4L0 8Z" class="purple"/></marker>
   </defs>
   <rect x="1" y="1" width="446" height="280" rx="11" class="paper s-grid" stroke-width="1"/>
-  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">主站断线后，镜像决定哪一种结局？</text>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">主站断线后，还能下载报告吗？</text>
   <rect x="128" y="56" width="192" height="36" rx="6" class="bg-blue s-blue" stroke-width="1.5"/>
-  <text x="224.0" y="80.0" text-anchor="middle" class="blue" font-size="17" font-weight="630">主站断线，镜像在读</text>
+  <text x="224.0" y="80.0" text-anchor="middle" class="blue" font-size="17" font-weight="630">主站断线，镜像还在下载</text>
   <path d="M224 93V110H114V135" fill="none" class="s-green" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#to-green)"/>
   <path d="M224 110H335V135" fill="none" class="s-purple" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#to-purple)"/>
   <rect x="32" y="140" width="164" height="36" rx="6" class="bg-green s-green" stroke-width="1.5"/>
-  <text x="114.0" y="164.0" text-anchor="middle" class="green" font-size="17" font-weight="630">交来 R7</text>
+  <text x="114.0" y="164.0" text-anchor="middle" class="green" font-size="17" font-weight="630">返回 R7</text>
   <rect x="252" y="140" width="164" height="36" rx="6" class="bg-purple s-purple" stroke-width="1.5"/>
-  <text x="334.0" y="164.0" text-anchor="middle" class="purple" font-size="17" font-weight="630">只交来 R6</text>
+  <text x="334.0" y="164.0" text-anchor="middle" class="purple" font-size="17" font-weight="630">仅返回 R6</text>
   <path d="M115 179L115 204" fill="none" class="s-green" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#to-green)"/>
   <path d="M334 179L334 204" fill="none" class="s-purple" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#to-purple)"/>
   <rect x="32" y="209" width="164" height="36" rx="6" class="bg-green s-green" stroke-width="1.5"/>
-  <text x="114.0" y="233.0" text-anchor="middle" class="green" font-size="17" font-weight="630">交付正文，退出</text>
+  <text x="114.0" y="233.0" text-anchor="middle" class="green" font-size="17" font-weight="630">打开 R7 文件</text>
   <rect x="252" y="209" width="164" height="36" rx="6" class="bg-purple s-purple" stroke-width="1.5"/>
   <text x="334.0" y="233.0" text-anchor="middle" class="purple" font-size="17" font-weight="630">继续等镜像</text>
   <text x="334" y="268" text-anchor="middle" class="red" font-size="16.5" font-weight="570">镜像完成 → 报错</text>

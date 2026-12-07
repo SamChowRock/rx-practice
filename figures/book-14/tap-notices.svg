@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="407" viewBox="0 0 448 407" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">同样先收到 u，怎样分清三种结尾？</title>
-  <desc id="desc">三卷都在 1 发 u。正常卷 3 发 v、4 完成，记录 Nu、Nv、C。错误卷 2 失败，记 E。主动退出卷 2 退订，记 U，后续 v 未被观察。</desc>
+  <title id="title">收到 u 后，这次读取怎样结束？</title>
+  <desc id="desc">三次都在帧 1 发 u。正常时帧 3 发 v，帧 4 完成，日志依次是 Nu、Nv、C。报错时帧 2 记 E。帧 2 主动退订则记 U，没收到后面的 v。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
     .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
@@ -20,7 +20,7 @@
     <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
   </defs>
   <rect x="1" y="1" width="446" height="405" rx="12" class="bg grid" stroke-width="1.2"/>
-  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">同样先收到 u，怎样分清三种结尾？</text>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">收到 u 后，这次读取怎样结束？</text>
   <text x="18" y="65" font-size="16" font-weight="570" text-anchor="start" class="muted">帧</text>
   <text x="128" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">0</text>
   <path d="M128 74 L128 337" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
@@ -39,7 +39,7 @@
   <circle cx="334.25" cy="100" r="10" class="bfill blue-ln" stroke-width="1.6"/>
   <text x="334.25" y="105" font-size="14" font-weight="600" text-anchor="middle" class="blue">v</text>
   <path d="M403 90 L403 110" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
-  <text x="16" y="150" font-size="16" font-weight="590" text-anchor="start" class="mint">tap 笔记</text>
+  <text x="16" y="150" font-size="16" font-weight="590" text-anchor="start" class="mint">tap 日志</text>
   <path d="M128 144 L403 144" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <circle cx="196.75" cy="144" r="13" class="mfill mint-ln" stroke-width="1.6"/>
   <text x="196.75" y="149" font-size="14" font-weight="600" text-anchor="middle" class="mint">Nu</text>
@@ -52,18 +52,18 @@
   <circle cx="196.75" cy="188" r="10" class="bfill blue-ln" stroke-width="1.6"/>
   <text x="196.75" y="193" font-size="14" font-weight="600" text-anchor="middle" class="blue">u</text>
   <text x="265.5" y="194" font-size="21" font-weight="710" text-anchor="middle" class="amber">×</text>
-  <text x="16" y="238" font-size="16" font-weight="590" text-anchor="start" class="mint">tap 笔记</text>
+  <text x="16" y="238" font-size="16" font-weight="590" text-anchor="start" class="mint">tap 日志</text>
   <path d="M128 232 L265.5 232" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <circle cx="196.75" cy="232" r="13" class="mfill mint-ln" stroke-width="1.6"/>
   <text x="196.75" y="237" font-size="14" font-weight="600" text-anchor="middle" class="mint">Nu</text>
   <circle cx="265.5" cy="232" r="10" class="mfill mint-ln" stroke-width="1.6"/>
   <text x="265.5" y="237" font-size="14" font-weight="600" text-anchor="middle" class="mint">E</text>
-  <text x="16" y="282" font-size="16" font-weight="590" text-anchor="start" class="blue">读者提前退</text>
+  <text x="16" y="282" font-size="16" font-weight="590" text-anchor="start" class="blue">主动退订</text>
   <path d="M128 276 L265.5 276" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <circle cx="196.75" cy="276" r="10" class="bfill blue-ln" stroke-width="1.6"/>
   <text x="196.75" y="281" font-size="14" font-weight="600" text-anchor="middle" class="blue">u</text>
   <text x="265.5" y="282" font-size="21" font-weight="710" text-anchor="middle" class="amber">!</text>
-  <text x="16" y="326" font-size="16" font-weight="590" text-anchor="start" class="mint">tap 笔记</text>
+  <text x="16" y="326" font-size="16" font-weight="590" text-anchor="start" class="mint">tap 日志</text>
   <path d="M128 320 L265.5 320" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <circle cx="196.75" cy="320" r="13" class="mfill mint-ln" stroke-width="1.6"/>
   <text x="196.75" y="325" font-size="14" font-weight="600" text-anchor="middle" class="mint">Nu</text>

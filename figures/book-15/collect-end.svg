@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="319" viewBox="0 0 448 319" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">什么时候才有一份数组？</title>
+  <title id="title">什么时候收到整个数组？</title>
   <desc id="desc">输入在1和2给6和0。4正常完成时结果以普通通知交[6,0]随即完成；4失败只传递错误；3退出不交数组。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
@@ -20,7 +20,7 @@
     <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
   </defs>
   <rect x="1" y="1" width="446" height="317" rx="12" class="bg grid" stroke-width="1.2"/>
-  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">什么时候才有一份数组？</text>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">什么时候收到整个数组？</text>
   <text x="18" y="65" font-size="16" font-weight="570" text-anchor="start" class="muted">帧</text>
   <text x="128" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">0</text>
   <path d="M128 74 L128 249" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
@@ -39,16 +39,16 @@
   <circle cx="265.5" cy="100" r="10" class="bfill blue-ln" stroke-width="1.6"/>
   <text x="265.5" y="105" font-size="14" font-weight="600" text-anchor="middle" class="blue">0</text>
   <path d="M403 90 L403 110" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
-  <text x="16" y="150" font-size="16" font-weight="590" text-anchor="start" class="mint">收齐结果</text>
+  <text x="16" y="150" font-size="16" font-weight="590" text-anchor="start" class="mint">正常完成</text>
   <path d="M128 144 L403 144" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <rect x="365.5" y="131" width="75" height="26" rx="6" class="mfill mint-ln" stroke-width="1.2"/>
   <text x="403" y="148.76" font-size="14" font-weight="580" text-anchor="middle" class="mint">[6,0] |</text>
-  <text x="16" y="194" font-size="16" font-weight="590" text-anchor="start" class="amber">4 失败结果</text>
+  <text x="16" y="194" font-size="16" font-weight="590" text-anchor="start" class="amber">帧 4 报错</text>
   <path d="M128 188 L403 188" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <text x="403" y="194" font-size="21" font-weight="710" text-anchor="middle" class="amber">×</text>
-  <text x="16" y="238" font-size="16" font-weight="590" text-anchor="start" class="amber">3 退出结果</text>
+  <text x="16" y="238" font-size="16" font-weight="590" text-anchor="start" class="amber">帧 3 退订</text>
   <path d="M128 232 L334.25 232" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <text x="334.25" y="238" font-size="21" font-weight="710" text-anchor="middle" class="amber">!</text>
   <path d="M18 285 L430 285" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
-  <text x="17" y="308" font-size="15" font-weight="500" text-anchor="start" class="muted">框中的数组算一次送值，| 是随后同帧完成。</text>
+  <text x="17" y="308" font-size="15" font-weight="500" text-anchor="start" class="muted">方框表示收到一个数组。紧接着的 | 表示同帧完成。</text>
 </svg>

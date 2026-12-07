@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="293" viewBox="0 0 448 293" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">哪一列决定下一次请求？</title>
-  <desc id="desc">start 交出「开始编译」并指向 k7。k7 的 rows 为空却指向 m2。m2 交出「缺少入口文件」，next 为 null，读取结束。</desc>
+  <title id="title">第二页没有日志，下一页在哪？</title>
+  <desc id="desc">start 返回「开始编译」，下页游标为 k7。k7 没有可显示的行，下页游标却是 m2。m2 返回「缺少入口文件」，next 为 null，这才读到了末页。</desc>
   <style>
     svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
     text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
@@ -17,10 +17,10 @@
     <marker id="to-purple" viewBox="0 0 9 8" refX="8.5" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L9 4L0 8Z" class="purple"/></marker>
   </defs>
   <rect x="1" y="1" width="446" height="291" rx="11" class="paper s-grid" stroke-width="1"/>
-  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">哪一列决定下一次请求？</text>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">第二页没有日志，下一页在哪？</text>
   <text x="56" y="69" text-anchor="middle" class="muted" font-size="17" font-weight="570">请求</text>
-  <text x="211" y="69" text-anchor="middle" class="muted" font-size="17" font-weight="570">可画的行</text>
-  <text x="367" y="69" text-anchor="middle" class="muted" font-size="17" font-weight="570">回信 next</text>
+  <text x="211" y="69" text-anchor="middle" class="muted" font-size="17" font-weight="570">日志内容</text>
+  <text x="367" y="69" text-anchor="middle" class="muted" font-size="17" font-weight="570">下页游标</text>
   <rect x="18" y="85" width="78" height="34" rx="6" class="bg-blue s-blue" stroke-width="1.5"/>
   <text x="57.0" y="108.0" text-anchor="middle" class="blue" font-size="18" font-weight="630">start</text>
   <text x="211" y="108" text-anchor="middle" class="green" font-size="18" font-weight="570">开始编译</text>

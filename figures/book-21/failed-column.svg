@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="284" viewBox="0 0 448 284" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">C 断线，A 的等待在哪里结束？</title>
-  <desc id="desc">C 的错误直接到 forkJoin 时，A 同时退出。C 在自己的栏内改交失败状态时，A 继续读，到 A 完成才能同时印出 2 和失败状态。</desc>
+  <title id="title">C 断线后，谁还在等 A？</title>
+  <desc id="desc">C 的错误如果传到 forkJoin，对 A 的订阅会同时取消。如果在 C 那边把错误转成「读取失败」，报告会继续等 A，最后显示「2、读取失败」。</desc>
   <style>
     svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
     text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
@@ -14,7 +14,7 @@
     }
   </style>
   <rect x="1" y="1" width="446" height="282" rx="11" class="paper s-grid" stroke-width="1"/>
-  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">C 断线，A 的等待在哪里结束？</text>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">C 断线后，谁还在等 A？</text>
   <text x="19" y="72" text-anchor="start" class="red" font-size="18" font-weight="630">错误直接到 forkJoin</text>
   <text x="19" y="113" text-anchor="start" class="ink" font-size="17" font-weight="520">读 A</text>
   <rect x="90" y="99.0" width="103" height="16" rx="4" class="bg-red s-red" stroke-width="1.8"/>
@@ -22,7 +22,7 @@
   <circle cx="193" cy="107" r="12" class="bg-red s-red" stroke-width="2"/>
   <text x="193" y="113" text-anchor="middle" class="red" font-size="17" font-weight="680">×</text>
   <text x="193" y="139" text-anchor="middle" class="red" font-size="16" font-weight="570">C 断线</text>
-  <text x="19" y="173" text-anchor="start" class="green" font-size="18" font-weight="630">C 先交「读取失败」</text>
+  <text x="19" y="173" text-anchor="start" class="green" font-size="18" font-weight="630">C 返回「读取失败」</text>
   <text x="19" y="214" text-anchor="start" class="ink" font-size="17" font-weight="520">读 A</text>
   <rect x="90" y="200.0" width="276" height="16" rx="4" class="bg-green s-green" stroke-width="1.8"/>
   <path d="M366 196L366 220" fill="none" class="s-green" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -30,5 +30,5 @@
   <text x="193" y="240" text-anchor="middle" class="red" font-size="16" font-weight="570">C 断线</text>
   <text x="366" y="240" text-anchor="middle" class="green" font-size="16" font-weight="570">A 读完</text>
   <path d="M18 151L430 151" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="224" y="265" text-anchor="middle" class="muted" font-size="17" font-weight="570">第二种安排能印出「2、读取失败」。</text>
+  <text x="224" y="265" text-anchor="middle" class="muted" font-size="17" font-weight="570">处理 C 的错误后，左栏还能显示 2。</text>
 </svg>

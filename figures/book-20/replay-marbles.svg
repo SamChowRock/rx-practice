@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="329" viewBox="0 0 448 329" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">订阅时没有新页，为什么会收到 K？</title>
-  <desc id="desc">三页 S、K、M 依次进入。导出在 K 后订阅时，缓存页的分支马上回放 K，再在 M 时收到 M。收整表的分支始终等到输入完成才交付含两行的文件 F。</desc>
+  <title id="title">刚点导出，为什么会收到空页 K？</title>
+  <desc id="desc">在空页 K 返回后点导出。按页缓存的导出立即收到 K，随后收到末页 M。等整个读取完成，缓存完整数组的导出才收到包含两行日志的 F。</desc>
   <style>
     svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
     text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
@@ -14,7 +14,7 @@
     }
   </style>
   <rect x="1" y="1" width="446" height="327" rx="11" class="paper s-grid" stroke-width="1"/>
-  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">订阅时没有新页，为什么会收到 K？</text>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">刚点导出，为什么会收到空页 K？</text>
   <text x="125" y="76" text-anchor="middle" class="muted" font-size="16" font-weight="570">首页</text>
   <path d="M125 86L125 259" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <text x="180" y="76" text-anchor="middle" class="muted" font-size="16" font-weight="570">空页</text>
@@ -25,7 +25,7 @@
   <path d="M307 86L307 259" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <text x="385" y="76" text-anchor="middle" class="muted" font-size="16" font-weight="570">读完</text>
   <path d="M385 86L385 259" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
-  <text x="16" y="124" text-anchor="start" class="ink" font-size="17" font-weight="620">页输入</text>
+  <text x="16" y="124" text-anchor="start" class="ink" font-size="17" font-weight="620">返回的页</text>
   <text x="16" y="182" text-anchor="start" class="ink" font-size="17" font-weight="620">按页导出</text>
   <text x="16" y="240" text-anchor="start" class="ink" font-size="17" font-weight="620">整份导出</text>
   <path d="M108 118L385 118" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -47,6 +47,6 @@
   <text x="385" y="240" text-anchor="middle" class="green" font-size="17" font-weight="680">F</text>
   <path d="M405 224L405 244" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M18 273L430 273" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="18" y="297" text-anchor="start" class="muted" font-size="17" font-weight="520">K 里面是空数组，仍然占一次交付。</text>
-  <text x="18" y="319" text-anchor="start" class="green" font-size="17" font-weight="520">F 里面同时装有首页和末页的两行。</text>
+  <text x="18" y="297" text-anchor="start" class="muted" font-size="17" font-weight="520">K 没有日志，但也是收到的一页。</text>
+  <text x="18" y="319" text-anchor="start" class="green" font-size="17" font-weight="520">F 有两行，分别来自首页和末页。</text>
 </svg>

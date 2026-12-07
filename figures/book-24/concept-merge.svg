@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="316" viewBox="0 0 448 316" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">先有一路空完成，另一条还要不要等？</title>
-  <desc id="desc">甲先无值完成，乙随后发 b、c 并完成。race 在甲完成时空完成，merge 会交 b、c 并随乙完成。merge 后取一项会在 b 那一列发 b 并退出。</desc>
+  <title id="title">甲直接完成，还能收到乙的 b 吗？</title>
+  <desc id="desc">甲一开始就完成，乙随后发 b、c 再完成。race 随甲直接完成。merge 会收到乙的 b、c。合并后接 take(1)，则只收到 b 就结束。</desc>
   <style>
     svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
     text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
@@ -14,7 +14,7 @@
     }
   </style>
   <rect x="1" y="1" width="446" height="314" rx="11" class="paper s-grid" stroke-width="1"/>
-  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">先有一路空完成，另一条还要不要等？</text>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">甲直接完成，还能收到乙的 b 吗？</text>
   <path d="M170 51L170 255" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <path d="M246 51L246 255" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <path d="M321 51L321 255" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
@@ -23,7 +23,7 @@
   <text x="18" y="120" text-anchor="start" class="ink" font-size="17" font-weight="620">乙</text>
   <text x="18" y="162" text-anchor="start" class="ink" font-size="17" font-weight="620">race</text>
   <text x="18" y="206" text-anchor="start" class="ink" font-size="17" font-weight="620">merge</text>
-  <text x="18" y="247" text-anchor="start" class="ink" font-size="17" font-weight="620">再取一项</text>
+  <text x="18" y="247" text-anchor="start" class="ink" font-size="17" font-weight="620">只取第一项</text>
   <path d="M109 77L170 77" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M170 67L170 87" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M109 114L390 114" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>

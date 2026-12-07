@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="257" viewBox="0 0 448 257" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">第一次不满足条件的值，要交出去吗？</title>
-  <desc id="desc">输入 2、4、1、6。判断偶数时，默认输出 2、4，到 1 处完成。inclusive 为真时输出 2、4、1 并完成。之后的 6 都收不到。</desc>
+  <title id="title">遇到第一个奇数，还要显示它吗？</title>
+  <desc id="desc">输入 2、4、1、6，判断是否为偶数。默认只输出 2、4，遇到 1 就完成。第二个参数为 true 时，多输出一个 1 再完成。两次都收不到 6。</desc>
   <style>
     svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
     text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
@@ -14,14 +14,14 @@
     }
   </style>
   <rect x="1" y="1" width="446" height="255" rx="11" class="paper s-grid" stroke-width="1"/>
-  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">第一次不满足条件的值，要交出去吗？</text>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">遇到第一个奇数，还要显示它吗？</text>
   <path d="M151 54L151 194" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <path d="M213 54L213 194" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <path d="M294 54L294 194" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <path d="M375 54L375 194" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <text x="18" y="88" text-anchor="start" class="ink" font-size="17" font-weight="620">输入</text>
   <text x="18" y="135" text-anchor="start" class="ink" font-size="17" font-weight="620">默认</text>
-  <text x="18" y="182" text-anchor="start" class="ink" font-size="17" font-weight="620">包含边界</text>
+  <text x="18" y="182" text-anchor="start" class="ink" font-size="17" font-weight="620">包括最后一项</text>
   <path d="M109 82L403 82" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M403 72L403 92" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="151" cy="82" r="14" class="bg-blue s-blue" stroke-width="2"/>
@@ -47,6 +47,6 @@
   <circle cx="294" cy="176" r="14" class="bg-purple s-purple" stroke-width="2"/>
   <text x="294" y="182" text-anchor="middle" class="purple" font-size="17" font-weight="680">1</text>
   <path d="M18 203L430 203" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="18" y="226" text-anchor="start" class="muted" font-size="17" font-weight="520">判断为偶数，1 使判断首次为假。</text>
-  <text x="18" y="247" text-anchor="start" class="muted" font-size="17" font-weight="520">两次读取都会在这里结束。</text>
+  <text x="18" y="226" text-anchor="start" class="muted" font-size="17" font-weight="520">1 是第一个奇数。</text>
+  <text x="18" y="247" text-anchor="start" class="muted" font-size="17" font-weight="520">两种写法都不会再收到 6。</text>
 </svg>

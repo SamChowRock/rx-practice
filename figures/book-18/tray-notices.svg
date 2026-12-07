@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="263" viewBox="0 0 448 263" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">丁已入盘，两种结束怎么走？</title>
+  <title id="title">丁还没装满一盘，要送出去吗？</title>
   <desc id="desc">两班都在丙到时交满盘。A 收班时交尾盘丁并完成；B 撤场时下游只完成，收集器被主动退订，未交丁。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
@@ -20,7 +20,7 @@
     <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
   </defs>
   <rect x="1" y="1" width="446" height="261" rx="12" class="bg grid" stroke-width="1.2"/>
-  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">丁已入盘，两种结束怎么走？</text>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">丁还没装满一盘，要送出去吗？</text>
   <text x="137" y="65" font-size="16" font-weight="600" text-anchor="middle" class="muted">甲</text>
   <path d="M137 74 L137 207" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
   <text x="196" y="65" font-size="16" font-weight="600" text-anchor="middle" class="muted">乙</text>

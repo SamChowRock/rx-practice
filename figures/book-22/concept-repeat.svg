@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="291" viewBox="0 0 448 291" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">输入完成后，哪一个信号让它再开？</title>
-  <desc id="desc">第一轮输入 x 后完成，结果只转发 x 并进入等待。ring 发值后再订阅输入，第二次交 x 并完成，结果此刻才完成。等待铃的订阅到响铃处结束。</desc>
+  <title id="title">第一次读完，什么时候再读？</title>
+  <desc id="desc">第一轮发出 x 并完成，结果先收到 x，然后等 ring。ring 发出 0 才开始第二轮。第二轮又发出 x 并完成，结果这时才完成。</desc>
   <style>
     svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
     text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
@@ -14,7 +14,7 @@
     }
   </style>
   <rect x="1" y="1" width="446" height="289" rx="11" class="paper s-grid" stroke-width="1"/>
-  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">输入完成后，哪一个信号让它再开？</text>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">第一次读完，什么时候再读？</text>
   <rect x="249" y="53" width="168" height="163" rx="8" class="bg-purple s-grid" stroke-width="1"/>
   <text x="332" y="76" text-anchor="middle" class="purple" font-size="17" font-weight="570">同一次响铃内</text>
   <path d="M146 84L146 209" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
@@ -40,8 +40,8 @@
   <circle cx="350" cy="193" r="14" class="bg-green s-green" stroke-width="2"/>
   <text x="350" y="199" text-anchor="middle" class="green" font-size="17" font-weight="680">x</text>
   <path d="M372 183L372 203" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="17" y="244" text-anchor="start" class="ink" font-size="17" font-weight="620">等铃订阅</text>
+  <text x="17" y="244" text-anchor="start" class="ink" font-size="17" font-weight="620">等待响铃</text>
   <rect x="166" y="231.5" width="117" height="13" rx="4" class="bg-purple s-purple" stroke-width="1.8"/>
   <path d="M283 229L283 247" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="224" y="274" text-anchor="middle" class="muted" font-size="17" font-weight="570">两次 x 来自两次订阅。</text>
+  <text x="224" y="274" text-anchor="middle" class="muted" font-size="17" font-weight="570">每重新订阅一次，就收到一个 x。</text>
 </svg>

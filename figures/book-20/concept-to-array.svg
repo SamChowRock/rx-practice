@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="263" viewBox="0 0 448 263" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">b 已经到了，什么时候才交出结果？</title>
-  <desc id="desc">输入依次交 a、b，在下一列完成。toArray 一直不交值，到完成时交一个数组 [a,b]。takeLast(1) 也等完成，那时只交 b。</desc>
+  <title id="title">收到 b 了，为什么还没有输出？</title>
+  <desc id="desc">输入依次发出 a 和 b。等输入完成，toArray 才发出数组 [a,b]，takeLast(1) 此时只发出 b。</desc>
   <style>
     svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
     text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
@@ -14,7 +14,7 @@
     }
   </style>
   <rect x="1" y="1" width="446" height="261" rx="11" class="paper s-grid" stroke-width="1"/>
-  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">b 已经到了，什么时候才交出结果？</text>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">收到 b 了，为什么还没有输出？</text>
   <path d="M152 53L152 203" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <path d="M231 53L231 203" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <path d="M349 53L349 203" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
@@ -36,5 +36,5 @@
   <text x="349" y="194" text-anchor="middle" class="purple" font-size="17" font-weight="680">b</text>
   <path d="M370 178L370 198" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M18 214L430 214" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="224" y="241" text-anchor="middle" class="muted" font-size="17" font-weight="570">输出珠在输入的完成列，随后也完成。</text>
+  <text x="224" y="241" text-anchor="middle" class="muted" font-size="17" font-weight="570">输入完成时，一个发数组，一个只发 b。</text>
 </svg>

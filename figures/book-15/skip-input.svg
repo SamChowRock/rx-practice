@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="219" viewBox="0 0 448 219" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">按下「跳过」那一刻</title>
-  <desc id="desc">A 已开工并且在等确认，B 已被入口接纳但还在排队，C 要等按键之后才会送来。</desc>
+  <desc id="desc">A 正在等磁盘确认，B 已提交但还在排队，C 要在按下跳过以后才提交。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
     .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
@@ -22,8 +22,8 @@
   <rect x="1" y="1" width="446" height="217" rx="12" class="bg grid" stroke-width="1.2"/>
   <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">按下「跳过」那一刻</text>
   <text x="81" y="68" font-size="18" font-weight="600" text-anchor="middle" class="muted">磁盘</text>
-  <text x="228" y="68" font-size="18" font-weight="600" text-anchor="middle" class="muted">等待名单</text>
-  <text x="371" y="68" font-size="18" font-weight="600" text-anchor="middle" class="muted">入口以外</text>
+  <text x="228" y="68" font-size="18" font-weight="600" text-anchor="middle" class="muted">正在排队</text>
+  <text x="371" y="68" font-size="18" font-weight="600" text-anchor="middle" class="muted">还没提交</text>
   <rect x="21" y="80" width="118" height="49" rx="6" class="bfill blue-ln" stroke-width="1.2"/>
   <text x="80" y="112.32" font-size="23" font-weight="580" text-anchor="middle" class="blue">A</text>
   <rect x="170" y="80" width="116" height="49" rx="6" class="mfill mint-ln" stroke-width="1.2"/>
@@ -31,8 +31,8 @@
   <rect x="317" y="80" width="109" height="49" rx="6" class="afill amber-ln" stroke-width="1.2"/>
   <text x="371.5" y="112.32" font-size="23" font-weight="580" text-anchor="middle" class="amber">C</text>
   <text x="81" y="158" font-size="17" font-weight="560" text-anchor="middle" class="blue">尚未确认</text>
-  <text x="228" y="158" font-size="17" font-weight="560" text-anchor="middle" class="mint">尚未开工</text>
-  <text x="371" y="158" font-size="17" font-weight="560" text-anchor="middle" class="amber">尚未收单</text>
+  <text x="228" y="158" font-size="17" font-weight="560" text-anchor="middle" class="mint">还没开始写</text>
+  <text x="371" y="158" font-size="17" font-weight="560" text-anchor="middle" class="amber">还没排队</text>
   <path d="M18 179 L430 179" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
-  <text x="18" y="204" font-size="16" font-weight="480" text-anchor="start" class="muted">接下来才送 C，再送两声磁盘确认。</text>
+  <text x="18" y="204" font-size="16" font-weight="480" text-anchor="start" class="muted">接下来才提交 C，然后让磁盘确认两次。</text>
 </svg>

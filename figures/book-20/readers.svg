@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="283" viewBox="0 0 448 283" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">列表先关，末页还归谁读？</title>
-  <desc id="desc">列表和导出重叠时仅有一次 A 的读取。列表先关、导出仍在。末页完成后导出得到两行，此后重开 A 立即回放两行。</desc>
+  <title id="title">关了列表，谁还在等末页？</title>
+  <desc id="desc">打开列表和导出只发起一轮 A 的读取。关列表后，导出继续等末页。末页返回并完成，导出拿到两行。再开列表就能直接从缓存读到两行。</desc>
   <style>
     svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
     text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
@@ -14,7 +14,7 @@
     }
   </style>
   <rect x="1" y="1" width="446" height="281" rx="11" class="paper s-grid" stroke-width="1"/>
-  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">列表先关，末页还归谁读？</text>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">关了列表，谁还在等末页？</text>
   <text x="110" y="75" text-anchor="middle" class="muted" font-size="16" font-weight="570">开列表</text>
   <path d="M110 85L110 218" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <text x="179" y="75" text-anchor="middle" class="muted" font-size="16" font-weight="570">开导出</text>
@@ -38,5 +38,5 @@
   <rect x="110" y="201.0" width="224" height="16" rx="4" class="bg-blue s-blue" stroke-width="1.8"/>
   <path d="M334 199L334 219" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M18 233L430 233" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="224" y="258" text-anchor="middle" class="muted" font-size="17" font-weight="570">圆里的 2 是交付两行，只读了一次 A。</text>
+  <text x="224" y="258" text-anchor="middle" class="muted" font-size="17" font-weight="570">圆里的 2 是两行日志，A 只读了一遍。</text>
 </svg>

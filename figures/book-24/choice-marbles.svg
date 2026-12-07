@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="354" viewBox="0 0 448 354" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">同一个镜像文件，哪一行能收到？</title>
-  <desc id="desc">主站第 1 刻交 H、第 8 刻交 F，镜像第 3 刻交 H、第 5 刻交 F。先 race 再滤时第 8 刻才有文件。先筛选合格文件再取一份则在第 5 刻交付，主站读取也于当刻退出。</desc>
+  <title id="title">镜像先下载完，按钮能收到吗？</title>
+  <desc id="desc">主站第 1 刻返回头部、第 8 刻返回文件，镜像第 3 刻返回头部、第 5 刻返回文件。先按头部选站会等到第 8 刻，先筛完整文件则第 5 刻就拿到镜像那份，并取消主站下载。</desc>
   <style>
     svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
     text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
@@ -14,7 +14,7 @@
     }
   </style>
   <rect x="1" y="1" width="446" height="352" rx="11" class="paper s-grid" stroke-width="1"/>
-  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">同一个镜像文件，哪一行能收到？</text>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">镜像先下载完，按钮能收到吗？</text>
   <text x="137" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">1</text>
   <path d="M137 85L137 284" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <text x="212" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">3</text>
@@ -51,5 +51,5 @@
   <rect x="100" y="274.0" width="192" height="14" rx="4" class="bg-blue s-blue" stroke-width="1.8"/>
   <path d="M292 271L292 291" fill="none" class="s-blue" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M18 307L430 307" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="18" y="331" text-anchor="start" class="muted" font-size="17" font-weight="520">H 是头部，F 是 R7 文件或交出的正文。</text>
+  <text x="18" y="331" text-anchor="start" class="muted" font-size="17" font-weight="520">H 是响应头，F 是 R7 文件或它的正文。</text>
 </svg>

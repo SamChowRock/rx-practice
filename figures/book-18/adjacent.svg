@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="231" viewBox="0 0 448 231" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">哪一刻才第一次有前后两项？</title>
-  <desc id="desc">顺序送 u、v、w，第一项不交付一对；v到时给[u,v]，w到时给[v,w]；输入完成，输出也完成。</desc>
+  <title id="title">什么时候能凑成第一对？</title>
+  <desc id="desc">依次送入 u、v、w。只收到 u 时还不能配对，收到 v 时发 [u,v]，收到 w 时发 [v,w]，输入完成后输出也完成。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
     .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
@@ -20,7 +20,7 @@
     <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
   </defs>
   <rect x="1" y="1" width="446" height="229" rx="12" class="bg grid" stroke-width="1.2"/>
-  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">哪一刻才第一次有前后两项？</text>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">什么时候能凑成第一对？</text>
   <text x="18" y="65" font-size="16" font-weight="570" text-anchor="start" class="muted">动作</text>
   <text x="128" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">给 u</text>
   <path d="M128 74 L128 161" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
@@ -47,5 +47,5 @@
   <text x="311.33" y="148.76" font-size="14" font-weight="580" text-anchor="middle" class="mint">[v,w]</text>
   <path d="M403 134 L403 154" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
   <path d="M18 197 L430 197" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
-  <text x="17" y="220" font-size="15" font-weight="500" text-anchor="start" class="muted">第一列没有前一项。两项可以同步先后送达。</text>
+  <text x="17" y="220" font-size="15" font-weight="500" text-anchor="start" class="muted">u 前面没有值。u、v、w 可以依次同步发出。</text>
 </svg>

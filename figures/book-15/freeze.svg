@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="264" viewBox="0 0 448 264" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">表单每次变化都要生成文件吗？</title>
-  <desc id="desc">三行 CSV 的估算为 6；改为 JSON 后为 15，只留 fast 后为 5。两次点击分开冻结，各生成一单。</desc>
+  <desc id="desc">三行 CSV 的预览大小为 6。改为 JSON 后为 15，只留 fast 后为 5。两次点击分别导出三行 CSV 和一行 JSON。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
     .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
@@ -38,10 +38,10 @@
   <text x="225" y="133.12" font-size="18" font-weight="580" text-anchor="middle" class="blue">15</text>
   <rect x="291" y="111" width="42" height="32" rx="6" class="bfill blue-ln" stroke-width="1.2"/>
   <text x="312" y="133.12" font-size="18" font-weight="580" text-anchor="middle" class="blue">5</text>
-  <text x="16" y="174" font-size="16" font-weight="600" text-anchor="start" class="mint">交单</text>
+  <text x="16" y="174" font-size="16" font-weight="600" text-anchor="start" class="mint">点击导出</text>
   <rect x="87" y="181" width="105" height="36" rx="6" class="mfill mint-ln" stroke-width="1.2"/>
   <text x="139.5" y="204.44" font-size="16" font-weight="580" text-anchor="middle" class="mint">CSV × 3</text>
   <rect x="348" y="181" width="87" height="36" rx="6" class="mfill mint-ln" stroke-width="1.2"/>
   <text x="391.5" y="204.44" font-size="16" font-weight="580" text-anchor="middle" class="mint">JSON × 1</text>
-  <text x="18" y="246" font-size="16" font-weight="480" text-anchor="start" class="muted">第一次保留三个 ID，第二次只保留 fast。</text>
+  <text x="18" y="246" font-size="16" font-weight="480" text-anchor="start" class="muted">第一次导出三个 ID，第二次只导出 fast。</text>
 </svg>
