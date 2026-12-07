@@ -136,7 +136,9 @@ for (const file of files.filter(name => name.endsWith('.md'))) {
     const src = $(image).attr('src');
     const asset = path.join(path.dirname(file), decodeURIComponent(src));
     if (!targets.has(asset)) await save(asset, await readFile(path.join(root, asset)));
-    $(image).parent('a').wrap('<span class="timeline-scroll"></span>');
+    const wrapper = $('<span class="timeline-scroll"></span>');
+    if (/^\.\.\/figures\/book-\d{2}\//.test(src)) wrapper.addClass('chapter-figure');
+    $(image).parent('a').wrap(wrapper);
   }
   $('table').wrap('<div class="table-scroll"></div>');
   const index = readingOrder.indexOf(file);

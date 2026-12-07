@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="245" viewBox="0 0 448 245" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">暂停和重新开窗各关掉什么？</title>
+  <desc id="desc">收 a 计1，暂停时设备无人监听；继续收到 b 计2；重开时旧计数退出，新计数为0。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="243" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">暂停和重新开窗各关掉什么？</text>
+  <text x="155" y="67" fill="var(--dim)" font-size="16" font-weight="600" text-anchor="middle">收到 a</text>
+  <text x="233" y="67" fill="var(--dim)" font-size="16" font-weight="600" text-anchor="middle">暂停</text>
+  <text x="312" y="67" fill="var(--dim)" font-size="16" font-weight="600" text-anchor="middle">继续收 b</text>
+  <text x="390" y="67" fill="var(--dim)" font-size="16" font-weight="600" text-anchor="middle">重开</text>
+  <rect x="15" y="79" width="418" height="40" rx="6" fill="var(--pale)" stroke="var(--pale)"/>
+  <text x="23" y="105" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">听设备行</text>
+  <text x="155" y="105" fill="var(--blue)" font-size="17" font-weight="580" text-anchor="middle">开</text>
+  <text x="233" y="105" fill="var(--amber)" font-size="17" font-weight="580" text-anchor="middle">关</text>
+  <text x="312" y="105" fill="var(--blue)" font-size="17" font-weight="580" text-anchor="middle">再开</text>
+  <text x="390" y="105" fill="var(--purple)" font-size="17" font-weight="580" text-anchor="middle">换新</text>
+  <text x="23" y="156" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">屏上计数</text>
+  <text x="155" y="156" fill="var(--green)" font-size="17" font-weight="580" text-anchor="middle">1</text>
+  <text x="233" y="156" fill="var(--green)" font-size="17" font-weight="580" text-anchor="middle">保留 1</text>
+  <text x="312" y="156" fill="var(--green)" font-size="17" font-weight="580" text-anchor="middle">2</text>
+  <text x="390" y="156" fill="var(--purple)" font-size="17" font-weight="580" text-anchor="middle">0</text>
+  <path d="M 19 206 L 429 206" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="19" y="230" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">计数器在会话内；行监听可以在会话中开关。</text>
+</svg>

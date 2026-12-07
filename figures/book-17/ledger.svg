@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="277" viewBox="0 0 448 277" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">一次留座，两本账怎样核对？</title>
+  <desc id="desc">帧 2 首次发 intent-1，馆方登记 B-10。5 离页时尚待核对，6 重发同键，7 收到原回执。客户端两次发送，馆方一次受理。</desc>
+  <style>
+    text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
+    .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
+    .blue {fill:#235786} .mint {fill:#096755} .amber {fill:#90501b}
+    .bfill {fill:#e2edf9} .mfill {fill:#dff2e9} .afill {fill:#fbead5}
+    .grid {stroke:#b8c8d2} .blue-ln {stroke:#235786} .mint-ln {stroke:#096755} .amber-ln {stroke:#90501b}
+    @media (prefers-color-scheme: dark) {
+      .bg {fill:#192735} .ink {fill:#edf4fa} .muted {fill:#bed0db}
+      .blue {fill:#afd0f8} .mint {fill:#92dfc2} .amber {fill:#f8cc92}
+      .bfill {fill:#243d56} .mfill {fill:#183e35} .afill {fill:#4b3521}
+      .grid {stroke:#4c6373} .blue-ln {stroke:#afd0f8} .mint-ln {stroke:#92dfc2} .amber-ln {stroke:#f8cc92}
+    }
+  </style>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="blue"/></marker>
+    <marker id="arrow-mint" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="mint"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="275" rx="12" class="bg grid" stroke-width="1.2"/>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">一次留座，两本账怎样核对？</text>
+  <text x="17" y="66" font-size="16" font-weight="600" text-anchor="start" class="muted">帧</text>
+  <text x="66" y="66" font-size="16" font-weight="650" text-anchor="start" class="blue">客户端 / intent-1</text>
+  <text x="282" y="66" font-size="16" font-weight="650" text-anchor="start" class="mint">馆方 / B-10</text>
+  <text x="27" y="108" font-size="17" font-weight="560" text-anchor="middle" class="muted">2</text>
+  <text x="66" y="108" font-size="17" font-weight="550" text-anchor="start" class="blue">初次发送</text>
+  <text x="282" y="108" font-size="17" font-weight="550" text-anchor="start" class="mint">登记一笔</text>
+  <path d="M18 121 L430 121" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="27" y="153" font-size="17" font-weight="560" text-anchor="middle" class="muted">5</text>
+  <text x="66" y="153" font-size="17" font-weight="550" text-anchor="start" class="blue">离页，待核对</text>
+  <text x="282" y="153" font-size="17" font-weight="550" text-anchor="start" class="mint">保持已受理</text>
+  <path d="M18 166 L430 166" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="27" y="198" font-size="17" font-weight="560" text-anchor="middle" class="muted">6</text>
+  <text x="66" y="198" font-size="17" font-weight="550" text-anchor="start" class="blue">带原键重发</text>
+  <text x="282" y="198" font-size="17" font-weight="550" text-anchor="start" class="mint">查得原记录</text>
+  <path d="M18 211 L430 211" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="27" y="243" font-size="17" font-weight="560" text-anchor="middle" class="muted">7</text>
+  <text x="66" y="243" font-size="17" font-weight="550" text-anchor="start" class="blue">收到回执，销项</text>
+  <text x="282" y="243" font-size="17" font-weight="550" text-anchor="start" class="mint">仍然一笔</text>
+  <path d="M18 256 L430 256" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+</svg>

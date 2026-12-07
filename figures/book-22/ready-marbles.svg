@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="334" viewBox="0 0 448 334" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">第 13 刻，按钮能收到 ready 吗？</title>
+  <desc id="desc">3、8、13 刻的查询状态是 A、B、R。不包含终态的 takeWhile 在 R 的位置只有完成标记。包含终态时同一刻先交 R 再完成，整轮查询也在此退出。</desc>
+  <style>
+    svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
+    text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .paper { fill: var(--paper) } .ink { fill: var(--ink) } .muted { fill: var(--muted) }
+    .blue { fill: var(--blue) } .green { fill: var(--green) } .purple { fill: var(--purple) } .red { fill: var(--red) }
+    .bg-blue { fill: var(--pale-blue) } .bg-green { fill: var(--pale-green) } .bg-purple { fill: var(--pale-purple) } .bg-red { fill: var(--pale-red) }
+    .s-grid { stroke: var(--grid) } .s-ink { stroke: var(--ink) } .s-muted { stroke: var(--muted) }
+    .s-blue { stroke: var(--blue) } .s-green { stroke: var(--green) } .s-purple { stroke: var(--purple) } .s-red { stroke: var(--red) }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper: #192735; --ink: #edf4fa; --muted: #c0d1df; --grid: #4b6273; --blue: #accffa; --pale-blue: #243d56; --green: #92dfc2; --pale-green: #193e39; --purple: #d6c2f5; --pale-purple: #393246; --red: #ffbd9c; --pale-red: #4e332e; }
+    }
+  </style>
+  <rect x="1" y="1" width="446" height="332" rx="11" class="paper s-grid" stroke-width="1"/>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">第 13 刻，按钮能收到 ready 吗？</text>
+  <text x="133" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">3</text>
+  <path d="M133 84L133 264" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="235" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">8</text>
+  <path d="M235 84L235 264" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="354" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">13</text>
+  <path d="M354 84L354 264" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="17" y="117" text-anchor="start" class="ink" font-size="17" font-weight="625">查询回信</text>
+  <text x="17" y="164" text-anchor="start" class="ink" font-size="17" font-weight="625">普通停止</text>
+  <text x="17" y="211" text-anchor="start" class="ink" font-size="17" font-weight="625">含末项</text>
+  <text x="17" y="258" text-anchor="start" class="ink" font-size="17" font-weight="625">轮询订阅</text>
+  <path d="M101 111L406 111" fill="none" class="s-muted" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="133" cy="111" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="133" y="117" text-anchor="middle" class="blue" font-size="17" font-weight="680">A</text>
+  <circle cx="235" cy="111" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="235" y="117" text-anchor="middle" class="blue" font-size="17" font-weight="680">B</text>
+  <circle cx="354" cy="111" r="14" class="bg-green s-green" stroke-width="2"/>
+  <text x="354" y="117" text-anchor="middle" class="green" font-size="17" font-weight="680">R</text>
+  <path d="M101 158L354 158" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M101 205L378 205" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="133" cy="158" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="133" y="164" text-anchor="middle" class="blue" font-size="17" font-weight="680">A</text>
+  <circle cx="133" cy="205" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="133" y="211" text-anchor="middle" class="blue" font-size="17" font-weight="680">A</text>
+  <circle cx="235" cy="158" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="235" y="164" text-anchor="middle" class="blue" font-size="17" font-weight="680">B</text>
+  <circle cx="235" cy="205" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="235" y="211" text-anchor="middle" class="blue" font-size="17" font-weight="680">B</text>
+  <path d="M354 148L354 168" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="354" cy="205" r="14" class="bg-green s-green" stroke-width="2"/>
+  <text x="354" y="211" text-anchor="middle" class="green" font-size="17" font-weight="680">R</text>
+  <path d="M376 193L376 217" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="101" y="245.0" width="253" height="14" rx="4" class="bg-purple s-purple" stroke-width="1.8"/>
+  <path d="M354 242L354 262" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 278L430 278" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="302" text-anchor="start" class="muted" font-size="17" font-weight="520">A、B 是 writing/1、writing/2。</text>
+  <text x="18" y="325" text-anchor="start" class="muted" font-size="17" font-weight="520">R 是 ready/2。两种停止都在 13 生效。</text>
+</svg>

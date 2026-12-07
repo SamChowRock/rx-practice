@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="285" viewBox="0 0 448 285" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">第二次订阅会再分配编号吗？</title>
+  <desc id="desc">repeat 在外面会重复创建和查询，得到 R7、R8。把 repeat 移进查询分支后只创建 R9，第二次也查 R9。</desc>
+  <style>
+    svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
+    text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .paper { fill: var(--paper) } .ink { fill: var(--ink) } .muted { fill: var(--muted) }
+    .blue { fill: var(--blue) } .green { fill: var(--green) } .purple { fill: var(--purple) } .red { fill: var(--red) }
+    .bg-blue { fill: var(--pale-blue) } .bg-green { fill: var(--pale-green) } .bg-purple { fill: var(--pale-purple) } .bg-red { fill: var(--pale-red) }
+    .s-grid { stroke: var(--grid) } .s-ink { stroke: var(--ink) } .s-muted { stroke: var(--muted) }
+    .s-blue { stroke: var(--blue) } .s-green { stroke: var(--green) } .s-purple { stroke: var(--purple) } .s-red { stroke: var(--red) }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper: #192735; --ink: #edf4fa; --muted: #c0d1df; --grid: #4b6273; --blue: #accffa; --pale-blue: #243d56; --green: #92dfc2; --pale-green: #193e39; --purple: #d6c2f5; --pale-purple: #393246; --red: #ffbd9c; --pale-red: #4e332e; }
+    }
+  </style>
+  <defs>
+    <marker id="to-muted" viewBox="0 0 9 8" refX="8.5" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L9 4L0 8Z" class="muted"/></marker>
+    <marker id="to-green" viewBox="0 0 9 8" refX="8.5" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L9 4L0 8Z" class="green"/></marker>
+    <marker id="to-red" viewBox="0 0 9 8" refX="8.5" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L9 4L0 8Z" class="red"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="283" rx="11" class="paper s-grid" stroke-width="1"/>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">第二次订阅会再分配编号吗？</text>
+  <text x="19" y="69" text-anchor="start" class="red" font-size="18" font-weight="650">重复整个流程</text>
+  <rect x="18" y="79" width="408" height="65" rx="6" class="paper s-red" stroke-width="1.5"/>
+  <rect x="25" y="96" width="84" height="32" rx="6" class="bg-red s-red" stroke-width="1.5"/>
+  <text x="67.0" y="118.0" text-anchor="middle" class="red" font-size="16.5" font-weight="630">建 R7</text>
+  <rect x="126" y="96" width="84" height="32" rx="6" class="bg-red s-red" stroke-width="1.5"/>
+  <text x="168.0" y="118.0" text-anchor="middle" class="red" font-size="16.5" font-weight="630">查 R7</text>
+  <rect x="229" y="96" width="84" height="32" rx="6" class="bg-red s-red" stroke-width="1.5"/>
+  <text x="271.0" y="118.0" text-anchor="middle" class="red" font-size="16.5" font-weight="630">建 R8</text>
+  <rect x="331" y="96" width="84" height="32" rx="6" class="bg-red s-red" stroke-width="1.5"/>
+  <text x="373.0" y="118.0" text-anchor="middle" class="red" font-size="16.5" font-weight="630">查 R8</text>
+  <path d="M113 112L122 112" fill="none" class="s-red" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#to-red)"/>
+  <path d="M216 112L225 112" fill="none" class="s-red" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#to-red)"/>
+  <path d="M318 112L327 112" fill="none" class="s-red" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#to-red)"/>
+  <path d="M18 158L430 158" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="19" y="189" text-anchor="start" class="green" font-size="18" font-weight="650">只重复查询</text>
+  <rect x="20" y="211" width="91" height="36" rx="6" class="bg-blue s-blue" stroke-width="1.5"/>
+  <text x="65.5" y="235.0" text-anchor="middle" class="blue" font-size="17.5" font-weight="630">建 R9</text>
+  <path d="M117 229L150 229" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#to-muted)"/>
+  <rect x="158" y="196" width="268" height="65" rx="6" class="paper s-green" stroke-width="1.5"/>
+  <rect x="169" y="211" width="104" height="36" rx="6" class="bg-green s-green" stroke-width="1.5"/>
+  <text x="221.0" y="235.0" text-anchor="middle" class="green" font-size="17.5" font-weight="630">查 R9</text>
+  <path d="M278 229L300 229" fill="none" class="s-green" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#to-green)"/>
+  <rect x="306" y="211" width="108" height="36" rx="6" class="bg-green s-green" stroke-width="1.5"/>
+  <text x="360.0" y="235.0" text-anchor="middle" class="green" font-size="17.5" font-weight="630">查 R9</text>
+</svg>

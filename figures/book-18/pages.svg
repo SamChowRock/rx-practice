@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="252" viewBox="0 0 448 252" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">词卡动作与发音计划用哪只钟？</title>
+  <desc id="desc">翻页的全局时刻是 1 到 A、3 到 B、9 结束。A 任务在自己的 +5 发 o、+6 完成，B 任务在自己的 +2 发 n、+3 完成。</desc>
+  <style>
+    text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
+    .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
+    .blue {fill:#235786} .mint {fill:#096755} .amber {fill:#90501b}
+    .bfill {fill:#e2edf9} .mfill {fill:#dff2e9} .afill {fill:#fbead5}
+    .grid {stroke:#b8c8d2} .blue-ln {stroke:#235786} .mint-ln {stroke:#096755} .amber-ln {stroke:#90501b}
+    @media (prefers-color-scheme: dark) {
+      .bg {fill:#192735} .ink {fill:#edf4fa} .muted {fill:#bed0db}
+      .blue {fill:#afd0f8} .mint {fill:#92dfc2} .amber {fill:#f8cc92}
+      .bfill {fill:#243d56} .mfill {fill:#183e35} .afill {fill:#4b3521}
+      .grid {stroke:#4c6373} .blue-ln {stroke:#afd0f8} .mint-ln {stroke:#92dfc2} .amber-ln {stroke:#f8cc92}
+    }
+  </style>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="blue"/></marker>
+    <marker id="arrow-mint" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="mint"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="250" rx="12" class="bg grid" stroke-width="1.2"/>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">词卡动作与发音计划用哪只钟？</text>
+  <text x="18" y="62" font-size="16" font-weight="600" text-anchor="start" class="muted">帧</text>
+  <text x="124" y="62" font-size="16" font-weight="540" text-anchor="middle" class="muted">0</text>
+  <path d="M124 70 L124 122" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="156.22" y="62" font-size="16" font-weight="540" text-anchor="middle" class="muted">1</text>
+  <path d="M156.22 70 L156.22 122" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="220.67" y="62" font-size="16" font-weight="540" text-anchor="middle" class="muted">3</text>
+  <path d="M220.67 70 L220.67 122" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="414" y="62" font-size="16" font-weight="540" text-anchor="middle" class="muted">9</text>
+  <path d="M414 70 L414 122" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="18" y="104" font-size="17" font-weight="600" text-anchor="start" class="blue">翻页</text>
+  <path d="M124 100 L414 100" class="grid" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+  <circle cx="156.22" cy="100" r="5" class="blue"/>
+  <text x="156.22" y="129" font-size="17" font-weight="600" text-anchor="middle" class="blue">A</text>
+  <circle cx="220.67" cy="100" r="5" class="blue"/>
+  <text x="220.67" y="129" font-size="17" font-weight="600" text-anchor="middle" class="blue">B</text>
+  <path d="M414 91 L414 109" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="2.5"/>
+  <text x="414" y="128" font-size="16" font-weight="580" text-anchor="middle" class="blue">结束</text>
+  <path d="M18 148 L430 148" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
+  <text x="18" y="178" font-size="17" font-weight="550" text-anchor="start" class="muted">由每项任务启动时另算</text>
+  <text x="18" y="209" font-size="18" font-weight="650" text-anchor="start" class="mint">A</text>
+  <text x="66" y="209" font-size="17" font-weight="560" text-anchor="start" class="mint">+5 给 o</text>
+  <text x="248" y="209" font-size="17" font-weight="560" text-anchor="start" class="mint">+6 完成</text>
+  <text x="18" y="238" font-size="18" font-weight="650" text-anchor="start" class="amber">B</text>
+  <text x="66" y="238" font-size="17" font-weight="560" text-anchor="start" class="amber">+2 给 n</text>
+  <text x="248" y="238" font-size="17" font-weight="560" text-anchor="start" class="amber">+3 完成</text>
+</svg>

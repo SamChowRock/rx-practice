@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="337" viewBox="0 0 448 337" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">选 B 时先覆盖取样格</title>
+<desc id="desc">从上往下是事件顺序。A 的 a1 被 B 的等待状态覆盖。等待中的点击跳过；B 的 b1 到达后点击才有效。</desc>
+<style>text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:#213a4b}.page{fill:#f6f9fb;stroke:#bfced7}.rule{stroke:#b7c9d2;fill:none}.muted{fill:#445e6c}.blue{fill:#235781}.green{fill:#096754}.violet{fill:#634786}.paperblue{fill:#dfedf9;stroke:#437396}.papergreen{fill:#dff2e9;stroke:#307965}.paperviolet{fill:#eee8f7;stroke:#755b93}.grey{fill:#eaf0f3;stroke:#aabcc8}.shade{fill:#eaf1f5}.axis{stroke:#667d89;fill:none}@media(prefers-color-scheme:dark){text{fill:#edf4fa}.page{fill:#192735;stroke:#465d6b}.rule{stroke:#425967}.muted{fill:#bfd0dc}.blue{fill:#afd4fb}.green{fill:#92dfc2}.violet{fill:#d9c6f8}.paperblue{fill:#233e55;stroke:#7fa8ce}.papergreen{fill:#1a3e39;stroke:#7dc6ae}.paperviolet{fill:#393346;stroke:#ab92c4}.grey,.shade{fill:#263b49}.grey{stroke:#5e7888}.axis{stroke:#a6bac5}}</style>
+<rect x="1" y="1" width="446" height="335" rx="12" class="page"/>
+<text x="18" y="34" font-size="23" font-weight="650" text-anchor="start">选 B 时先覆盖取样格</text>
+<rect x="19" y="53" width="410" height="39" rx="7" class="paperblue"/>
+<text x="31" y="78" font-size="18" font-weight="650" text-anchor="start" class="blue">收到 a1</text>
+<text x="134" y="78" font-size="17" font-weight="500" text-anchor="start">{ task: 'A', row: 'a1' }</text>
+<path d="M 80 92 L 80 103" class="axis" fill="none" stroke-width="1.7"/>
+<path d="M75 100 l5 5 5 -5" class="axis" fill="none" stroke-width="1.7"/>
+<rect x="19" y="110" width="410" height="39" rx="7" class="papergreen"/>
+<text x="31" y="135" font-size="18" font-weight="650" text-anchor="start" class="green">选择 B</text>
+<text x="134" y="135" font-size="17" font-weight="500" text-anchor="start">{ task: 'B', row: null }</text>
+<path d="M 80 149 L 80 160" class="axis" fill="none" stroke-width="1.7"/>
+<path d="M75 157 l5 5 5 -5" class="axis" fill="none" stroke-width="1.7"/>
+<rect x="19" y="167" width="410" height="39" rx="7" class="paperviolet"/>
+<text x="31" y="192" font-size="18" font-weight="650" text-anchor="start" class="violet">点下载</text>
+<text x="134" y="192" font-size="17" font-weight="500" text-anchor="start">取到 null，跳过</text>
+<path d="M 80 206 L 80 217" class="axis" fill="none" stroke-width="1.7"/>
+<path d="M75 214 l5 5 5 -5" class="axis" fill="none" stroke-width="1.7"/>
+<rect x="19" y="224" width="410" height="39" rx="7" class="paperblue"/>
+<text x="31" y="249" font-size="18" font-weight="650" text-anchor="start" class="blue">收到 b1</text>
+<text x="134" y="249" font-size="17" font-weight="500" text-anchor="start">{ task: 'B', row: 'b1' }</text>
+<path d="M 80 263 L 80 274" class="axis" fill="none" stroke-width="1.7"/>
+<path d="M75 271 l5 5 5 -5" class="axis" fill="none" stroke-width="1.7"/>
+<rect x="19" y="281" width="410" height="39" rx="7" class="papergreen"/>
+<text x="31" y="306" font-size="18" font-weight="650" text-anchor="start" class="green">再点下载</text>
+<text x="134" y="306" font-size="17" font-weight="500" text-anchor="start">取到 b1，写 B/b1</text>
+</svg>

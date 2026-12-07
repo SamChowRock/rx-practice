@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="304" viewBox="0 0 448 304" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">哪次该算作进展？</title>
+  <desc id="desc">四份回信依次为 writing 1、writing 1、writing 2、ready 2。比较阶段和行数时，只有第二份重复而跳过。若只比行数，第四份发布也被跳过。</desc>
+  <style>
+    svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
+    text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .paper { fill: var(--paper) } .ink { fill: var(--ink) } .muted { fill: var(--muted) }
+    .blue { fill: var(--blue) } .green { fill: var(--green) } .purple { fill: var(--purple) } .red { fill: var(--red) }
+    .bg-blue { fill: var(--pale-blue) } .bg-green { fill: var(--pale-green) } .bg-purple { fill: var(--pale-purple) } .bg-red { fill: var(--pale-red) }
+    .s-grid { stroke: var(--grid) } .s-ink { stroke: var(--ink) } .s-muted { stroke: var(--muted) }
+    .s-blue { stroke: var(--blue) } .s-green { stroke: var(--green) } .s-purple { stroke: var(--purple) } .s-red { stroke: var(--red) }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper: #192735; --ink: #edf4fa; --muted: #c0d1df; --grid: #4b6273; --blue: #accffa; --pale-blue: #243d56; --green: #92dfc2; --pale-green: #193e39; --purple: #d6c2f5; --pale-purple: #393246; --red: #ffbd9c; --pale-red: #4e332e; }
+    }
+  </style>
+  <rect x="1" y="1" width="446" height="302" rx="11" class="paper s-grid" stroke-width="1"/>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">哪次该算作进展？</text>
+  <text x="78" y="73" text-anchor="middle" class="muted" font-size="16.5" font-weight="570">当前回信</text>
+  <text x="230" y="73" text-anchor="middle" class="muted" font-size="16.5" font-weight="570">与上次放行比</text>
+  <text x="366" y="73" text-anchor="middle" class="muted" font-size="16.5" font-weight="570">送给计时器</text>
+  <rect x="20" y="85" width="118" height="35" rx="6" class="bg-blue s-blue" stroke-width="1.5"/>
+  <text x="79.0" y="108.5" text-anchor="middle" class="blue" font-size="17.5" font-weight="630">writing 1</text>
+  <text x="229" y="108" text-anchor="middle" class="ink" font-size="16.5" font-weight="570">第一项</text>
+  <rect x="324" y="85" width="85" height="35" rx="6" class="bg-green s-green" stroke-width="1.5"/>
+  <text x="366.5" y="108.5" text-anchor="middle" class="green" font-size="17" font-weight="630">送出</text>
+  <rect x="20" y="137" width="118" height="35" rx="6" class="bg-blue s-blue" stroke-width="1.5"/>
+  <text x="79.0" y="160.5" text-anchor="middle" class="blue" font-size="17.5" font-weight="630">writing 1</text>
+  <text x="229" y="160" text-anchor="middle" class="ink" font-size="16.5" font-weight="570">两字段均相同</text>
+  <rect x="324" y="137" width="85" height="35" rx="6" class="bg-red s-red" stroke-width="1.5"/>
+  <text x="366.5" y="160.5" text-anchor="middle" class="red" font-size="17" font-weight="630">跳过</text>
+  <rect x="20" y="189" width="118" height="35" rx="6" class="bg-blue s-blue" stroke-width="1.5"/>
+  <text x="79.0" y="212.5" text-anchor="middle" class="blue" font-size="17.5" font-weight="630">writing 2</text>
+  <text x="229" y="212" text-anchor="middle" class="ink" font-size="16.5" font-weight="570">行数变化</text>
+  <rect x="324" y="189" width="85" height="35" rx="6" class="bg-green s-green" stroke-width="1.5"/>
+  <text x="366.5" y="212.5" text-anchor="middle" class="green" font-size="17" font-weight="630">送出</text>
+  <rect x="20" y="241" width="118" height="35" rx="6" class="bg-blue s-blue" stroke-width="1.5"/>
+  <text x="79.0" y="264.5" text-anchor="middle" class="blue" font-size="17.5" font-weight="630">ready 2</text>
+  <text x="229" y="264" text-anchor="middle" class="ink" font-size="16.5" font-weight="570">阶段变化</text>
+  <rect x="324" y="241" width="85" height="35" rx="6" class="bg-green s-green" stroke-width="1.5"/>
+  <text x="366.5" y="264.5" text-anchor="middle" class="green" font-size="17" font-weight="630">送出</text>
+  <path d="M18 284L430 284" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

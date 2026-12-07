@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="284" viewBox="0 0 448 284" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">C 断线，A 的等待在哪里结束？</title>
+  <desc id="desc">C 的错误直接到 forkJoin 时，A 同时退出。C 在自己的栏内改交失败状态时，A 继续读，到 A 完成才能同时印出 2 和失败状态。</desc>
+  <style>
+    svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
+    text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .paper { fill: var(--paper) } .ink { fill: var(--ink) } .muted { fill: var(--muted) }
+    .blue { fill: var(--blue) } .green { fill: var(--green) } .purple { fill: var(--purple) } .red { fill: var(--red) }
+    .bg-blue { fill: var(--pale-blue) } .bg-green { fill: var(--pale-green) } .bg-purple { fill: var(--pale-purple) } .bg-red { fill: var(--pale-red) }
+    .s-grid { stroke: var(--grid) } .s-ink { stroke: var(--ink) } .s-muted { stroke: var(--muted) }
+    .s-blue { stroke: var(--blue) } .s-green { stroke: var(--green) } .s-purple { stroke: var(--purple) } .s-red { stroke: var(--red) }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper: #192735; --ink: #edf4fa; --muted: #c0d1df; --grid: #4b6273; --blue: #accffa; --pale-blue: #243d56; --green: #92dfc2; --pale-green: #193e39; --purple: #d6c2f5; --pale-purple: #393246; --red: #ffbd9c; --pale-red: #4e332e; }
+    }
+  </style>
+  <rect x="1" y="1" width="446" height="282" rx="11" class="paper s-grid" stroke-width="1"/>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">C 断线，A 的等待在哪里结束？</text>
+  <text x="19" y="72" text-anchor="start" class="red" font-size="18" font-weight="630">错误直接到 forkJoin</text>
+  <text x="19" y="113" text-anchor="start" class="ink" font-size="17" font-weight="520">读 A</text>
+  <rect x="90" y="99.0" width="103" height="16" rx="4" class="bg-red s-red" stroke-width="1.8"/>
+  <path d="M193 95L193 119" fill="none" class="s-red" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="193" cy="107" r="12" class="bg-red s-red" stroke-width="2"/>
+  <text x="193" y="113" text-anchor="middle" class="red" font-size="17" font-weight="680">×</text>
+  <text x="193" y="139" text-anchor="middle" class="red" font-size="16" font-weight="570">C 断线</text>
+  <text x="19" y="173" text-anchor="start" class="green" font-size="18" font-weight="630">C 先交「读取失败」</text>
+  <text x="19" y="214" text-anchor="start" class="ink" font-size="17" font-weight="520">读 A</text>
+  <rect x="90" y="200.0" width="276" height="16" rx="4" class="bg-green s-green" stroke-width="1.8"/>
+  <path d="M366 196L366 220" fill="none" class="s-green" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M193 192L193 225" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="193" y="240" text-anchor="middle" class="red" font-size="16" font-weight="570">C 断线</text>
+  <text x="366" y="240" text-anchor="middle" class="green" font-size="16" font-weight="570">A 读完</text>
+  <path d="M18 151L430 151" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="224" y="265" text-anchor="middle" class="muted" font-size="17" font-weight="570">第二种安排能印出「2、读取失败」。</text>
+</svg>

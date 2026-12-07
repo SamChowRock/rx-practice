@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="227" viewBox="0 0 448 227" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">Promise 兑现为数组，会送几颗？</title>
+  <desc id="desc">订阅同一个待定 Promise 时还没有输出，兑现为含 A、B 的数组后 from 发一颗数组并完成。若拒绝，输出在对应处失败。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="225" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">Promise 兑现为数组，会送几颗？</text>
+  <text x="129" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">订阅</text>
+  <path d="M 129 78 L 129 150" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="268" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">还在等</text>
+  <path d="M 268 78 L 268 150" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="407" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">兑现或拒绝</text>
+  <path d="M 407 78 L 407 150" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="18" y="103" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">兑现一路</text>
+  <path d="M 129 98 L 425 98" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <rect x="377" y="84" width="60" height="28" rx="9" fill="var(--paper)" stroke="var(--green)"/>
+  <text x="407" y="103" fill="var(--green)" font-size="15" font-weight="620" text-anchor="middle">[A,B]</text>
+  <path d="M 441 88 L 441 108" stroke="var(--green)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="152" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">拒绝一路</text>
+  <path d="M 129 147 L 407 147" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 400 140 L 414 154" stroke="var(--amber)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 400 154 L 414 140" stroke="var(--amber)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 19 190 L 429 190" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="19" y="214" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">珠子里可以装数组。叉号表示这一份读取失败。</text>
+</svg>

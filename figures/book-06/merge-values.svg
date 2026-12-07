@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="397" viewBox="0 0 448 397" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">两个名额，空出一个就可以接下一项</title>
+  <desc id="desc">外层给 A、B、C 后完成；A、B 各占一位，C 排队。B 先完成，C 立即接班，先后收到 b、c、a。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="395" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">两个名额，空出一个就可以接下一项</text>
+  <text x="129" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">A</text>
+  <path d="M 129 78 L 129 297" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="175" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">B</text>
+  <path d="M 175 78 L 175 297" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="221" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">C</text>
+  <path d="M 221 78 L 221 297" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="268" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">外层完</text>
+  <path d="M 268 78 L 268 297" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="314" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">B 完</text>
+  <path d="M 314 78 L 314 297" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="360" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">C 完</text>
+  <path d="M 360 78 L 360 297" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="407" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">A 完</text>
+  <path d="M 407 78 L 407 297" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="18" y="103" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">外层</text>
+  <path d="M 129 98 L 268 98" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="129" cy="98" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="129" y="103" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">A</text>
+  <circle cx="175" cy="98" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="175" y="103" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">B</text>
+  <circle cx="221" cy="98" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="221" y="103" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">C</text>
+  <path d="M 268 88 L 268 108" stroke="var(--blue)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="152" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">读 A</text>
+  <path d="M 129 147 L 425 147" stroke="var(--purple)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 129 137 L 129 157" stroke="var(--purple)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 129 137 L 136 137" stroke="var(--purple)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 129 157 L 136 157" stroke="var(--purple)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="407" cy="147" r="14" stroke="var(--purple)" stroke-width="2" fill="var(--paper)"/>
+  <text x="407" y="152" fill="var(--purple)" font-size="16" font-weight="650" text-anchor="middle">a</text>
+  <path d="M 425 137 L 425 157" stroke="var(--purple)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="201" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">读 B</text>
+  <path d="M 175 196 L 332 196" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 175 186 L 175 206" stroke="var(--amber)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 175 186 L 182 186" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 175 206 L 182 206" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="314" cy="196" r="14" stroke="var(--amber)" stroke-width="2" fill="var(--paper)"/>
+  <text x="314" y="201" fill="var(--amber)" font-size="16" font-weight="650" text-anchor="middle">b</text>
+  <path d="M 332 186 L 332 206" stroke="var(--amber)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="250" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">读 C</text>
+  <path d="M 314 245 L 378 245" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 314 235 L 314 255" stroke="var(--blue)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 314 235 L 321 235" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 314 255 L 321 255" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="360" cy="245" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="360" y="250" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">c</text>
+  <path d="M 378 235 L 378 255" stroke="var(--blue)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="299" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">结果</text>
+  <path d="M 129 294 L 425 294" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="314" cy="294" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
+  <text x="314" y="299" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">b</text>
+  <circle cx="360" cy="294" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
+  <text x="360" y="299" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">c</text>
+  <circle cx="407" cy="294" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
+  <text x="407" y="299" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">a</text>
+  <path d="M 425 284 L 425 304" stroke="var(--green)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 19 337 L 429 337" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="19" y="361" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">这次 A 最早开始、最晚交件。结果按内层实际送值的时</text>
+  <text x="19" y="384" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">刻排列。</text>
+</svg>

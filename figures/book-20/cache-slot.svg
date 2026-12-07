@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="282" viewBox="0 0 448 282" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">只留一项，晚来的导出能拿到什么？</title>
+  <desc id="desc">逐页回放时缓存从 start 变成 k7、m2，导出只拿到 m2 的一行。先收齐整份数组时，缓存的那一项同时含首页和末页的两行。</desc>
+  <style>
+    svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
+    text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .paper { fill: var(--paper) } .ink { fill: var(--ink) } .muted { fill: var(--muted) }
+    .blue { fill: var(--blue) } .green { fill: var(--green) } .purple { fill: var(--purple) } .red { fill: var(--red) }
+    .bg-blue { fill: var(--pale-blue) } .bg-green { fill: var(--pale-green) } .bg-purple { fill: var(--pale-purple) } .bg-red { fill: var(--pale-red) }
+    .s-grid { stroke: var(--grid) } .s-ink { stroke: var(--ink) } .s-muted { stroke: var(--muted) }
+    .s-blue { stroke: var(--blue) } .s-green { stroke: var(--green) } .s-purple { stroke: var(--purple) } .s-red { stroke: var(--red) }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper: #192735; --ink: #edf4fa; --muted: #c0d1df; --grid: #4b6273; --blue: #accffa; --pale-blue: #243d56; --green: #92dfc2; --pale-green: #193e39; --purple: #d6c2f5; --pale-purple: #393246; --red: #ffbd9c; --pale-red: #4e332e; }
+    }
+  </style>
+  <defs>
+    <marker id="to-muted" viewBox="0 0 9 8" refX="8.5" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L9 4L0 8Z" class="muted"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="280" rx="11" class="paper s-grid" stroke-width="1"/>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">只留一项，晚来的导出能拿到什么？</text>
+  <text x="19" y="73" text-anchor="start" class="blue" font-size="18" font-weight="660">按页交付</text>
+  <rect x="19" y="87" width="110" height="38" rx="6" class="bg-blue s-blue" stroke-width="1.5"/>
+  <text x="74.0" y="112.0" text-anchor="middle" class="blue" font-size="18" font-weight="630">start</text>
+  <rect x="165" y="87" width="110" height="38" rx="6" class="bg-blue s-blue" stroke-width="1.5"/>
+  <text x="220.0" y="112.0" text-anchor="middle" class="blue" font-size="18" font-weight="630">k7</text>
+  <rect x="312" y="87" width="110" height="38" rx="6" class="bg-blue s-blue" stroke-width="1.5"/>
+  <text x="367.0" y="112.0" text-anchor="middle" class="blue" font-size="18" font-weight="630">m2</text>
+  <path d="M134 106L159 106" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#to-muted)"/>
+  <path d="M280 106L305 106" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#to-muted)"/>
+  <text x="19" y="155" text-anchor="start" class="ink" font-size="18" font-weight="520">最近只留 m2  →  缺少入口文件</text>
+  <path d="M18 171L430 171" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="19" y="202" text-anchor="start" class="green" font-size="18" font-weight="660">读完才交付</text>
+  <rect x="19" y="217" width="405" height="42" rx="6" class="bg-green s-green" stroke-width="1.5"/>
+  <text x="221.5" y="244.0" text-anchor="middle" class="green" font-size="19" font-weight="630">[ 开始编译，缺少入口文件 ]</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="248" viewBox="0 0 448 248" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">H1、H2 都早于 A 时，谁和 A 配？</title>
+<desc id="desc">同样两路有限序列，按最近配 A 得到 H2/A，按序号得到 H1/A，等末项只交一次 H2/B。</desc>
+<style>text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:#213a4b}.page{fill:#f6f9fb;stroke:#bfced7}.rule{stroke:#b7c9d2;fill:none}.muted{fill:#445e6c}.blue{fill:#235781}.green{fill:#096754}.violet{fill:#634786}.paperblue{fill:#dfedf9;stroke:#437396}.papergreen{fill:#dff2e9;stroke:#307965}.paperviolet{fill:#eee8f7;stroke:#755b93}.grey{fill:#eaf0f3;stroke:#aabcc8}.shade{fill:#eaf1f5}.axis{stroke:#667d89;fill:none}@media(prefers-color-scheme:dark){text{fill:#edf4fa}.page{fill:#192735;stroke:#465d6b}.rule{stroke:#425967}.muted{fill:#bfd0dc}.blue{fill:#afd4fb}.green{fill:#92dfc2}.violet{fill:#d9c6f8}.paperblue{fill:#233e55;stroke:#7fa8ce}.papergreen{fill:#1a3e39;stroke:#7dc6ae}.paperviolet{fill:#393346;stroke:#ab92c4}.grey,.shade{fill:#263b49}.grey{stroke:#5e7888}.axis{stroke:#a6bac5}}</style>
+<rect x="1" y="1" width="446" height="246" rx="12" class="page"/>
+<text x="18" y="34" font-size="23" font-weight="650" text-anchor="start">H1、H2 都早于 A 时，谁和 A 配？</text>
+<rect x="17" y="55" width="414" height="33" rx="5" class="shade"/>
+<text x="61" y="78" font-size="17" font-weight="650" text-anchor="middle" class="muted">第二路</text>
+<text x="158.5" y="78" font-size="17" font-weight="650" text-anchor="middle" class="muted">各留最新</text>
+<text x="270" y="78" font-size="17" font-weight="650" text-anchor="middle" class="muted">按顺序排队</text>
+<text x="378.5" y="78" font-size="17" font-weight="650" text-anchor="middle" class="muted">等都完成</text>
+<text x="61" y="114" font-size="18" font-weight="510" text-anchor="middle" class="muted">A 到达</text>
+<text x="158.5" y="114" font-size="18" font-weight="600" text-anchor="middle" class="blue">H2 / A</text>
+<text x="270" y="114" font-size="18" font-weight="600" text-anchor="middle" class="green">H1 / A</text>
+<text x="378.5" y="114" font-size="18" font-weight="600" text-anchor="middle" class="blue">—</text>
+<path d="M 19 128 L 429 128" class="rule" fill="none" stroke-width="1.3"/>
+<text x="61" y="154" font-size="18" font-weight="510" text-anchor="middle" class="muted">B 到达</text>
+<text x="158.5" y="154" font-size="18" font-weight="600" text-anchor="middle" class="blue">H2 / B</text>
+<text x="270" y="154" font-size="18" font-weight="600" text-anchor="middle" class="green">H2 / B</text>
+<text x="378.5" y="154" font-size="18" font-weight="600" text-anchor="middle" class="blue">—</text>
+<path d="M 19 168 L 429 168" class="rule" fill="none" stroke-width="1.3"/>
+<text x="61" y="194" font-size="18" font-weight="510" text-anchor="middle" class="muted">完成</text>
+<text x="158.5" y="194" font-size="18" font-weight="600" text-anchor="middle" class="blue">—</text>
+<text x="270" y="194" font-size="18" font-weight="600" text-anchor="middle" class="green">—</text>
+<text x="378.5" y="194" font-size="18" font-weight="600" text-anchor="middle" class="blue">H2 / B</text>
+<path d="M 19 208 L 429 208" class="rule" fill="none" stroke-width="1.3"/>
+<text x="20" y="238" font-size="17" font-weight="500" text-anchor="start" class="muted">第一路依次送 H1、H2 并完成，第二路才开始。</text>
+</svg>

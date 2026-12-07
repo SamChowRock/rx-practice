@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="294" viewBox="0 0 448 294" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">两次请求各自从零起算</title>
+<desc id="desc">全局 0 选择 A，2 得 x；全局 4 选择 B，6 得 z，7 关窗。第二个两帧在 4 的基础上加。</desc>
+<style>text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:#213a4b}.page{fill:#f6f9fb;stroke:#bfced7}.rule{stroke:#b7c9d2;fill:none}.muted{fill:#445e6c}.blue{fill:#235781}.green{fill:#096754}.violet{fill:#634786}.paperblue{fill:#dfedf9;stroke:#437396}.papergreen{fill:#dff2e9;stroke:#307965}.paperviolet{fill:#eee8f7;stroke:#755b93}.grey{fill:#eaf0f3;stroke:#aabcc8}.shade{fill:#eaf1f5}.axis{stroke:#667d89;fill:none}@media(prefers-color-scheme:dark){text{fill:#edf4fa}.page{fill:#192735;stroke:#465d6b}.rule{stroke:#425967}.muted{fill:#bfd0dc}.blue{fill:#afd4fb}.green{fill:#92dfc2}.violet{fill:#d9c6f8}.paperblue{fill:#233e55;stroke:#7fa8ce}.papergreen{fill:#1a3e39;stroke:#7dc6ae}.paperviolet{fill:#393346;stroke:#ab92c4}.grey,.shade{fill:#263b49}.grey{stroke:#5e7888}.axis{stroke:#a6bac5}}</style>
+<rect x="1" y="1" width="446" height="292" rx="12" class="page"/>
+<text x="18" y="34" font-size="23" font-weight="650" text-anchor="start">两次请求各自从零起算</text>
+<text x="17" y="68" font-size="17" font-weight="500" text-anchor="start" class="muted">帧</text>
+<text x="91" y="67" font-size="16" font-weight="500" text-anchor="middle" class="muted">0</text>
+<path d="M 91 74 L 91 256" class="rule" fill="none" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="137" y="67" font-size="16" font-weight="500" text-anchor="middle" class="muted">1</text>
+<path d="M 137 74 L 137 256" class="rule" fill="none" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="183" y="67" font-size="16" font-weight="500" text-anchor="middle" class="muted">2</text>
+<path d="M 183 74 L 183 256" class="rule" fill="none" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="229" y="67" font-size="16" font-weight="500" text-anchor="middle" class="muted">3</text>
+<path d="M 229 74 L 229 256" class="rule" fill="none" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="275" y="67" font-size="16" font-weight="500" text-anchor="middle" class="muted">4</text>
+<path d="M 275 74 L 275 256" class="rule" fill="none" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="321" y="67" font-size="16" font-weight="500" text-anchor="middle" class="muted">5</text>
+<path d="M 321 74 L 321 256" class="rule" fill="none" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="367" y="67" font-size="16" font-weight="500" text-anchor="middle" class="muted">6</text>
+<path d="M 367 74 L 367 256" class="rule" fill="none" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="413" y="67" font-size="16" font-weight="500" text-anchor="middle" class="muted">7</text>
+<path d="M 413 74 L 413 256" class="rule" fill="none" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="17" y="105" font-size="17" font-weight="620" text-anchor="start">按钮</text>
+<path d="M 84 99 L 421 99" class="axis" fill="none" stroke-width="1.3"/>
+<rect x="78" y="85" width="26" height="28" rx="14" class="paperblue"/>
+<text x="91" y="105" font-size="16.5" font-weight="620" text-anchor="middle" class="blue">A</text>
+<rect x="262" y="85" width="26" height="28" rx="14" class="paperviolet"/>
+<text x="275" y="105" font-size="16.5" font-weight="620" text-anchor="middle" class="violet">B</text>
+<rect x="398.5" y="85" width="29" height="28" rx="14" class="papergreen"/>
+<text x="413" y="105" font-size="16.5" font-weight="620" text-anchor="middle" class="green">关</text>
+<text x="17" y="150" font-size="17" font-weight="620" text-anchor="start">读 A</text>
+<path d="M 84 144 L 421 144" class="axis" fill="none" stroke-width="1.3"/>
+<rect x="91" y="131" width="92" height="26" rx="4" class="paperblue"/>
+<path d="M 91 128 L 91 160" class="axis" fill="none" stroke-width="1.4"/>
+<path d="M 183 128 L 183 160" class="axis" fill="none" stroke-width="1.4"/>
+<text x="137" y="150" font-size="16" font-weight="620" text-anchor="middle" class="blue">等 2 帧</text>
+<rect x="170" y="130" width="26" height="28" rx="14" class="paperblue"/>
+<text x="183" y="150" font-size="16.5" font-weight="620" text-anchor="middle" class="blue">x</text>
+<text x="17" y="195" font-size="17" font-weight="620" text-anchor="start">读 B</text>
+<path d="M 84 189 L 421 189" class="axis" fill="none" stroke-width="1.3"/>
+<rect x="275" y="176" width="92" height="26" rx="4" class="paperviolet"/>
+<path d="M 275 173 L 275 205" class="axis" fill="none" stroke-width="1.4"/>
+<path d="M 367 173 L 367 205" class="axis" fill="none" stroke-width="1.4"/>
+<text x="321" y="195" font-size="16" font-weight="620" text-anchor="middle" class="violet">等 2 帧</text>
+<rect x="354" y="175" width="26" height="28" rx="14" class="paperviolet"/>
+<text x="367" y="195" font-size="16.5" font-weight="620" text-anchor="middle" class="violet">z</text>
+<text x="17" y="240" font-size="17" font-weight="620" text-anchor="start">面板</text>
+<path d="M 84 234 L 421 234" class="axis" fill="none" stroke-width="1.3"/>
+<rect x="170" y="220" width="26" height="28" rx="14" class="paperblue"/>
+<text x="183" y="240" font-size="16.5" font-weight="620" text-anchor="middle" class="blue">x</text>
+<rect x="354" y="220" width="26" height="28" rx="14" class="paperviolet"/>
+<text x="367" y="240" font-size="16.5" font-weight="620" text-anchor="middle" class="violet">z</text>
+<text x="413" y="241" font-size="24" font-weight="750" text-anchor="middle" class="green">|</text>
+<path d="M 19 258 L 429 258" class="rule" fill="none" stroke-width="1.3"/>
+<text x="20" y="283" font-size="17" font-weight="500" text-anchor="start" class="muted">x 在 0 + 2；z 在 4 + 2。竖线是面板完成。</text>
+</svg>

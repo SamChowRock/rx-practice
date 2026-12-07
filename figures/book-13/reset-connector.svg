@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="319" viewBox="0 0 448 319" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">空档后，谁能立刻得到 4？</title>
+  <desc id="desc">输入 4 在帧 1，9 在帧 5，6 完成。上游占 0 至 2、4 至 6。乙在 4 入场时，重用转发器即得 4，新建转发器则等待 9。</desc>
+  <style>
+    text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
+    .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
+    .blue {fill:#235786} .mint {fill:#096755} .amber {fill:#90501b}
+    .bfill {fill:#e2edf9} .mfill {fill:#dff2e9} .afill {fill:#fbead5}
+    .grid {stroke:#b8c8d2} .blue-ln {stroke:#235786} .mint-ln {stroke:#096755} .amber-ln {stroke:#90501b}
+    @media (prefers-color-scheme: dark) {
+      .bg {fill:#192735} .ink {fill:#edf4fa} .muted {fill:#bed0db}
+      .blue {fill:#afd0f8} .mint {fill:#92dfc2} .amber {fill:#f8cc92}
+      .bfill {fill:#243d56} .mfill {fill:#183e35} .afill {fill:#4b3521}
+      .grid {stroke:#4c6373} .blue-ln {stroke:#afd0f8} .mint-ln {stroke:#92dfc2} .amber-ln {stroke:#f8cc92}
+    }
+  </style>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="blue"/></marker>
+    <marker id="arrow-mint" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="mint"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="317" rx="12" class="bg grid" stroke-width="1.2"/>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">空档后，谁能立刻得到 4？</text>
+  <text x="18" y="65" font-size="16" font-weight="570" text-anchor="start" class="muted">帧</text>
+  <text x="128" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">0</text>
+  <path d="M128 74 L128 249" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="173.83" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">1</text>
+  <path d="M173.83 74 L173.83 249" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="219.67" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">2</text>
+  <path d="M219.67 74 L219.67 249" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="265.5" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">3</text>
+  <path d="M265.5 74 L265.5 249" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="311.33" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">4</text>
+  <path d="M311.33 74 L311.33 249" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="357.17" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">5</text>
+  <path d="M357.17 74 L357.17 249" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="403" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">6</text>
+  <path d="M403 74 L403 249" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="16" y="106" font-size="16" font-weight="590" text-anchor="start" class="blue">输入</text>
+  <path d="M128 100 L403 100" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+  <circle cx="173.83" cy="100" r="10" class="bfill blue-ln" stroke-width="1.6"/>
+  <text x="173.83" y="105" font-size="14" font-weight="600" text-anchor="middle" class="blue">4</text>
+  <circle cx="357.17" cy="100" r="10" class="bfill blue-ln" stroke-width="1.6"/>
+  <text x="357.17" y="105" font-size="14" font-weight="600" text-anchor="middle" class="blue">9</text>
+  <path d="M403 90 L403 110" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
+  <text x="16" y="150" font-size="16" font-weight="590" text-anchor="start" class="amber">上游工时</text>
+  <path d="M128 144 L219.67 144" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+  <path d="M311.33 144 L403 144" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+  <text x="128" y="150" font-size="21" font-weight="710" text-anchor="middle" class="amber">^</text>
+  <text x="219.67" y="150" font-size="21" font-weight="710" text-anchor="middle" class="amber">!</text>
+  <text x="311.33" y="150" font-size="21" font-weight="710" text-anchor="middle" class="amber">^</text>
+  <text x="403" y="150" font-size="21" font-weight="710" text-anchor="middle" class="amber">!</text>
+  <text x="16" y="194" font-size="16" font-weight="590" text-anchor="start" class="mint">乙 · 新对象</text>
+  <path d="M311.33 188 L403 188" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+  <circle cx="357.17" cy="188" r="10" class="mfill mint-ln" stroke-width="1.6"/>
+  <text x="357.17" y="193" font-size="14" font-weight="600" text-anchor="middle" class="mint">9</text>
+  <path d="M403 178 L403 198" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
+  <text x="16" y="238" font-size="16" font-weight="590" text-anchor="start" class="mint">乙 · 原对象</text>
+  <path d="M311.33 232 L403 232" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+  <circle cx="311.33" cy="232" r="10" class="mfill mint-ln" stroke-width="1.6"/>
+  <text x="311.33" y="237" font-size="14" font-weight="600" text-anchor="middle" class="mint">4</text>
+  <circle cx="357.17" cy="232" r="10" class="mfill mint-ln" stroke-width="1.6"/>
+  <text x="357.17" y="237" font-size="14" font-weight="600" text-anchor="middle" class="mint">9</text>
+  <path d="M403 222 L403 242" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
+  <path d="M18 285 L430 285" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
+  <text x="17" y="308" font-size="15" font-weight="500" text-anchor="start" class="muted">圆珠是值，| 是完成。工时行的 ^ 和 ! 是起止。</text>
+</svg>

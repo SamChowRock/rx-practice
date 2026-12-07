@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="245" viewBox="0 0 448 245" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">在哪一步还看得见 repeat？</title>
+  <desc id="desc">重复的 R 被筛去，合格的按钮与单次 R 映成 reload。KeyQ 也在筛选时跳过。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="243" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">在哪一步还看得见 repeat？</text>
+  <text x="145" y="67" fill="var(--dim)" font-size="16" font-weight="600" text-anchor="middle">按住 R</text>
+  <text x="226" y="67" fill="var(--dim)" font-size="16" font-weight="600" text-anchor="middle">点按钮</text>
+  <text x="308" y="67" fill="var(--dim)" font-size="16" font-weight="600" text-anchor="middle">按 Q</text>
+  <text x="389" y="67" fill="var(--dim)" font-size="16" font-weight="600" text-anchor="middle">按 R</text>
+  <rect x="15" y="79" width="418" height="40" rx="6" fill="var(--pale)" stroke="var(--pale)"/>
+  <text x="23" y="105" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">允许重读</text>
+  <text x="145" y="105" fill="var(--dim)" font-size="17" font-weight="580" text-anchor="middle">否</text>
+  <text x="226" y="105" fill="var(--green)" font-size="17" font-weight="580" text-anchor="middle">是</text>
+  <text x="308" y="105" fill="var(--dim)" font-size="17" font-weight="580" text-anchor="middle">否</text>
+  <text x="389" y="105" fill="var(--green)" font-size="17" font-weight="580" text-anchor="middle">是</text>
+  <text x="23" y="156" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">画面命令</text>
+  <text x="145" y="156" fill="var(--dim)" font-size="17" font-weight="580" text-anchor="middle">—</text>
+  <text x="226" y="156" fill="var(--blue)" font-size="17" font-weight="580" text-anchor="middle">reload</text>
+  <text x="308" y="156" fill="var(--dim)" font-size="17" font-weight="580" text-anchor="middle">—</text>
+  <text x="389" y="156" fill="var(--blue)" font-size="17" font-weight="580" text-anchor="middle">reload</text>
+  <path d="M 19 206 L 429 206" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="19" y="230" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">先判按键详情；两条命令到下游时形状相同。</text>
+</svg>

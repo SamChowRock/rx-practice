@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="263" viewBox="0 0 448 263" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">b 已经到了，什么时候才交出结果？</title>
+  <desc id="desc">输入依次交 a、b，在下一列完成。toArray 一直不交值，到完成时交一个数组 [a,b]。takeLast(1) 也等完成，那时只交 b。</desc>
+  <style>
+    svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
+    text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .paper { fill: var(--paper) } .ink { fill: var(--ink) } .muted { fill: var(--muted) }
+    .blue { fill: var(--blue) } .green { fill: var(--green) } .purple { fill: var(--purple) } .red { fill: var(--red) }
+    .bg-blue { fill: var(--pale-blue) } .bg-green { fill: var(--pale-green) } .bg-purple { fill: var(--pale-purple) } .bg-red { fill: var(--pale-red) }
+    .s-grid { stroke: var(--grid) } .s-ink { stroke: var(--ink) } .s-muted { stroke: var(--muted) }
+    .s-blue { stroke: var(--blue) } .s-green { stroke: var(--green) } .s-purple { stroke: var(--purple) } .s-red { stroke: var(--red) }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper: #192735; --ink: #edf4fa; --muted: #c0d1df; --grid: #4b6273; --blue: #accffa; --pale-blue: #243d56; --green: #92dfc2; --pale-green: #193e39; --purple: #d6c2f5; --pale-purple: #393246; --red: #ffbd9c; --pale-red: #4e332e; }
+    }
+  </style>
+  <rect x="1" y="1" width="446" height="261" rx="11" class="paper s-grid" stroke-width="1"/>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">b 已经到了，什么时候才交出结果？</text>
+  <path d="M152 53L152 203" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <path d="M231 53L231 203" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <path d="M349 53L349 203" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="17" y="87" text-anchor="start" class="ink" font-size="17" font-weight="620">输入</text>
+  <text x="17" y="139" text-anchor="start" class="ink" font-size="17" font-weight="620">toArray</text>
+  <text x="17" y="194" text-anchor="start" class="ink" font-size="17" font-weight="620">takeLast(1)</text>
+  <path d="M115 81L349 81" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="152" cy="81" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="152" y="87" text-anchor="middle" class="blue" font-size="17" font-weight="680">a</text>
+  <circle cx="231" cy="81" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="231" y="87" text-anchor="middle" class="blue" font-size="17" font-weight="680">b</text>
+  <path d="M349 71L349 91" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M115 133L397 133" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="312" y="115" width="74" height="35" rx="6" class="bg-green s-green" stroke-width="1.5"/>
+  <text x="349.0" y="138.5" text-anchor="middle" class="green" font-size="17.5" font-weight="630">[a, b]</text>
+  <path d="M393 123L393 143" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M115 188L370 188" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="349" cy="188" r="14" class="bg-purple s-purple" stroke-width="2"/>
+  <text x="349" y="194" text-anchor="middle" class="purple" font-size="17" font-weight="680">b</text>
+  <path d="M370 178L370 198" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 214L430 214" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="224" y="241" text-anchor="middle" class="muted" font-size="17" font-weight="570">输出珠在输入的完成列，随后也完成。</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="288" viewBox="0 0 448 288" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">第二次发送，会不会多写一条？</title>
+<desc id="desc">同一次写入已经从版本 7 到 8，回执丢了。服务端登记了编号时，同号重送返回版本 8；换编号再追加就到 9。</desc>
+<style>text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:#213a4b}.page{fill:#f6f9fb;stroke:#bfced7}.rule{stroke:#b7c9d2;fill:none}.muted{fill:#445e6c}.blue{fill:#235781}.green{fill:#096754}.violet{fill:#634786}.paperblue{fill:#dfedf9;stroke:#437396}.papergreen{fill:#dff2e9;stroke:#307965}.paperviolet{fill:#eee8f7;stroke:#755b93}.grey{fill:#eaf0f3;stroke:#aabcc8}.shade{fill:#eaf1f5}.axis{stroke:#667d89;fill:none}@media(prefers-color-scheme:dark){text{fill:#edf4fa}.page{fill:#192735;stroke:#465d6b}.rule{stroke:#425967}.muted{fill:#bfd0dc}.blue{fill:#afd4fb}.green{fill:#92dfc2}.violet{fill:#d9c6f8}.paperblue{fill:#233e55;stroke:#7fa8ce}.papergreen{fill:#1a3e39;stroke:#7dc6ae}.paperviolet{fill:#393346;stroke:#ab92c4}.grey,.shade{fill:#263b49}.grey{stroke:#5e7888}.axis{stroke:#a6bac5}}</style>
+<rect x="1" y="1" width="446" height="286" rx="12" class="page"/>
+<text x="18" y="34" font-size="23" font-weight="650" text-anchor="start">第二次发送，会不会多写一条？</text>
+<rect x="17" y="55" width="414" height="33" rx="5" class="shade"/>
+<text x="69.5" y="78" font-size="17" font-weight="650" text-anchor="middle" class="muted">发生的事</text>
+<text x="197.5" y="78" font-size="17" font-weight="650" text-anchor="middle" class="muted">重送沿用编号 k</text>
+<text x="352" y="78" font-size="17" font-weight="650" text-anchor="middle" class="muted">重送换成新编号</text>
+<text x="69.5" y="114" font-size="18" font-weight="510" text-anchor="middle" class="muted">首次写入</text>
+<text x="197.5" y="114" font-size="18" font-weight="600" text-anchor="middle" class="blue">版本 7 → 8</text>
+<text x="352" y="114" font-size="18" font-weight="600" text-anchor="middle" class="green">版本 7 → 8</text>
+<path d="M 19 128 L 429 128" class="rule" fill="none" stroke-width="1.3"/>
+<text x="69.5" y="154" font-size="18" font-weight="510" text-anchor="middle" class="muted">回执丢失</text>
+<text x="197.5" y="154" font-size="18" font-weight="600" text-anchor="middle" class="blue">显示未确认</text>
+<text x="352" y="154" font-size="18" font-weight="600" text-anchor="middle" class="green">显示未确认</text>
+<path d="M 19 168 L 429 168" class="rule" fill="none" stroke-width="1.3"/>
+<text x="69.5" y="194" font-size="18" font-weight="510" text-anchor="middle" class="muted">第二次发送</text>
+<text x="197.5" y="194" font-size="18" font-weight="600" text-anchor="middle" class="blue">查到 k 的回执</text>
+<text x="352" y="194" font-size="18" font-weight="600" text-anchor="middle" class="green">追加新记录</text>
+<path d="M 19 208 L 429 208" class="rule" fill="none" stroke-width="1.3"/>
+<text x="69.5" y="234" font-size="18" font-weight="510" text-anchor="middle" class="muted">最终版本</text>
+<text x="197.5" y="234" font-size="18" font-weight="600" text-anchor="middle" class="blue">8</text>
+<text x="352" y="234" font-size="18" font-weight="600" text-anchor="middle" class="green">9</text>
+<path d="M 19 248 L 429 248" class="rule" fill="none" stroke-width="1.3"/>
+<text x="20" y="278" font-size="17" font-weight="500" text-anchor="start" class="muted">两列各自从版本 7 开始。</text>
+</svg>

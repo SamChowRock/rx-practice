@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="374" viewBox="0 0 448 374" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">用户能复演的七个动作</title>
+  <desc id="desc">同一频道两个面板的操作与频道入站交错。图只记录用户可安排的动作和输入，不推断后台的连接。</desc>
+  <style>
+    text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
+    .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
+    .blue {fill:#235786} .mint {fill:#096755} .amber {fill:#90501b}
+    .bfill {fill:#e2edf9} .mfill {fill:#dff2e9} .afill {fill:#fbead5}
+    .grid {stroke:#b8c8d2} .blue-ln {stroke:#235786} .mint-ln {stroke:#096755} .amber-ln {stroke:#90501b}
+    @media (prefers-color-scheme: dark) {
+      .bg {fill:#192735} .ink {fill:#edf4fa} .muted {fill:#bed0db}
+      .blue {fill:#afd0f8} .mint {fill:#92dfc2} .amber {fill:#f8cc92}
+      .bfill {fill:#243d56} .mfill {fill:#183e35} .afill {fill:#4b3521}
+      .grid {stroke:#4c6373} .blue-ln {stroke:#afd0f8} .mint-ln {stroke:#92dfc2} .amber-ln {stroke:#f8cc92}
+    }
+  </style>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="blue"/></marker>
+    <marker id="arrow-mint" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="mint"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="372" rx="12" class="bg grid" stroke-width="1.2"/>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">用户能复演的七个动作</text>
+  <text x="20" y="63" font-size="16" font-weight="600" text-anchor="start" class="muted">顺序</text>
+  <text x="76" y="63" font-size="17" font-weight="600" text-anchor="start" class="blue">用户动作</text>
+  <text x="263" y="63" font-size="17" font-weight="600" text-anchor="start" class="mint">来源输入</text>
+  <path d="M18 117 L429 117" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="38" y="107" font-size="16" font-weight="550" text-anchor="middle" class="muted">1</text>
+  <circle cx="84" cy="102" r="5" class="blue"/>
+  <text x="99" y="107" font-size="18" font-weight="580" text-anchor="start" class="blue">开左屏</text>
+  <path d="M18 156 L429 156" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="38" y="146" font-size="16" font-weight="550" text-anchor="middle" class="muted">2</text>
+  <circle cx="269" cy="141" r="5" class="mint"/>
+  <text x="284" y="146" font-size="18" font-weight="580" text-anchor="start" class="mint">old</text>
+  <path d="M18 195 L429 195" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="38" y="185" font-size="16" font-weight="550" text-anchor="middle" class="muted">3</text>
+  <circle cx="84" cy="180" r="5" class="blue"/>
+  <text x="99" y="185" font-size="18" font-weight="580" text-anchor="start" class="blue">开右屏</text>
+  <path d="M18 234 L429 234" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="38" y="224" font-size="16" font-weight="550" text-anchor="middle" class="muted">4</text>
+  <circle cx="269" cy="219" r="5" class="mint"/>
+  <text x="284" y="224" font-size="18" font-weight="580" text-anchor="start" class="mint">new</text>
+  <path d="M18 273 L429 273" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="38" y="263" font-size="16" font-weight="550" text-anchor="middle" class="muted">5</text>
+  <circle cx="84" cy="258" r="5" class="blue"/>
+  <text x="99" y="263" font-size="18" font-weight="580" text-anchor="start" class="blue">关左屏</text>
+  <path d="M18 312 L429 312" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="38" y="302" font-size="16" font-weight="550" text-anchor="middle" class="muted">6</text>
+  <circle cx="269" cy="297" r="5" class="mint"/>
+  <text x="284" y="302" font-size="18" font-weight="580" text-anchor="start" class="mint">last</text>
+  <path d="M18 351 L429 351" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="38" y="341" font-size="16" font-weight="550" text-anchor="middle" class="muted">7</text>
+  <circle cx="84" cy="336" r="5" class="blue"/>
+  <text x="99" y="341" font-size="18" font-weight="580" text-anchor="start" class="blue">关右屏</text>
+</svg>

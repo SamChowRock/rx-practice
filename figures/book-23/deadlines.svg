@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="264" viewBox="0 0 448 264" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">同一份心跳，哪只表会重新计时？</title>
+  <desc id="desc">第 1、3、5 刻各有回信，原始回信的五刻期限相继移到 6、8、10。只有第 1 刻算进展，进度期限停在 6，并在第 6 刻到期。</desc>
+  <style>
+    svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
+    text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .paper { fill: var(--paper) } .ink { fill: var(--ink) } .muted { fill: var(--muted) }
+    .blue { fill: var(--blue) } .green { fill: var(--green) } .purple { fill: var(--purple) } .red { fill: var(--red) }
+    .bg-blue { fill: var(--pale-blue) } .bg-green { fill: var(--pale-green) } .bg-purple { fill: var(--pale-purple) } .bg-red { fill: var(--pale-red) }
+    .s-grid { stroke: var(--grid) } .s-ink { stroke: var(--ink) } .s-muted { stroke: var(--muted) }
+    .s-blue { stroke: var(--blue) } .s-green { stroke: var(--green) } .s-purple { stroke: var(--purple) } .s-red { stroke: var(--red) }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper: #192735; --ink: #edf4fa; --muted: #c0d1df; --grid: #4b6273; --blue: #accffa; --pale-blue: #243d56; --green: #92dfc2; --pale-green: #193e39; --purple: #d6c2f5; --pale-purple: #393246; --red: #ffbd9c; --pale-red: #4e332e; }
+    }
+  </style>
+  <rect x="1" y="1" width="446" height="262" rx="11" class="paper s-grid" stroke-width="1"/>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">同一份心跳，哪只表会重新计时？</text>
+  <text x="18" y="74" text-anchor="start" class="muted" font-size="17" font-weight="520">时刻</text>
+  <text x="124" y="74" text-anchor="middle" class="muted" font-size="17" font-weight="570">1</text>
+  <path d="M124 85L124 205" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="207" y="74" text-anchor="middle" class="muted" font-size="17" font-weight="570">3</text>
+  <path d="M207 85L207 205" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="290" y="74" text-anchor="middle" class="muted" font-size="17" font-weight="570">5</text>
+  <path d="M290 85L290 205" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="384" y="74" text-anchor="middle" class="muted" font-size="17" font-weight="570">6</text>
+  <path d="M384 85L384 205" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="18" y="111" text-anchor="start" class="ink" font-size="18" font-weight="620">回信</text>
+  <text x="18" y="145" text-anchor="start" class="muted" font-size="16" font-weight="520">期限</text>
+  <text x="18" y="191" text-anchor="start" class="ink" font-size="18" font-weight="620">进展</text>
+  <circle cx="124" cy="105" r="12" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="124" y="111" text-anchor="middle" class="blue" font-size="17" font-weight="680">1</text>
+  <text x="124" y="145" text-anchor="middle" class="blue" font-size="17" font-weight="570">到 6</text>
+  <text x="124" y="191" text-anchor="middle" class="green" font-size="17" font-weight="570">首次</text>
+  <circle cx="207" cy="105" r="12" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="207" y="111" text-anchor="middle" class="blue" font-size="17" font-weight="680">1</text>
+  <text x="207" y="145" text-anchor="middle" class="blue" font-size="17" font-weight="570">到 8</text>
+  <text x="207" y="191" text-anchor="middle" class="muted" font-size="17" font-weight="570">相同</text>
+  <circle cx="290" cy="105" r="12" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="290" y="111" text-anchor="middle" class="blue" font-size="17" font-weight="680">1</text>
+  <text x="290" y="145" text-anchor="middle" class="blue" font-size="17" font-weight="570">到 10</text>
+  <text x="290" y="191" text-anchor="middle" class="muted" font-size="17" font-weight="570">相同</text>
+  <path d="M384 174L384 198" fill="none" class="s-red" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="384" y="217" text-anchor="middle" class="red" font-size="16.5" font-weight="570">超时</text>
+  <path d="M18 227L430 227" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="224" y="252" text-anchor="middle" class="muted" font-size="17" font-weight="570">三封回信都只写了 1 行，进展期限仍在 6。</text>
+</svg>

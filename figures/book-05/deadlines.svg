@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="304" viewBox="0 0 448 304" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">每次编辑重算哪张预约？</title>
+  <desc id="desc">A 原定 150。B 在80替换 A，C 在190替换 B。静默满150后交出 C。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="302" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">每次编辑重算哪张预约？</text>
+  <text x="20" y="66" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">0 毫秒 · 输入 A</text>
+  <text x="24" y="96" fill="var(--blue)" font-size="18" font-weight="620" text-anchor="start">A 待查</text>
+  <path d="M 182 90 L 221 90" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 221 90 L 213.87 93.62" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 221 90 L 213.87 86.38" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="235" y="96" fill="var(--ink)" font-size="18" font-weight="600" text-anchor="start">约在 150</text>
+  <text x="20" y="134" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">80 毫秒 · 输入 B</text>
+  <text x="24" y="164" fill="var(--amber)" font-size="18" font-weight="620" text-anchor="start">撤掉 A，留 B</text>
+  <path d="M 182 158 L 221 158" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 221 158 L 213.87 161.62" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 221 158 L 213.87 154.38" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="235" y="164" fill="var(--ink)" font-size="18" font-weight="600" text-anchor="start">改约 230</text>
+  <text x="20" y="202" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">190 毫秒 · 输入 C</text>
+  <text x="24" y="232" fill="var(--green)" font-size="18" font-weight="620" text-anchor="start">撤掉 B，留 C</text>
+  <path d="M 182 226 L 221 226" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 221 226 L 213.87 229.62" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 221 226 L 213.87 222.38" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="235" y="232" fill="var(--ink)" font-size="18" font-weight="600" text-anchor="start">改约 340</text>
+  <path d="M 19 265 L 429 265" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="19" y="289" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">340 毫秒到达时还没有新词，于是交出 C。</text>
+</svg>

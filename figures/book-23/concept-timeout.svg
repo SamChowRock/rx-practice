@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="280" viewBox="0 0 448 280" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">首项到了，还会检查下一项吗？</title>
+  <desc id="desc">两路都在第 1 刻收到 a。只有 first:3 的一路继续到第 4 刻收到 b，并在第 5 刻完成。另一路还设 each:2，第 3 刻已超时报错并退出，b 到不了。</desc>
+  <style>
+    svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
+    text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .paper { fill: var(--paper) } .ink { fill: var(--ink) } .muted { fill: var(--muted) }
+    .blue { fill: var(--blue) } .green { fill: var(--green) } .purple { fill: var(--purple) } .red { fill: var(--red) }
+    .bg-blue { fill: var(--pale-blue) } .bg-green { fill: var(--pale-green) } .bg-purple { fill: var(--pale-purple) } .bg-red { fill: var(--pale-red) }
+    .s-grid { stroke: var(--grid) } .s-ink { stroke: var(--ink) } .s-muted { stroke: var(--muted) }
+    .s-blue { stroke: var(--blue) } .s-green { stroke: var(--green) } .s-purple { stroke: var(--purple) } .s-red { stroke: var(--red) }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper: #192735; --ink: #edf4fa; --muted: #c0d1df; --grid: #4b6273; --blue: #accffa; --pale-blue: #243d56; --green: #92dfc2; --pale-green: #193e39; --purple: #d6c2f5; --pale-purple: #393246; --red: #ffbd9c; --pale-red: #4e332e; }
+    }
+  </style>
+  <rect x="1" y="1" width="446" height="278" rx="11" class="paper s-grid" stroke-width="1"/>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">首项到了，还会检查下一项吗？</text>
+  <text x="128" y="72" text-anchor="middle" class="muted" font-size="16.5" font-weight="570">0</text>
+  <path d="M128 81L128 207" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="183" y="72" text-anchor="middle" class="muted" font-size="16.5" font-weight="570">1</text>
+  <path d="M183 81L183 207" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="238" y="72" text-anchor="middle" class="muted" font-size="16.5" font-weight="570">2</text>
+  <path d="M238 81L238 207" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="293" y="72" text-anchor="middle" class="muted" font-size="16.5" font-weight="570">3</text>
+  <path d="M293 81L293 207" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="348" y="72" text-anchor="middle" class="muted" font-size="16.5" font-weight="570">4</text>
+  <path d="M348 81L348 207" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="403" y="72" text-anchor="middle" class="muted" font-size="16.5" font-weight="570">5</text>
+  <path d="M403 81L403 207" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="16" y="110" text-anchor="start" class="ink" font-size="17" font-weight="620">输入</text>
+  <text x="16" y="156" text-anchor="start" class="ink" font-size="17" font-weight="620">只设 first</text>
+  <text x="16" y="200" text-anchor="start" class="ink" font-size="17" font-weight="620">再设 each</text>
+  <path d="M128 104L403 104" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="183" cy="104" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="183" y="110" text-anchor="middle" class="blue" font-size="17" font-weight="680">a</text>
+  <circle cx="348" cy="104" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="348" y="110" text-anchor="middle" class="blue" font-size="17" font-weight="680">b</text>
+  <path d="M403 94L403 114" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 150L403 150" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="183" cy="150" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="183" y="156" text-anchor="middle" class="blue" font-size="17" font-weight="680">a</text>
+  <circle cx="348" cy="150" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="348" y="156" text-anchor="middle" class="blue" font-size="17" font-weight="680">b</text>
+  <path d="M403 140L403 160" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 194L293 194" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="183" cy="194" r="14" class="bg-green s-green" stroke-width="2"/>
+  <text x="183" y="200" text-anchor="middle" class="green" font-size="17" font-weight="680">a</text>
+  <circle cx="293" cy="194" r="14" class="bg-red s-red" stroke-width="2"/>
+  <text x="293" y="200" text-anchor="middle" class="red" font-size="17" font-weight="680">×</text>
+  <path d="M18 220L430 220" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="244" text-anchor="start" class="muted" font-size="17" font-weight="520">first = 3。第 1 刻的 a 已满足首项期限。</text>
+  <text x="18" y="267" text-anchor="start" class="muted" font-size="17" font-weight="520">each = 2。等不到下一项，1 + 2 时报错。</text>
+</svg>

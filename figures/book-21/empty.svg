@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="264" viewBox="0 0 448 264" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">右栏给了零，还是没有交值？</title>
+  <desc id="desc">of([]) 有一次 next，右栏能把 0 填入报告。EMPTY 只发完成，右栏从未交值，整份比较无值完成。</desc>
+  <style>
+    svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
+    text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .paper { fill: var(--paper) } .ink { fill: var(--ink) } .muted { fill: var(--muted) }
+    .blue { fill: var(--blue) } .green { fill: var(--green) } .purple { fill: var(--purple) } .red { fill: var(--red) }
+    .bg-blue { fill: var(--pale-blue) } .bg-green { fill: var(--pale-green) } .bg-purple { fill: var(--pale-purple) } .bg-red { fill: var(--pale-red) }
+    .s-grid { stroke: var(--grid) } .s-ink { stroke: var(--ink) } .s-muted { stroke: var(--muted) }
+    .s-blue { stroke: var(--blue) } .s-green { stroke: var(--green) } .s-purple { stroke: var(--purple) } .s-red { stroke: var(--red) }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper: #192735; --ink: #edf4fa; --muted: #c0d1df; --grid: #4b6273; --blue: #accffa; --pale-blue: #243d56; --green: #92dfc2; --pale-green: #193e39; --purple: #d6c2f5; --pale-purple: #393246; --red: #ffbd9c; --pale-red: #4e332e; }
+    }
+  </style>
+  <rect x="1" y="1" width="446" height="262" rx="11" class="paper s-grid" stroke-width="1"/>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">右栏给了零，还是没有交值？</text>
+  <text x="19" y="72" text-anchor="start" class="green" font-size="20" font-weight="670">of([])</text>
+  <path d="M20 111L215 111" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="53" y="93" width="110" height="36" rx="6" class="bg-green s-green" stroke-width="1.5"/>
+  <text x="108.0" y="117.0" text-anchor="middle" class="green" font-size="17" font-weight="630">next([])</text>
+  <path d="M215 99L215 123" fill="none" class="s-green" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="215" y="142" text-anchor="middle" class="green" font-size="16" font-weight="570">完成</text>
+  <rect x="274" y="93" width="151" height="36" rx="6" class="bg-green s-green" stroke-width="1.5"/>
+  <text x="349.5" y="117.0" text-anchor="middle" class="green" font-size="18" font-weight="630">报告 2、0</text>
+  <text x="19" y="170" text-anchor="start" class="purple" font-size="20" font-weight="670">EMPTY</text>
+  <path d="M20 209L215 209" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="102" y="199" text-anchor="middle" class="muted" font-size="16" font-weight="570">无值</text>
+  <path d="M215 197L215 221" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="215" y="240" text-anchor="middle" class="purple" font-size="16" font-weight="570">完成</text>
+  <rect x="274" y="191" width="151" height="36" rx="6" class="bg-purple s-purple" stroke-width="1.5"/>
+  <text x="349.5" y="215.0" text-anchor="middle" class="purple" font-size="18" font-weight="630">只有完成</text>
+  <path d="M18 151L430 151" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

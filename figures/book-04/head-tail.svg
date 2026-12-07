@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="374" viewBox="0 0 448 374" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">掐头和去尾要等到哪一格？</title>
+  <desc id="desc">输入 A、B、C，按一项为界。取头立刻交 A 并完成；跳头交 B、C；去尾让 A、B 分别晚一项输出；取尾只在完成时交 C。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="372" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">掐头和去尾要等到哪一格？</text>
+  <text x="129" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">A</text>
+  <path d="M 129 78 L 129 297" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="221" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">B</text>
+  <path d="M 221 78 L 221 297" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="314" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">C</text>
+  <path d="M 314 78 L 314 297" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="407" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">完</text>
+  <path d="M 407 78 L 407 297" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="18" y="103" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">输入</text>
+  <path d="M 129 98 L 407 98" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="129" cy="98" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="129" y="103" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">A</text>
+  <circle cx="221" cy="98" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="221" y="103" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">B</text>
+  <circle cx="314" cy="98" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="314" y="103" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">C</text>
+  <path d="M 407 88 L 407 108" stroke="var(--blue)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="152" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">取头 1</text>
+  <path d="M 129 147 L 147 147" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="129" cy="147" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
+  <text x="129" y="152" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">A</text>
+  <path d="M 147 137 L 147 157" stroke="var(--green)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="201" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">跳头 1</text>
+  <path d="M 129 196 L 407 196" stroke="var(--purple)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="221" cy="196" r="14" stroke="var(--purple)" stroke-width="2" fill="var(--paper)"/>
+  <text x="221" y="201" fill="var(--purple)" font-size="16" font-weight="650" text-anchor="middle">B</text>
+  <circle cx="314" cy="196" r="14" stroke="var(--purple)" stroke-width="2" fill="var(--paper)"/>
+  <text x="314" y="201" fill="var(--purple)" font-size="16" font-weight="650" text-anchor="middle">C</text>
+  <path d="M 407 186 L 407 206" stroke="var(--purple)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="250" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">去尾 1</text>
+  <path d="M 129 245 L 407 245" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="221" cy="245" r="14" stroke="var(--amber)" stroke-width="2" fill="var(--paper)"/>
+  <text x="221" y="250" fill="var(--amber)" font-size="16" font-weight="650" text-anchor="middle">A</text>
+  <circle cx="314" cy="245" r="14" stroke="var(--amber)" stroke-width="2" fill="var(--paper)"/>
+  <text x="314" y="250" fill="var(--amber)" font-size="16" font-weight="650" text-anchor="middle">B</text>
+  <path d="M 407 235 L 407 255" stroke="var(--amber)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="299" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">取尾 1</text>
+  <path d="M 129 294 L 425 294" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="407" cy="294" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
+  <text x="407" y="299" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">C</text>
+  <path d="M 425 284 L 425 304" stroke="var(--green)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 19 337 L 429 337" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="19" y="361" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">观察 B 到来的列，去尾一项这时才能放出前一项 A。</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="263" viewBox="0 0 448 263" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">丁已入盘，两种结束怎么走？</title>
+  <desc id="desc">两班都在丙到时交满盘。A 收班时交尾盘丁并完成；B 撤场时下游只完成，收集器被主动退订，未交丁。</desc>
+  <style>
+    text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
+    .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
+    .blue {fill:#235786} .mint {fill:#096755} .amber {fill:#90501b}
+    .bfill {fill:#e2edf9} .mfill {fill:#dff2e9} .afill {fill:#fbead5}
+    .grid {stroke:#b8c8d2} .blue-ln {stroke:#235786} .mint-ln {stroke:#096755} .amber-ln {stroke:#90501b}
+    @media (prefers-color-scheme: dark) {
+      .bg {fill:#192735} .ink {fill:#edf4fa} .muted {fill:#bed0db}
+      .blue {fill:#afd0f8} .mint {fill:#92dfc2} .amber {fill:#f8cc92}
+      .bfill {fill:#243d56} .mfill {fill:#183e35} .afill {fill:#4b3521}
+      .grid {stroke:#4c6373} .blue-ln {stroke:#afd0f8} .mint-ln {stroke:#92dfc2} .amber-ln {stroke:#f8cc92}
+    }
+  </style>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="blue"/></marker>
+    <marker id="arrow-mint" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="mint"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="261" rx="12" class="bg grid" stroke-width="1.2"/>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">丁已入盘，两种结束怎么走？</text>
+  <text x="137" y="65" font-size="16" font-weight="600" text-anchor="middle" class="muted">甲</text>
+  <path d="M137 74 L137 207" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="196" y="65" font-size="16" font-weight="600" text-anchor="middle" class="muted">乙</text>
+  <path d="M196 74 L196 207" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="255" y="65" font-size="16" font-weight="600" text-anchor="middle" class="muted">丙</text>
+  <path d="M255 74 L255 207" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="314" y="65" font-size="16" font-weight="600" text-anchor="middle" class="muted">丁</text>
+  <path d="M314 74 L314 207" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="388" y="65" font-size="16" font-weight="600" text-anchor="middle" class="muted">收尾</text>
+  <path d="M388 74 L388 207" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="17" y="65" font-size="16" font-weight="600" text-anchor="start" class="muted">输入顺序</text>
+  <text x="17" y="110" font-size="17" font-weight="570" text-anchor="start" class="blue">A 班出盘</text>
+  <path d="M137 105 L404 105" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="1.3"/>
+  <circle cx="255" cy="105" r="12" class="bfill blue-ln" stroke-width="1.5"/>
+  <text x="255" y="110.1" font-size="15" font-weight="620" text-anchor="middle" class="blue">满</text>
+  <text x="17" y="159" font-size="17" font-weight="570" text-anchor="start" class="mint">B 班出盘</text>
+  <path d="M137 154 L388 154" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.3"/>
+  <circle cx="255" cy="154" r="12" class="mfill mint-ln" stroke-width="1.5"/>
+  <text x="255" y="159.1" font-size="15" font-weight="620" text-anchor="middle" class="mint">满</text>
+  <circle cx="388" cy="105" r="12" class="bfill blue-ln" stroke-width="1.5"/>
+  <text x="388" y="110.1" font-size="15" font-weight="620" text-anchor="middle" class="blue">丁</text>
+  <path d="M404 95 L404 115" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="2.6"/>
+  <path d="M388 144 L388 164" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.6"/>
+  <text x="17" y="203" font-size="16" font-weight="570" text-anchor="start" class="amber">B 的收集器</text>
+  <path d="M137 198 L380 198" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="2.5"/>
+  <text x="388" y="204" font-size="18" font-weight="760" text-anchor="middle" class="amber">!</text>
+  <path d="M18 215 L430 215" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
+  <text x="17" y="244" font-size="16" font-weight="480" text-anchor="start" class="muted">满 = [甲, 乙, 丙]     丁 = [丁]</text>
+</svg>

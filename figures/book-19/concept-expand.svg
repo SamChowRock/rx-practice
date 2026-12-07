@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="293" viewBox="0 0 448 293" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">输入只给 1，输出从哪里得到 2 和 3？</title>
+  <desc id="desc">输入只交 1。投影从 1 交来 2，再从 2 交来 3。输出保留 1、2、3。到 3 返回 EMPTY，直到原始输入也完成，输出才完成。</desc>
+  <style>
+    svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
+    text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .paper { fill: var(--paper) } .ink { fill: var(--ink) } .muted { fill: var(--muted) }
+    .blue { fill: var(--blue) } .green { fill: var(--green) } .purple { fill: var(--purple) } .red { fill: var(--red) }
+    .bg-blue { fill: var(--pale-blue) } .bg-green { fill: var(--pale-green) } .bg-purple { fill: var(--pale-purple) } .bg-red { fill: var(--pale-red) }
+    .s-grid { stroke: var(--grid) } .s-ink { stroke: var(--ink) } .s-muted { stroke: var(--muted) }
+    .s-blue { stroke: var(--blue) } .s-green { stroke: var(--green) } .s-purple { stroke: var(--purple) } .s-red { stroke: var(--red) }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper: #192735; --ink: #edf4fa; --muted: #c0d1df; --grid: #4b6273; --blue: #accffa; --pale-blue: #243d56; --green: #92dfc2; --pale-green: #193e39; --purple: #d6c2f5; --pale-purple: #393246; --red: #ffbd9c; --pale-red: #4e332e; }
+    }
+  </style>
+  <rect x="1" y="1" width="446" height="291" rx="11" class="paper s-grid" stroke-width="1"/>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">输入只给 1，输出从哪里得到 2 和 3？</text>
+  <rect x="105" y="53" width="225" height="177" rx="8" class="bg-blue s-grid" stroke-width="1"/>
+  <text x="218" y="76" text-anchor="middle" class="blue" font-size="17" font-weight="570">同一次 next(1) 内</text>
+  <text x="384" y="76" text-anchor="middle" class="muted" font-size="17" font-weight="570">后来</text>
+  <path d="M143 84L143 214" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <path d="M223 84L223 214" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <path d="M292 84L292 214" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <path d="M383 84L383 214" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="16" y="114" text-anchor="start" class="ink" font-size="17" font-weight="620">原始输入</text>
+  <text x="16" y="163" text-anchor="start" class="ink" font-size="17" font-weight="620">后继来源</text>
+  <text x="16" y="210" text-anchor="start" class="ink" font-size="17" font-weight="620">输出</text>
+  <path d="M103 108L383 108" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="143" cy="108" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="143" y="114" text-anchor="middle" class="blue" font-size="17" font-weight="680">1</text>
+  <path d="M383 98L383 118" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="223" cy="157" r="14" class="bg-purple s-purple" stroke-width="2"/>
+  <text x="223" y="163" text-anchor="middle" class="purple" font-size="17" font-weight="680">2</text>
+  <circle cx="292" cy="157" r="14" class="bg-purple s-purple" stroke-width="2"/>
+  <text x="292" y="163" text-anchor="middle" class="purple" font-size="17" font-weight="680">3</text>
+  <path d="M103 204L383 204" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="143" cy="204" r="14" class="bg-green s-green" stroke-width="2"/>
+  <text x="143" y="210" text-anchor="middle" class="green" font-size="17" font-weight="680">1</text>
+  <circle cx="223" cy="204" r="14" class="bg-green s-green" stroke-width="2"/>
+  <text x="223" y="210" text-anchor="middle" class="green" font-size="17" font-weight="680">2</text>
+  <circle cx="292" cy="204" r="14" class="bg-green s-green" stroke-width="2"/>
+  <text x="292" y="210" text-anchor="middle" class="green" font-size="17" font-weight="680">3</text>
+  <path d="M383 194L383 214" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 239L430 239" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="263" text-anchor="start" class="muted" font-size="17" font-weight="520">读到 3 后该分支返回 EMPTY。</text>
+  <text x="18" y="284" text-anchor="start" class="muted" font-size="17" font-weight="520">原始输入后来完成，输出也在那一列完成。</text>
+</svg>

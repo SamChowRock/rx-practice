@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="311" viewBox="0 0 448 311" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">历史与现场之间的一行去哪儿？</title>
+<desc id="desc">假想历史最后一行是 41。42 在打开现场连接之前已经产生。向服务器传 after=41，仍保留的 42 能被补发。</desc>
+<style>text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:#213a4b}.page{fill:#f6f9fb;stroke:#bfced7}.rule{stroke:#b7c9d2;fill:none}.muted{fill:#445e6c}.blue{fill:#235781}.green{fill:#096754}.violet{fill:#634786}.paperblue{fill:#dfedf9;stroke:#437396}.papergreen{fill:#dff2e9;stroke:#307965}.paperviolet{fill:#eee8f7;stroke:#755b93}.grey{fill:#eaf0f3;stroke:#aabcc8}.shade{fill:#eaf1f5}.axis{stroke:#667d89;fill:none}@media(prefers-color-scheme:dark){text{fill:#edf4fa}.page{fill:#192735;stroke:#465d6b}.rule{stroke:#425967}.muted{fill:#bfd0dc}.blue{fill:#afd4fb}.green{fill:#92dfc2}.violet{fill:#d9c6f8}.paperblue{fill:#233e55;stroke:#7fa8ce}.papergreen{fill:#1a3e39;stroke:#7dc6ae}.paperviolet{fill:#393346;stroke:#ab92c4}.grey,.shade{fill:#263b49}.grey{stroke:#5e7888}.axis{stroke:#a6bac5}}</style>
+<rect x="1" y="1" width="446" height="309" rx="12" class="page"/>
+<text x="18" y="34" font-size="23" font-weight="650" text-anchor="start">历史与现场之间的一行去哪儿？</text>
+<rect x="19" y="53" width="410" height="39" rx="7" class="paperblue"/>
+<text x="31" y="78" font-size="18" font-weight="650" text-anchor="start" class="blue">历史快照</text>
+<text x="134" y="78" font-size="17" font-weight="500" text-anchor="start">B 的最后一行是 41</text>
+<path d="M 80 92 L 80 103" class="axis" fill="none" stroke-width="1.7"/>
+<path d="M75 100 l5 5 5 -5" class="axis" fill="none" stroke-width="1.7"/>
+<rect x="19" y="110" width="410" height="39" rx="7" class="papergreen"/>
+<text x="31" y="135" font-size="18" font-weight="650" text-anchor="start" class="green">服务器追加</text>
+<text x="134" y="135" font-size="17" font-weight="500" text-anchor="start">产生 42，写入保留记录</text>
+<path d="M 80 149 L 80 160" class="axis" fill="none" stroke-width="1.7"/>
+<path d="M75 157 l5 5 5 -5" class="axis" fill="none" stroke-width="1.7"/>
+<rect x="19" y="167" width="410" height="39" rx="7" class="paperviolet"/>
+<text x="31" y="192" font-size="18" font-weight="650" text-anchor="start" class="violet">客户端接入</text>
+<text x="134" y="192" font-size="17" font-weight="500" text-anchor="start">/live?task=B&amp;after=41</text>
+<path d="M 80 206 L 80 217" class="axis" fill="none" stroke-width="1.7"/>
+<path d="M75 214 l5 5 5 -5" class="axis" fill="none" stroke-width="1.7"/>
+<rect x="19" y="224" width="410" height="39" rx="7" class="paperblue"/>
+<text x="31" y="249" font-size="18" font-weight="650" text-anchor="start" class="blue">服务器补发</text>
+<text x="134" y="249" font-size="17" font-weight="500" text-anchor="start">先补现存的 42，再推现场新行</text>
+<text x="20" y="294" font-size="17" font-weight="500" text-anchor="start" class="muted">这里的 41、42 是接续示意，实测用你的行号。</text>
+</svg>

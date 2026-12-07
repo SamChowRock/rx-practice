@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="227" viewBox="0 0 448 227" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">称第 4 件时，哪件刚好被挤出去？</title>
+  <desc id="desc">包裹重 7、2、8、1、1。先只勾输入，在每列下用最近三件决定显示多少。第四件到时最早的 7 离开。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="225" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">称第 4 件时，哪件刚好被挤出去？</text>
+  <text x="129" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">开窗</text>
+  <path d="M 129 78 L 129 150" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="184" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">第 1 件</text>
+  <path d="M 184 78 L 184 150" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="240" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">第 2 件</text>
+  <path d="M 240 78 L 240 150" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="295" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">第 3 件</text>
+  <path d="M 295 78 L 295 150" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="351" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">第 4 件</text>
+  <path d="M 351 78 L 351 150" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="407" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">第 5 件</text>
+  <path d="M 407 78 L 407 150" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="18" y="103" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">新包裹</text>
+  <path d="M 111 98 L 430 98" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="184" cy="98" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="184" y="103" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">7</text>
+  <circle cx="240" cy="98" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="240" y="103" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">2</text>
+  <circle cx="295" cy="98" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="295" y="103" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">8</text>
+  <circle cx="351" cy="98" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="351" y="103" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">1</text>
+  <circle cx="407" cy="98" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="407" y="103" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">1</text>
+  <text x="18" y="152" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">移出窗口</text>
+  <path d="M 111 147 L 430 147" stroke="var(--purple)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="351" cy="147" r="14" stroke="var(--purple)" stroke-width="2" fill="var(--paper)"/>
+  <text x="351" y="152" fill="var(--purple)" font-size="16" font-weight="650" text-anchor="middle">7</text>
+  <circle cx="407" cy="147" r="14" stroke="var(--purple)" stroke-width="2" fill="var(--paper)"/>
+  <text x="407" y="152" fill="var(--purple)" font-size="16" font-weight="650" text-anchor="middle">2</text>
+  <path d="M 19 190 L 429 190" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="19" y="214" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">单位为公斤。初次装满三格以后才开始移出。</text>
+</svg>

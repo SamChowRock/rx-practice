@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="348" viewBox="0 0 448 348" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">忙时来的那一项会留下来吗？</title>
+  <desc id="desc">A 开始。忙时到的 B 被略过。A 交 a 并完成后，外层再给 C 才开启新的内层，输出 a、c。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="346" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">忙时来的那一项会留下来吗？</text>
+  <text x="129" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">A</text>
+  <path d="M 129 78 L 129 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="184" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">B</text>
+  <path d="M 184 78 L 184 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="240" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">A 完</text>
+  <path d="M 240 78 L 240 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="295" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">C</text>
+  <path d="M 295 78 L 295 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="351" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">外层完</text>
+  <path d="M 351 78 L 351 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="407" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">C 完</text>
+  <path d="M 407 78 L 407 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="18" y="103" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">外层</text>
+  <path d="M 129 98 L 351 98" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="129" cy="98" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="129" y="103" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">A</text>
+  <circle cx="184" cy="98" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="184" y="103" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">B</text>
+  <circle cx="295" cy="98" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="295" y="103" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">C</text>
+  <path d="M 351 88 L 351 108" stroke="var(--blue)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="152" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">读 A</text>
+  <path d="M 129 147 L 258 147" stroke="var(--purple)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 129 137 L 129 157" stroke="var(--purple)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 129 137 L 136 137" stroke="var(--purple)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 129 157 L 136 157" stroke="var(--purple)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="240" cy="147" r="14" stroke="var(--purple)" stroke-width="2" fill="var(--paper)"/>
+  <text x="240" y="152" fill="var(--purple)" font-size="16" font-weight="650" text-anchor="middle">a</text>
+  <path d="M 258 137 L 258 157" stroke="var(--purple)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="201" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">读 C</text>
+  <path d="M 295 196 L 425 196" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 295 186 L 295 206" stroke="var(--amber)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 295 186 L 302 186" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 295 206 L 302 206" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="407" cy="196" r="14" stroke="var(--amber)" stroke-width="2" fill="var(--paper)"/>
+  <text x="407" y="201" fill="var(--amber)" font-size="16" font-weight="650" text-anchor="middle">c</text>
+  <path d="M 425 186 L 425 206" stroke="var(--amber)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="250" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">结果</text>
+  <path d="M 129 245 L 425 245" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="240" cy="245" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
+  <text x="240" y="250" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">a</text>
+  <circle cx="407" cy="245" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
+  <text x="407" y="250" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">c</text>
+  <path d="M 425 235 L 425 255" stroke="var(--green)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 19 288 L 429 288" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="19" y="312" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">B 没有自己的订阅线。A 完成以后要等真正的新输入才</text>
+  <text x="19" y="335" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">会再次开工。</text>
+</svg>

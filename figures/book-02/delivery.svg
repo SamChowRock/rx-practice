@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="350" viewBox="0 0 448 350" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">接收方拿到几颗珠子？</title>
+  <desc id="desc">历史有 A、B，from 的线上有两颗珠子，of 的线上只有一颗装着整个数组的珠子。空数组对照中，from 直接完成，of 仍交付一个空数组。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="348" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">接收方拿到几颗珠子？</text>
+  <text x="20" y="63" fill="var(--dim)" font-size="17" font-weight="480" text-anchor="start">输入为 [&#x27;A&#x27;, &#x27;B&#x27;]</text>
+  <text x="22" y="106" fill="var(--ink)" font-size="17" font-weight="600" text-anchor="start">from 逐项</text>
+  <path d="M 126 100 L 374 100" stroke="var(--dim)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 374 89 L 374 111" stroke="var(--purple)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="22" y="163" fill="var(--ink)" font-size="17" font-weight="600" text-anchor="start">of 整批</text>
+  <path d="M 126 157 L 374 157" stroke="var(--dim)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 374 146 L 374 168" stroke="var(--purple)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="22" y="243" fill="var(--ink)" font-size="17" font-weight="600" text-anchor="start">from([])</text>
+  <path d="M 126 237 L 374 237" stroke="var(--dim)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 374 226 L 374 248" stroke="var(--purple)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="22" y="288" fill="var(--ink)" font-size="17" font-weight="600" text-anchor="start">of([])</text>
+  <path d="M 126 282 L 374 282" stroke="var(--dim)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 374 271 L 374 293" stroke="var(--purple)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="183" cy="100" r="17" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="183" y="105" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">A</text>
+  <circle cx="287" cy="100" r="17" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="287" y="105" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">B</text>
+  <circle cx="216" cy="157" r="26" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
+  <text x="216" y="162" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">[A,B]</text>
+  <path d="M 20 193 L 428 193" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="20" y="216" fill="var(--dim)" font-size="17" font-weight="480" text-anchor="start">把输入换成空数组</text>
+  <circle cx="216" cy="282" r="18" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
+  <text x="216" y="287" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">[]</text>
+  <path d="M 19 314 L 429 314" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="19" y="338" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">每一行都是一次独立的订阅，竖线表示读完。</text>
+</svg>

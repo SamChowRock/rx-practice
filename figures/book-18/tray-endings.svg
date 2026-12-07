@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="251" viewBox="0 0 448 251" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">同样四件，三种收尾</title>
+  <desc id="desc">先送甲乙丙丁。A 自然收班；B 撤场再收班；C 只关闭撤场通道，再收班。图保留动作顺序而不填写交盘结果。</desc>
+  <style>
+    text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
+    .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
+    .blue {fill:#235786} .mint {fill:#096755} .amber {fill:#90501b}
+    .bfill {fill:#e2edf9} .mfill {fill:#dff2e9} .afill {fill:#fbead5}
+    .grid {stroke:#b8c8d2} .blue-ln {stroke:#235786} .mint-ln {stroke:#096755} .amber-ln {stroke:#90501b}
+    @media (prefers-color-scheme: dark) {
+      .bg {fill:#192735} .ink {fill:#edf4fa} .muted {fill:#bed0db}
+      .blue {fill:#afd0f8} .mint {fill:#92dfc2} .amber {fill:#f8cc92}
+      .bfill {fill:#243d56} .mfill {fill:#183e35} .afill {fill:#4b3521}
+      .grid {stroke:#4c6373} .blue-ln {stroke:#afd0f8} .mint-ln {stroke:#92dfc2} .amber-ln {stroke:#f8cc92}
+    }
+  </style>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="blue"/></marker>
+    <marker id="arrow-mint" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="mint"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="249" rx="12" class="bg grid" stroke-width="1.2"/>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">同样四件，三种收尾</text>
+  <text x="18" y="64" font-size="17" font-weight="570" text-anchor="start" class="muted">三班共同输入</text>
+  <rect x="168" y="43" width="47" height="33" rx="6" class="bfill blue-ln" stroke-width="1.2"/>
+  <text x="191.5" y="65.28" font-size="17" font-weight="580" text-anchor="middle" class="blue">甲</text>
+  <rect x="229" y="43" width="47" height="33" rx="6" class="bfill blue-ln" stroke-width="1.2"/>
+  <text x="252.5" y="65.28" font-size="17" font-weight="580" text-anchor="middle" class="blue">乙</text>
+  <rect x="290" y="43" width="47" height="33" rx="6" class="bfill blue-ln" stroke-width="1.2"/>
+  <text x="313.5" y="65.28" font-size="17" font-weight="580" text-anchor="middle" class="blue">丙</text>
+  <rect x="351" y="43" width="47" height="33" rx="6" class="bfill blue-ln" stroke-width="1.2"/>
+  <text x="374.5" y="65.28" font-size="17" font-weight="580" text-anchor="middle" class="blue">丁</text>
+  <path d="M18 89 L430 89" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
+  <text x="20" y="121" font-size="17" font-weight="600" text-anchor="start" class="blue">A 班</text>
+  <text x="91" y="121" font-size="17" font-weight="550" text-anchor="start" class="ink">工人收班</text>
+  <text x="20" y="173" font-size="17" font-weight="600" text-anchor="start" class="blue">B 班</text>
+  <text x="91" y="173" font-size="17" font-weight="550" text-anchor="start" class="ink">管理员发撤场通知</text>
+  <path d="M259 167 L290 167" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.8" marker-end="url(#arrow-mint)"/>
+  <text x="307" y="173" font-size="17" font-weight="560" text-anchor="start" class="mint">工人收班</text>
+  <text x="20" y="225" font-size="17" font-weight="600" text-anchor="start" class="blue">C 班</text>
+  <text x="91" y="225" font-size="17" font-weight="550" text-anchor="start" class="ink">只关闭按钮通道</text>
+  <path d="M259 219 L290 219" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.8" marker-end="url(#arrow-mint)"/>
+  <text x="307" y="225" font-size="17" font-weight="560" text-anchor="start" class="mint">工人收班</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="325" viewBox="0 0 448 325" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">谁的回执腾出了 C 的工位？</title>
+  <desc id="desc">两工位先开 A、B；C 到时等待。B 交件立刻开 C，交件依次 B、C、A。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="323" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">谁的回执腾出了 C 的工位？</text>
+  <text x="129" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">选 A</text>
+  <path d="M 129 78 L 129 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="184" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">选 B</text>
+  <path d="M 184 78 L 184 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="240" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">选 C</text>
+  <path d="M 240 78 L 240 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="295" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">回 B</text>
+  <path d="M 295 78 L 295 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="351" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">回 C</text>
+  <path d="M 351 78 L 351 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="407" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">回 A</text>
+  <path d="M 407 78 L 407 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="18" y="103" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">A 在读</text>
+  <path d="M 129 98 L 425 98" stroke="var(--purple)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 129 88 L 129 108" stroke="var(--purple)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 129 88 L 136 88" stroke="var(--purple)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 129 108 L 136 108" stroke="var(--purple)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="407" cy="98" r="14" stroke="var(--purple)" stroke-width="2" fill="var(--paper)"/>
+  <text x="407" y="103" fill="var(--purple)" font-size="16" font-weight="650" text-anchor="middle">A</text>
+  <path d="M 425 88 L 425 108" stroke="var(--purple)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="152" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">B 在读</text>
+  <path d="M 184 147 L 313 147" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 184 137 L 184 157" stroke="var(--blue)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 184 137 L 191 137" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 184 157 L 191 157" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="295" cy="147" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="295" y="152" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">B</text>
+  <path d="M 313 137 L 313 157" stroke="var(--blue)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="201" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">C 在读</text>
+  <path d="M 295 196 L 369 196" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 295 186 L 295 206" stroke="var(--green)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 295 186 L 302 186" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 295 206 L 302 206" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="351" cy="196" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
+  <text x="351" y="201" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">C</text>
+  <path d="M 369 186 L 369 206" stroke="var(--green)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="250" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">交件</text>
+  <path d="M 111 245 L 430 245" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="295" cy="245" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
+  <text x="295" y="250" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">B</text>
+  <circle cx="351" cy="245" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
+  <text x="351" y="250" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">C</text>
+  <circle cx="407" cy="245" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
+  <text x="407" y="250" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">A</text>
+  <path d="M 19 288 L 429 288" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="19" y="312" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">竖看「选 C」，当时 A、B 正占满两条读取。</text>
+</svg>

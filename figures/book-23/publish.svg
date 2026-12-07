@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="279" viewBox="0 0 448 279" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">写到两行，首个 ready 到了吗？</title>
+  <desc id="desc">第 1 刻和第 5 刻写入都有进展。只接受 ready 的分支在第 6 刻之前仍没有首项，先报超时，第 7 刻的发布来不及。</desc>
+  <style>
+    svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
+    text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .paper { fill: var(--paper) } .ink { fill: var(--ink) } .muted { fill: var(--muted) }
+    .blue { fill: var(--blue) } .green { fill: var(--green) } .purple { fill: var(--purple) } .red { fill: var(--red) }
+    .bg-blue { fill: var(--pale-blue) } .bg-green { fill: var(--pale-green) } .bg-purple { fill: var(--pale-purple) } .bg-red { fill: var(--pale-red) }
+    .s-grid { stroke: var(--grid) } .s-ink { stroke: var(--ink) } .s-muted { stroke: var(--muted) }
+    .s-blue { stroke: var(--blue) } .s-green { stroke: var(--green) } .s-purple { stroke: var(--purple) } .s-red { stroke: var(--red) }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper: #192735; --ink: #edf4fa; --muted: #c0d1df; --grid: #4b6273; --blue: #accffa; --pale-blue: #243d56; --green: #92dfc2; --pale-green: #193e39; --purple: #d6c2f5; --pale-purple: #393246; --red: #ffbd9c; --pale-red: #4e332e; }
+    }
+  </style>
+  <rect x="1" y="1" width="446" height="277" rx="11" class="paper s-grid" stroke-width="1"/>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">写到两行，首个 ready 到了吗？</text>
+  <text x="18" y="75" text-anchor="start" class="muted" font-size="17" font-weight="520">时刻</text>
+  <text x="100" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">0</text>
+  <path d="M100 85L100 209" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="147" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">1</text>
+  <path d="M147 85L147 209" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="283" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">5</text>
+  <path d="M283 85L283 209" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="340" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">6</text>
+  <path d="M340 85L340 209" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="401" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">7</text>
+  <path d="M401 85L401 209" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="18" y="119" text-anchor="start" class="ink" font-size="18" font-weight="600">状态</text>
+  <path d="M98 113L408 113" fill="none" class="s-muted" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="122" y="96" width="50" height="33" rx="6" class="bg-blue s-blue" stroke-width="1.5"/>
+  <text x="147.0" y="118.5" text-anchor="middle" class="blue" font-size="15.8" font-weight="630">写 1</text>
+  <rect x="258" y="96" width="50" height="33" rx="6" class="bg-blue s-blue" stroke-width="1.5"/>
+  <text x="283.0" y="118.5" text-anchor="middle" class="blue" font-size="15.8" font-weight="630">写 2</text>
+  <rect x="376" y="96" width="50" height="33" rx="6" class="bg-green s-green" stroke-width="1.5"/>
+  <text x="401.0" y="118.5" text-anchor="middle" class="green" font-size="15.8" font-weight="630">发布</text>
+  <text x="18" y="182" text-anchor="start" class="ink" font-size="17" font-weight="600">等发布</text>
+  <rect x="100" y="168.0" width="240" height="16" rx="4" class="bg-purple s-purple" stroke-width="1.8"/>
+  <path d="M340 163L340 189" fill="none" class="s-red" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="340" y="208" text-anchor="middle" class="red" font-size="17" font-weight="570">超时</text>
+  <path d="M18 223L430 223" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="224" y="251" text-anchor="middle" class="muted" font-size="17" font-weight="570">从 0 计时，写完第 2 行仍没有首个 ready。</text>
+</svg>

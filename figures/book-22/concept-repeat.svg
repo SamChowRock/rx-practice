@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="291" viewBox="0 0 448 291" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">输入完成后，哪一个信号让它再开？</title>
+  <desc id="desc">第一轮输入 x 后完成，结果只转发 x 并进入等待。ring 发值后再订阅输入，第二次交 x 并完成，结果此刻才完成。等待铃的订阅到响铃处结束。</desc>
+  <style>
+    svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
+    text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .paper { fill: var(--paper) } .ink { fill: var(--ink) } .muted { fill: var(--muted) }
+    .blue { fill: var(--blue) } .green { fill: var(--green) } .purple { fill: var(--purple) } .red { fill: var(--red) }
+    .bg-blue { fill: var(--pale-blue) } .bg-green { fill: var(--pale-green) } .bg-purple { fill: var(--pale-purple) } .bg-red { fill: var(--pale-red) }
+    .s-grid { stroke: var(--grid) } .s-ink { stroke: var(--ink) } .s-muted { stroke: var(--muted) }
+    .s-blue { stroke: var(--blue) } .s-green { stroke: var(--green) } .s-purple { stroke: var(--purple) } .s-red { stroke: var(--red) }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper: #192735; --ink: #edf4fa; --muted: #c0d1df; --grid: #4b6273; --blue: #accffa; --pale-blue: #243d56; --green: #92dfc2; --pale-green: #193e39; --purple: #d6c2f5; --pale-purple: #393246; --red: #ffbd9c; --pale-red: #4e332e; }
+    }
+  </style>
+  <rect x="1" y="1" width="446" height="289" rx="11" class="paper s-grid" stroke-width="1"/>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">输入完成后，哪一个信号让它再开？</text>
+  <rect x="249" y="53" width="168" height="163" rx="8" class="bg-purple s-grid" stroke-width="1"/>
+  <text x="332" y="76" text-anchor="middle" class="purple" font-size="17" font-weight="570">同一次响铃内</text>
+  <path d="M146 84L146 209" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <path d="M283 84L283 209" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <path d="M350 84L350 209" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="17" y="113" text-anchor="start" class="ink" font-size="17" font-weight="620">每轮输入</text>
+  <text x="17" y="156" text-anchor="start" class="ink" font-size="17" font-weight="620">铃</text>
+  <text x="17" y="199" text-anchor="start" class="ink" font-size="17" font-weight="620">结果</text>
+  <path d="M123 107L166 107" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="146" cy="107" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="146" y="113" text-anchor="middle" class="blue" font-size="17" font-weight="680">x</text>
+  <path d="M166 97L166 117" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M327 107L370 107" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="350" cy="107" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="350" y="113" text-anchor="middle" class="blue" font-size="17" font-weight="680">x</text>
+  <path d="M370 97L370 117" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M169 150L283 150" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="283" cy="150" r="13" class="bg-purple s-purple" stroke-width="2"/>
+  <text x="283" y="156" text-anchor="middle" class="purple" font-size="17" font-weight="680">0</text>
+  <path d="M118 193L372 193" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="146" cy="193" r="14" class="bg-green s-green" stroke-width="2"/>
+  <text x="146" y="199" text-anchor="middle" class="green" font-size="17" font-weight="680">x</text>
+  <circle cx="350" cy="193" r="14" class="bg-green s-green" stroke-width="2"/>
+  <text x="350" y="199" text-anchor="middle" class="green" font-size="17" font-weight="680">x</text>
+  <path d="M372 183L372 203" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="17" y="244" text-anchor="start" class="ink" font-size="17" font-weight="620">等铃订阅</text>
+  <rect x="166" y="231.5" width="117" height="13" rx="4" class="bg-purple s-purple" stroke-width="1.8"/>
+  <path d="M283 229L283 247" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="224" y="274" text-anchor="middle" class="muted" font-size="17" font-weight="570">两次 x 来自两次订阅。</text>
+</svg>

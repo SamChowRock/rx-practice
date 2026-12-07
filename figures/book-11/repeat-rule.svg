@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="235" viewBox="0 0 448 235" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">正常完成会再开几次？</title>
+<desc id="desc">repeat(2) 含首轮。第一轮a后完成时开始第二轮，第二轮也发a并完成，结果此时正常结束。</desc>
+<style>text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:#213a4b}.page{fill:#f6f9fb;stroke:#bfced7}.rule{stroke:#b7c9d2;fill:none}.muted{fill:#445e6c}.blue{fill:#235781}.green{fill:#096754}.violet{fill:#634786}.paperblue{fill:#dfedf9;stroke:#437396}.papergreen{fill:#dff2e9;stroke:#307965}.paperviolet{fill:#eee8f7;stroke:#755b93}.grey{fill:#eaf0f3;stroke:#aabcc8}.shade{fill:#eaf1f5}.axis{stroke:#667d89;fill:none}@media(prefers-color-scheme:dark){text{fill:#edf4fa}.page{fill:#192735;stroke:#465d6b}.rule{stroke:#425967}.muted{fill:#bfd0dc}.blue{fill:#afd4fb}.green{fill:#92dfc2}.violet{fill:#d9c6f8}.paperblue{fill:#233e55;stroke:#7fa8ce}.papergreen{fill:#1a3e39;stroke:#7dc6ae}.paperviolet{fill:#393346;stroke:#ab92c4}.grey,.shade{fill:#263b49}.grey{stroke:#5e7888}.axis{stroke:#a6bac5}}</style>
+<rect x="1" y="1" width="446" height="233" rx="12" class="page"/>
+<text x="18" y="34" font-size="23" font-weight="650" text-anchor="start">正常完成会再开几次？</text>
+<text x="17" y="68" font-size="17" font-weight="500" text-anchor="start" class="muted">先后</text>
+<text x="110" y="67" font-size="16" font-weight="500" text-anchor="middle" class="muted">开始</text>
+<path d="M 110 74 L 110 197" class="rule" fill="none" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="262" y="67" font-size="16" font-weight="500" text-anchor="middle" class="muted">首轮完</text>
+<path d="M 262 74 L 262 197" class="rule" fill="none" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="414" y="67" font-size="16" font-weight="500" text-anchor="middle" class="muted">次轮完</text>
+<path d="M 414 74 L 414 197" class="rule" fill="none" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="17" y="105" font-size="17" font-weight="620" text-anchor="start">订阅</text>
+<path d="M 103 99 L 422 99" class="axis" fill="none" stroke-width="1.3"/>
+<rect x="97" y="85" width="26" height="28" rx="14" class="paperblue"/>
+<text x="110" y="105" font-size="16.5" font-weight="620" text-anchor="middle" class="blue">1</text>
+<rect x="249" y="85" width="26" height="28" rx="14" class="paperblue"/>
+<text x="262" y="105" font-size="16.5" font-weight="620" text-anchor="middle" class="blue">2</text>
+<text x="17" y="143" font-size="17" font-weight="620" text-anchor="start">各轮来源</text>
+<path d="M 103 137 L 422 137" class="axis" fill="none" stroke-width="1.3"/>
+<rect x="246" y="123" width="32" height="28" rx="5" class="paperviolet"/>
+<text x="262" y="143" font-size="16.5" font-weight="620" text-anchor="middle" class="violet">a|</text>
+<rect x="398" y="123" width="32" height="28" rx="5" class="paperviolet"/>
+<text x="414" y="143" font-size="16.5" font-weight="620" text-anchor="middle" class="violet">a|</text>
+<text x="17" y="181" font-size="17" font-weight="620" text-anchor="start">输出</text>
+<path d="M 103 175 L 422 175" class="axis" fill="none" stroke-width="1.3"/>
+<rect x="249" y="161" width="26" height="28" rx="14" class="papergreen"/>
+<text x="262" y="181" font-size="16.5" font-weight="620" text-anchor="middle" class="green">a</text>
+<rect x="398" y="161" width="32" height="28" rx="5" class="papergreen"/>
+<text x="414" y="181" font-size="16.5" font-weight="620" text-anchor="middle" class="green">a|</text>
+<path d="M 19 199 L 429 199" class="rule" fill="none" stroke-width="1.3"/>
+<text x="20" y="224" font-size="17" font-weight="500" text-anchor="start" class="muted">第一个 | 触发重订，第二个 | 才传出。</text>
+</svg>

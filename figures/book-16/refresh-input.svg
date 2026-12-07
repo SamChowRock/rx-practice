@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="207" viewBox="0 0 448 207" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">一次刷新可以打开左右两条详情</title>
+  <desc id="desc">刷新 A、B、C 分别在帧 1、2、9 输入。关闭信号在帧 4。每个真正启动的刷新包含 L、R，两条来源都不自行完成。</desc>
+  <style>
+    text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
+    .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
+    .blue {fill:#235786} .mint {fill:#096755} .amber {fill:#90501b}
+    .bfill {fill:#e2edf9} .mfill {fill:#dff2e9} .afill {fill:#fbead5}
+    .grid {stroke:#b8c8d2} .blue-ln {stroke:#235786} .mint-ln {stroke:#096755} .amber-ln {stroke:#90501b}
+    @media (prefers-color-scheme: dark) {
+      .bg {fill:#192735} .ink {fill:#edf4fa} .muted {fill:#bed0db}
+      .blue {fill:#afd0f8} .mint {fill:#92dfc2} .amber {fill:#f8cc92}
+      .bfill {fill:#243d56} .mfill {fill:#183e35} .afill {fill:#4b3521}
+      .grid {stroke:#4c6373} .blue-ln {stroke:#afd0f8} .mint-ln {stroke:#92dfc2} .amber-ln {stroke:#f8cc92}
+    }
+  </style>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="blue"/></marker>
+    <marker id="arrow-mint" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="mint"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="205" rx="12" class="bg grid" stroke-width="1.2"/>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">一次刷新可以打开左右两条详情</text>
+  <text x="18" y="61" font-size="16" font-weight="600" text-anchor="start" class="muted">帧</text>
+  <text x="120" y="61" font-size="16" font-weight="540" text-anchor="middle" class="muted">0</text>
+  <path d="M120 69 L120 162" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="153" y="61" font-size="16" font-weight="540" text-anchor="middle" class="muted">1</text>
+  <path d="M153 69 L153 162" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="186" y="61" font-size="16" font-weight="540" text-anchor="middle" class="muted">2</text>
+  <path d="M186 69 L186 162" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="252" y="61" font-size="16" font-weight="540" text-anchor="middle" class="muted">4</text>
+  <path d="M252 69 L252 162" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="417" y="61" font-size="16" font-weight="540" text-anchor="middle" class="muted">9</text>
+  <path d="M417 69 L417 162" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="18" y="105" font-size="17" font-weight="580" text-anchor="start" class="blue">刷新按钮</text>
+  <path d="M120 101 L417 101" class="grid" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+  <circle cx="153" cy="101" r="5" class="blue"/>
+  <text x="153" y="130" font-size="17" font-weight="650" text-anchor="middle" class="blue">A</text>
+  <circle cx="186" cy="101" r="5" class="blue"/>
+  <text x="186" y="130" font-size="17" font-weight="650" text-anchor="middle" class="blue">B</text>
+  <circle cx="417" cy="101" r="5" class="blue"/>
+  <text x="417" y="130" font-size="17" font-weight="650" text-anchor="middle" class="blue">C</text>
+  <text x="18" y="162" font-size="17" font-weight="580" text-anchor="start" class="amber">关窗</text>
+  <circle cx="252" cy="158" r="6" class="amber"/>
+  <text x="252" y="188" font-size="16" font-weight="580" text-anchor="middle" class="amber">关闭</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="294" viewBox="0 0 448 294" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">切到 B 时，哪份订阅还管着 A？</title>
+<desc id="desc">只返回 Response 时 fromFetch 的读取在头部结束。把读体纳入 selector 后，持有控制器的时间覆盖到切 B 的时刻，因此可中止半截传输。</desc>
+<style>text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:#213a4b}.page{fill:#f6f9fb;stroke:#bfced7}.rule{stroke:#b7c9d2;fill:none}.muted{fill:#445e6c}.blue{fill:#235781}.green{fill:#096754}.violet{fill:#634786}.paperblue{fill:#dfedf9;stroke:#437396}.papergreen{fill:#dff2e9;stroke:#307965}.paperviolet{fill:#eee8f7;stroke:#755b93}.grey{fill:#eaf0f3;stroke:#aabcc8}.shade{fill:#eaf1f5}.axis{stroke:#667d89;fill:none}@media(prefers-color-scheme:dark){text{fill:#edf4fa}.page{fill:#192735;stroke:#465d6b}.rule{stroke:#425967}.muted{fill:#bfd0dc}.blue{fill:#afd4fb}.green{fill:#92dfc2}.violet{fill:#d9c6f8}.paperblue{fill:#233e55;stroke:#7fa8ce}.papergreen{fill:#1a3e39;stroke:#7dc6ae}.paperviolet{fill:#393346;stroke:#ab92c4}.grey,.shade{fill:#263b49}.grey{stroke:#5e7888}.axis{stroke:#a6bac5}}</style>
+<rect x="1" y="1" width="446" height="292" rx="12" class="page"/>
+<text x="18" y="34" font-size="23" font-weight="650" text-anchor="start">切到 B 时，哪份订阅还管着 A？</text>
+<text x="17" y="68" font-size="17" font-weight="500" text-anchor="start" class="muted">先后</text>
+<text x="122" y="67" font-size="16" font-weight="500" text-anchor="middle" class="muted">申请 A</text>
+<path d="M 122 74 L 122 256" class="rule" fill="none" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="213.66666666666669" y="67" font-size="16" font-weight="500" text-anchor="middle" class="muted">头到</text>
+<path d="M 213.66666666666669 74 L 213.66666666666669 256" class="rule" fill="none" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="305.33333333333337" y="67" font-size="16" font-weight="500" text-anchor="middle" class="muted">切 B</text>
+<path d="M 305.33333333333337 74 L 305.33333333333337 256" class="rule" fill="none" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="397" y="67" font-size="16" font-weight="500" text-anchor="middle" class="muted">A 原定读完</text>
+<path d="M 397 74 L 397 256" class="rule" fill="none" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="17" y="105" font-size="17" font-weight="620" text-anchor="start">只取响应</text>
+<path d="M 115 99 L 405 99" class="axis" fill="none" stroke-width="1.3"/>
+<rect x="122" y="86" width="91.66666666666669" height="26" rx="4" class="paperblue"/>
+<path d="M 122 83 L 122 115" class="axis" fill="none" stroke-width="1.4"/>
+<path d="M 213.66666666666669 83 L 213.66666666666669 115" class="axis" fill="none" stroke-width="1.4"/>
+<text x="167.83333333333334" y="105" font-size="16" font-weight="620" text-anchor="middle" class="blue">持有</text>
+<text x="17" y="150" font-size="17" font-weight="620" text-anchor="start">另读正文</text>
+<path d="M 115 144 L 405 144" class="axis" fill="none" stroke-width="1.3"/>
+<rect x="213.66666666666669" y="131" width="183.33333333333331" height="26" rx="4" class="paperviolet"/>
+<path d="M 213.66666666666669 128 L 213.66666666666669 160" class="axis" fill="none" stroke-width="1.4"/>
+<path d="M 397 128 L 397 160" class="axis" fill="none" stroke-width="1.4"/>
+<text x="305.33333333333337" y="150" font-size="16" font-weight="620" text-anchor="middle" class="violet">已在外层读体</text>
+<text x="17" y="195" font-size="17" font-weight="620" text-anchor="start">带 selector</text>
+<path d="M 115 189 L 405 189" class="axis" fill="none" stroke-width="1.3"/>
+<rect x="122" y="176" width="183.33333333333337" height="26" rx="4" class="papergreen"/>
+<path d="M 122 173 L 122 205" class="axis" fill="none" stroke-width="1.4"/>
+<path d="M 305.33333333333337 173 L 305.33333333333337 205" class="axis" fill="none" stroke-width="1.4"/>
+<text x="213.66666666666669" y="195" font-size="16" font-weight="620" text-anchor="middle" class="green">持有控制器</text>
+<text x="17" y="240" font-size="17" font-weight="620" text-anchor="start">切换结果</text>
+<path d="M 115 234 L 405 234" class="axis" fill="none" stroke-width="1.3"/>
+<rect x="272.33333333333337" y="220" width="66" height="28" rx="5" class="papergreen"/>
+<text x="305.33333333333337" y="240" font-size="16.5" font-weight="620" text-anchor="middle" class="green">中止 A</text>
+<path d="M 19 258 L 429 258" class="rule" fill="none" stroke-width="1.3"/>
+<text x="20" y="283" font-size="17" font-weight="500" text-anchor="start" class="muted">两种写法的屏幕都可以只显示 B。</text>
+</svg>

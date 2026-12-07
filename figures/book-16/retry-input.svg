@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="286" viewBox="0 0 448 286" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">两轮只改右屏的离开时刻</title>
+  <desc id="desc">两屏均在帧 0 进入，来源帧 2 失败，左屏在 3 关。第一轮右屏留守；第二轮右屏在 4 关。允许重试的最早时刻为 5。</desc>
+  <style>
+    text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
+    .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
+    .blue {fill:#235786} .mint {fill:#096755} .amber {fill:#90501b}
+    .bfill {fill:#e2edf9} .mfill {fill:#dff2e9} .afill {fill:#fbead5}
+    .grid {stroke:#b8c8d2} .blue-ln {stroke:#235786} .mint-ln {stroke:#096755} .amber-ln {stroke:#90501b}
+    @media (prefers-color-scheme: dark) {
+      .bg {fill:#192735} .ink {fill:#edf4fa} .muted {fill:#bed0db}
+      .blue {fill:#afd0f8} .mint {fill:#92dfc2} .amber {fill:#f8cc92}
+      .bfill {fill:#243d56} .mfill {fill:#183e35} .afill {fill:#4b3521}
+      .grid {stroke:#4c6373} .blue-ln {stroke:#afd0f8} .mint-ln {stroke:#92dfc2} .amber-ln {stroke:#f8cc92}
+    }
+  </style>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="blue"/></marker>
+    <marker id="arrow-mint" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="mint"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="284" rx="12" class="bg grid" stroke-width="1.2"/>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">两轮只改右屏的离开时刻</text>
+  <text x="18" y="62" font-size="16" font-weight="600" text-anchor="start" class="muted">帧</text>
+  <text x="146" y="62" font-size="16" font-weight="540" text-anchor="middle" class="muted">0</text>
+  <path d="M146 70 L146 204" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="252.4" y="62" font-size="16" font-weight="540" text-anchor="middle" class="muted">2</text>
+  <path d="M252.4 70 L252.4 204" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="305.6" y="62" font-size="16" font-weight="540" text-anchor="middle" class="muted">3</text>
+  <path d="M305.6 70 L305.6 204" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="358.8" y="62" font-size="16" font-weight="540" text-anchor="middle" class="muted">4</text>
+  <path d="M358.8 70 L358.8 204" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="412" y="62" font-size="16" font-weight="540" text-anchor="middle" class="muted">5</text>
+  <path d="M412 70 L412 204" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="18" y="103" font-size="17" font-weight="580" text-anchor="start" class="amber">读取失败</text>
+  <circle cx="252.4" cy="99" r="6" class="amber"/>
+  <text x="18" y="146" font-size="16" font-weight="580" text-anchor="start" class="blue">左屏（两轮）</text>
+  <path d="M146 142 L305.6 142" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="6"/>
+  <path d="M146 134 L146 150" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="2.4"/>
+  <path d="M305.6 134 L305.6 150" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="2.4"/>
+  <text x="18" y="187" font-size="17" font-weight="580" text-anchor="start" class="mint">右屏 · 甲</text>
+  <path d="M146 182 L421 182" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="4" marker-end="url(#arrow-mint)"/>
+  <path d="M146 176 L146 188" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2"/>
+  <text x="18" y="225" font-size="17" font-weight="580" text-anchor="start" class="mint">右屏 · 乙</text>
+  <path d="M146 221 L358.8 221" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="6"/>
+  <path d="M146 213 L146 229" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.4"/>
+  <path d="M358.8 213 L358.8 229" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.4"/>
+  <path d="M18 242 L430 242" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
+  <text x="18" y="267" font-size="16" font-weight="480" text-anchor="start" class="muted">按约定，第二次最早可以在帧 5 打开。</text>
+</svg>

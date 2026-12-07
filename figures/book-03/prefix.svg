@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="296" viewBox="0 0 448 296" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">哪一个空串来自真正的日志？</title>
+  <desc id="desc">ping 和 row: 如果先切掉字符都变空。先辨认行的前缀，才会保留真正的空日志。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="294" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">哪一个空串来自真正的日志？</text>
+  <text x="171" y="67" fill="var(--dim)" font-size="16" font-weight="600" text-anchor="middle">row:A</text>
+  <text x="275" y="67" fill="var(--dim)" font-size="16" font-weight="600" text-anchor="middle">ping</text>
+  <text x="378" y="67" fill="var(--dim)" font-size="16" font-weight="600" text-anchor="middle">row:</text>
+  <rect x="15" y="79" width="418" height="40" rx="6" fill="var(--pale)" stroke="var(--pale)"/>
+  <text x="23" y="105" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">先切四字符</text>
+  <text x="171" y="105" fill="var(--blue)" font-size="17" font-weight="580" text-anchor="middle">A</text>
+  <text x="275" y="105" fill="var(--amber)" font-size="17" font-weight="580" text-anchor="middle">空串</text>
+  <text x="378" y="105" fill="var(--amber)" font-size="17" font-weight="580" text-anchor="middle">空串</text>
+  <text x="23" y="156" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">先查前缀</text>
+  <text x="171" y="156" fill="var(--green)" font-size="17" font-weight="580" text-anchor="middle">通过</text>
+  <text x="275" y="156" fill="var(--dim)" font-size="17" font-weight="580" text-anchor="middle">跳过</text>
+  <text x="378" y="156" fill="var(--green)" font-size="17" font-weight="580" text-anchor="middle">通过</text>
+  <rect x="15" y="181" width="418" height="40" rx="6" fill="var(--pale)" stroke="var(--pale)"/>
+  <text x="23" y="207" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">再取正文</text>
+  <text x="171" y="207" fill="var(--blue)" font-size="17" font-weight="580" text-anchor="middle">A</text>
+  <text x="275" y="207" fill="var(--dim)" font-size="17" font-weight="580" text-anchor="middle">—</text>
+  <text x="378" y="207" fill="var(--green)" font-size="17" font-weight="580" text-anchor="middle">空串</text>
+  <path d="M 19 257 L 429 257" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="19" y="281" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">中间和右边的原文不同，显示结果也应不同。</text>
+</svg>

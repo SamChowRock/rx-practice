@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="325" viewBox="0 0 448 325" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">已经做好两份来源，何时订第二份？</title>
+  <desc id="desc">外层交出两个可订阅对象，并在给出第二个后完成。串行等首个读完才订第二个，并行可立刻订；忙时忽略则不订第二个。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="323" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">已经做好两份来源，何时订第二份？</text>
+  <text x="129" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">交 A 源</text>
+  <path d="M 129 78 L 129 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="221" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">交 B 源</text>
+  <path d="M 221 78 L 221 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="314" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">A 读完</text>
+  <path d="M 314 78 L 314 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="407" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">稍后</text>
+  <path d="M 407 78 L 407 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="18" y="103" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">外层</text>
+  <path d="M 129 98 L 239 98" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <rect x="111" y="84" width="36" height="28" rx="9" fill="var(--paper)" stroke="var(--blue)"/>
+  <text x="129" y="103" fill="var(--blue)" font-size="15" font-weight="620" text-anchor="middle">A源</text>
+  <rect x="203" y="84" width="36" height="28" rx="9" fill="var(--paper)" stroke="var(--blue)"/>
+  <text x="221" y="103" fill="var(--blue)" font-size="15" font-weight="620" text-anchor="middle">B源</text>
+  <path d="M 243 88 L 243 108" stroke="var(--blue)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="152" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">串行订 B</text>
+  <path d="M 314 147 L 407 147" stroke="var(--purple)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="314" cy="147" r="14" stroke="var(--purple)" stroke-width="2" fill="var(--paper)"/>
+  <text x="314" y="152" fill="var(--purple)" font-size="16" font-weight="650" text-anchor="middle">开</text>
+  <text x="18" y="201" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">并行订 B</text>
+  <path d="M 221 196 L 407 196" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="221" cy="196" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
+  <text x="221" y="201" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">开</text>
+  <text x="18" y="250" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">忙时忽略 B</text>
+  <path d="M 111 245 L 430 245" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 19 288 L 429 288" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="19" y="312" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">下三行只标订 B 的动作，其他输出省去。</text>
+</svg>

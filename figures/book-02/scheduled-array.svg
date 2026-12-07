@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="250" viewBox="0 0 448 250" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">交给调度器的一小串值</title>
+  <desc id="desc">把数组 A、B 交给一只手动时钟。订阅时先排读取动作，走钟前没有值，执行预约后依次收到 A、B 和完成。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="248" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">交给调度器的一小串值</text>
+  <text x="129" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">订阅</text>
+  <path d="M 129 78 L 129 150" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="268" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">尚未走钟</text>
+  <path d="M 268 78 L 268 150" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="407" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">执行队列</text>
+  <path d="M 407 78 L 407 150" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="18" y="103" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">安排读取</text>
+  <path d="M 111 98 L 430 98" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="129" cy="98" r="14" stroke="var(--amber)" stroke-width="2" fill="var(--paper)"/>
+  <text x="129" y="103" fill="var(--amber)" font-size="16" font-weight="650" text-anchor="middle">约</text>
+  <text x="18" y="152" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">收到的项</text>
+  <path d="M 129 147 L 425 147" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <rect x="387" y="133" width="40" height="28" rx="9" fill="var(--paper)" stroke="var(--green)"/>
+  <text x="407" y="152" fill="var(--green)" font-size="15" font-weight="620" text-anchor="middle">A,B</text>
+  <path d="M 431 137 L 431 157" stroke="var(--green)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 19 190 L 429 190" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="19" y="214" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">末列是依次收到 A、B、完成的三个通知；这里用同一列</text>
+  <text x="19" y="237" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">标记同一轮走钟。</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="276" viewBox="0 0 448 276" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">第一拍从何时开始？</title>
+  <desc id="desc">同在 0 订阅。interval(4) 在 4、8 交 0、1；timer(2,4) 在 2、6 交 0、1；timer(2) 在 2 交 0 并完成。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="274" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">第一拍从何时开始？</text>
+  <text x="129" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">0</text>
+  <path d="M 129 78 L 129 199" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="198" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">2</text>
+  <path d="M 198 78 L 198 199" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="268" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">4</text>
+  <path d="M 268 78 L 268 199" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="337" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">6</text>
+  <path d="M 337 78 L 337 199" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="407" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">8</text>
+  <path d="M 407 78 L 407 199" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="18" y="103" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">每隔 4 拍</text>
+  <path d="M 129 98 L 430 98" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="268" cy="98" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="268" y="103" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">0</text>
+  <circle cx="407" cy="98" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="407" y="103" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">1</text>
+  <text x="18" y="152" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">先 2 后 4</text>
+  <path d="M 129 147 L 430 147" stroke="var(--purple)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="198" cy="147" r="14" stroke="var(--purple)" stroke-width="2" fill="var(--paper)"/>
+  <text x="198" y="152" fill="var(--purple)" font-size="16" font-weight="650" text-anchor="middle">0</text>
+  <circle cx="337" cy="147" r="14" stroke="var(--purple)" stroke-width="2" fill="var(--paper)"/>
+  <text x="337" y="152" fill="var(--purple)" font-size="16" font-weight="650" text-anchor="middle">1</text>
+  <text x="18" y="201" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">只等 2 拍</text>
+  <path d="M 129 196 L 216 196" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="198" cy="196" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
+  <text x="198" y="201" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">0</text>
+  <path d="M 216 186 L 216 206" stroke="var(--green)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 19 239 L 429 239" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="19" y="263" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">圆里的数是读者收到的值，列头的数才是时间。</text>
+</svg>

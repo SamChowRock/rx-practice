@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="232" viewBox="0 0 448 232" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">两次开窗之间，谁还记得 1？</title>
+  <desc id="desc">按顺序读。第一位打开、收到 1、离开，第二位稍后打开。中间上游已断，新行未到。</desc>
+  <style>
+    text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
+    .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
+    .blue {fill:#235786} .mint {fill:#096755} .amber {fill:#90501b}
+    .bfill {fill:#e2edf9} .mfill {fill:#dff2e9} .afill {fill:#fbead5}
+    .grid {stroke:#b8c8d2} .blue-ln {stroke:#235786} .mint-ln {stroke:#096755} .amber-ln {stroke:#90501b}
+    @media (prefers-color-scheme: dark) {
+      .bg {fill:#192735} .ink {fill:#edf4fa} .muted {fill:#bed0db}
+      .blue {fill:#afd0f8} .mint {fill:#92dfc2} .amber {fill:#f8cc92}
+      .bfill {fill:#243d56} .mfill {fill:#183e35} .afill {fill:#4b3521}
+      .grid {stroke:#4c6373} .blue-ln {stroke:#afd0f8} .mint-ln {stroke:#92dfc2} .amber-ln {stroke:#f8cc92}
+    }
+  </style>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="blue"/></marker>
+    <marker id="arrow-mint" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="mint"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="230" rx="12" class="bg grid" stroke-width="1.2"/>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">两次开窗之间，谁还记得 1？</text>
+  <rect x="94" y="57" width="79" height="34" rx="6" class="bfill blue-ln" stroke-width="1.2"/>
+  <text x="133.5" y="79.78" font-size="17" font-weight="580" text-anchor="middle" class="blue">开窗</text>
+  <rect x="183" y="57" width="58" height="34" rx="6" class="bfill blue-ln" stroke-width="1.2"/>
+  <text x="212" y="79.78" font-size="17" font-weight="580" text-anchor="middle" class="blue">送 1</text>
+  <rect x="250" y="57" width="73" height="34" rx="6" class="bfill blue-ln" stroke-width="1.2"/>
+  <text x="286.5" y="79.78" font-size="17" font-weight="580" text-anchor="middle" class="blue">关窗</text>
+  <rect x="338" y="57" width="88" height="34" rx="6" class="bfill blue-ln" stroke-width="1.2"/>
+  <text x="382" y="79.78" font-size="17" font-weight="580" text-anchor="middle" class="blue">重开</text>
+  <text x="18" y="79" font-size="17" font-weight="600" text-anchor="start" class="muted">动作</text>
+  <text x="18" y="124" font-size="17" font-weight="600" text-anchor="start" class="muted">面板</text>
+  <path d="M107 122 L285 122" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="6"/>
+  <path d="M107 114 L107 130" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="2.4"/>
+  <path d="M285 114 L285 130" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="2.4"/>
+  <path d="M380 122 L426 122" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="6"/>
+  <path d="M380 114 L380 130" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="2.4"/>
+  <path d="M426 114 L426 130" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="2.4"/>
+  <circle cx="211" cy="122" r="7" class="mint"/>
+  <text x="211" y="151" font-size="16" font-weight="550" text-anchor="middle" class="mint">收到 1</text>
+  <text x="18" y="180" font-size="17" font-weight="600" text-anchor="start" class="muted">上游</text>
+  <path d="M107 177 L285 177" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="6"/>
+  <path d="M107 169 L107 185" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.4"/>
+  <path d="M285 169 L285 185" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.4"/>
+  <path d="M288 177 L376 177" class="grid" fill="none" stroke-linecap="round" stroke-width="1.8" stroke-dasharray="4 5"/>
+  <path d="M380 177 L426 177" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="6"/>
+  <path d="M380 169 L380 185" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.4"/>
+  <path d="M426 169 L426 185" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.4"/>
+  <text x="327" y="207" font-size="16" font-weight="550" text-anchor="middle" class="muted">空档</text>
+</svg>

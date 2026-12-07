@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="254" viewBox="0 0 448 254" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">哪一帧能拿到整份有序内容？</title>
+  <desc id="desc">附件从三个读取分支在 3、4、6 分别给 medium、fast、slow，帧 6 组成有序数组，磁盘帧 8 才给该文件的确认。</desc>
+  <style>
+    text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
+    .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
+    .blue {fill:#235786} .mint {fill:#096755} .amber {fill:#90501b}
+    .bfill {fill:#e2edf9} .mfill {fill:#dff2e9} .afill {fill:#fbead5}
+    .grid {stroke:#b8c8d2} .blue-ln {stroke:#235786} .mint-ln {stroke:#096755} .amber-ln {stroke:#90501b}
+    @media (prefers-color-scheme: dark) {
+      .bg {fill:#192735} .ink {fill:#edf4fa} .muted {fill:#bed0db}
+      .blue {fill:#afd0f8} .mint {fill:#92dfc2} .amber {fill:#f8cc92}
+      .bfill {fill:#243d56} .mfill {fill:#183e35} .afill {fill:#4b3521}
+      .grid {stroke:#4c6373} .blue-ln {stroke:#afd0f8} .mint-ln {stroke:#92dfc2} .amber-ln {stroke:#f8cc92}
+    }
+  </style>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="blue"/></marker>
+    <marker id="arrow-mint" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="mint"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="252" rx="12" class="bg grid" stroke-width="1.2"/>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">哪一帧能拿到整份有序内容？</text>
+  <text x="18" y="63" font-size="16" font-weight="600" text-anchor="start" class="muted">帧</text>
+  <text x="120" y="63" font-size="16" font-weight="540" text-anchor="middle" class="muted">0</text>
+  <path d="M120 71 L120 209" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="227.62" y="63" font-size="16" font-weight="540" text-anchor="middle" class="muted">3</text>
+  <path d="M227.62 71 L227.62 209" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="263.5" y="63" font-size="16" font-weight="540" text-anchor="middle" class="muted">4</text>
+  <path d="M263.5 71 L263.5 209" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="335.25" y="63" font-size="16" font-weight="540" text-anchor="middle" class="muted">6</text>
+  <path d="M335.25 71 L335.25 209" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="407" y="63" font-size="16" font-weight="540" text-anchor="middle" class="muted">8</text>
+  <path d="M407 71 L407 209" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="17" y="111" font-size="17" font-weight="590" text-anchor="start" class="blue">附件到达</text>
+  <path d="M120 105 L351.25 105" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="1.3"/>
+  <text x="17" y="156" font-size="17" font-weight="590" text-anchor="start" class="mint">整份内容</text>
+  <path d="M120 150 L351.25 150" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.3"/>
+  <text x="17" y="200" font-size="17" font-weight="590" text-anchor="start" class="amber">文件回执</text>
+  <path d="M120 194 L423 194" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="1.3"/>
+  <circle cx="227.62" cy="105" r="12" class="bfill blue-ln" stroke-width="1.5"/>
+  <text x="227.62" y="110.1" font-size="15" font-weight="620" text-anchor="middle" class="blue">M</text>
+  <circle cx="263.5" cy="105" r="12" class="bfill blue-ln" stroke-width="1.5"/>
+  <text x="263.5" y="110.1" font-size="15" font-weight="620" text-anchor="middle" class="blue">F</text>
+  <circle cx="335.25" cy="105" r="12" class="bfill blue-ln" stroke-width="1.5"/>
+  <text x="335.25" y="110.1" font-size="15" font-weight="620" text-anchor="middle" class="blue">S</text>
+  <path d="M351.25 95 L351.25 115" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="2.6"/>
+  <rect x="306.25" y="135" width="58" height="30" rx="6" class="mfill mint-ln" stroke-width="1.2"/>
+  <text x="335.25" y="155.1" font-size="15" font-weight="580" text-anchor="middle" class="mint">S M F</text>
+  <path d="M368.25 140 L368.25 160" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.6"/>
+  <circle cx="407" cy="194" r="12" class="afill amber-ln" stroke-width="1.5"/>
+  <text x="407" y="199.1" font-size="15" font-weight="620" text-anchor="middle" class="amber">写</text>
+  <path d="M424 184 L424 204" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="2.6"/>
+  <text x="17" y="232" font-size="16" font-weight="480" text-anchor="start" class="muted">S = slow，M = medium，F = fast</text>
+</svg>

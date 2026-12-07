@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="272" viewBox="0 0 448 272" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">固定节拍会不会抢在回信前？</title>
+  <desc id="desc">两刻一个节拍、每次请求要三刻。在第 2 刻第一份退出，第 4 刻第二份退出，第 11 刻关窗。任何一次都没到自己的回信点。</desc>
+  <style>
+    svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
+    text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .paper { fill: var(--paper) } .ink { fill: var(--ink) } .muted { fill: var(--muted) }
+    .blue { fill: var(--blue) } .green { fill: var(--green) } .purple { fill: var(--purple) } .red { fill: var(--red) }
+    .bg-blue { fill: var(--pale-blue) } .bg-green { fill: var(--pale-green) } .bg-purple { fill: var(--pale-purple) } .bg-red { fill: var(--pale-red) }
+    .s-grid { stroke: var(--grid) } .s-ink { stroke: var(--ink) } .s-muted { stroke: var(--muted) }
+    .s-blue { stroke: var(--blue) } .s-green { stroke: var(--green) } .s-purple { stroke: var(--purple) } .s-red { stroke: var(--red) }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper: #192735; --ink: #edf4fa; --muted: #c0d1df; --grid: #4b6273; --blue: #accffa; --pale-blue: #243d56; --green: #92dfc2; --pale-green: #193e39; --purple: #d6c2f5; --pale-purple: #393246; --red: #ffbd9c; --pale-red: #4e332e; }
+    }
+  </style>
+  <rect x="1" y="1" width="446" height="270" rx="11" class="paper s-grid" stroke-width="1"/>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">固定节拍会不会抢在回信前？</text>
+  <text x="110" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">0</text>
+  <path d="M110 85L110 193" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="214" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">2</text>
+  <path d="M214 85L214 193" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="266" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">3</text>
+  <path d="M266 85L266 193" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="318" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">4</text>
+  <path d="M318 85L318 193" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="370" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">5</text>
+  <path d="M370 85L370 193" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="422" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">6</text>
+  <path d="M422 85L422 193" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="18" y="75" text-anchor="start" class="muted" font-size="17" font-weight="520">时刻</text>
+  <text x="18" y="120" text-anchor="start" class="ink" font-size="17" font-weight="610">第一份</text>
+  <rect x="110" y="107.0" width="104" height="16" rx="4" class="bg-blue s-blue" stroke-width="1.8"/>
+  <path d="M214 103L214 127" fill="none" class="s-red" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M217 115L266 115" fill="none" class="s-muted" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <text x="266" y="140" text-anchor="middle" class="muted" font-size="15.8" font-weight="570">本可回信</text>
+  <text x="18" y="176" text-anchor="start" class="ink" font-size="17" font-weight="610">第二份</text>
+  <rect x="214" y="163.0" width="104" height="16" rx="4" class="bg-blue s-blue" stroke-width="1.8"/>
+  <path d="M318 159L318 183" fill="none" class="s-red" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M321 171L370 171" fill="none" class="s-muted" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <text x="370" y="196" text-anchor="middle" class="muted" font-size="15.8" font-weight="570">本可回信</text>
+  <path d="M18 208L430 208" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="20" y="236" text-anchor="start" class="red" font-size="17" font-weight="520">第 2、4 刻先退出，前两份都没交值。</text>
+  <text x="20" y="259" text-anchor="start" class="muted" font-size="17" font-weight="520">同样的切换持续到第 11 刻关窗。</text>
+</svg>

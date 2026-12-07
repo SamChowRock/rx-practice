@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="257" viewBox="0 0 448 257" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">第一次不满足条件的值，要交出去吗？</title>
+  <desc id="desc">输入 2、4、1、6。判断偶数时，默认输出 2、4，到 1 处完成。inclusive 为真时输出 2、4、1 并完成。之后的 6 都收不到。</desc>
+  <style>
+    svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
+    text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .paper { fill: var(--paper) } .ink { fill: var(--ink) } .muted { fill: var(--muted) }
+    .blue { fill: var(--blue) } .green { fill: var(--green) } .purple { fill: var(--purple) } .red { fill: var(--red) }
+    .bg-blue { fill: var(--pale-blue) } .bg-green { fill: var(--pale-green) } .bg-purple { fill: var(--pale-purple) } .bg-red { fill: var(--pale-red) }
+    .s-grid { stroke: var(--grid) } .s-ink { stroke: var(--ink) } .s-muted { stroke: var(--muted) }
+    .s-blue { stroke: var(--blue) } .s-green { stroke: var(--green) } .s-purple { stroke: var(--purple) } .s-red { stroke: var(--red) }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper: #192735; --ink: #edf4fa; --muted: #c0d1df; --grid: #4b6273; --blue: #accffa; --pale-blue: #243d56; --green: #92dfc2; --pale-green: #193e39; --purple: #d6c2f5; --pale-purple: #393246; --red: #ffbd9c; --pale-red: #4e332e; }
+    }
+  </style>
+  <rect x="1" y="1" width="446" height="255" rx="11" class="paper s-grid" stroke-width="1"/>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">第一次不满足条件的值，要交出去吗？</text>
+  <path d="M151 54L151 194" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <path d="M213 54L213 194" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <path d="M294 54L294 194" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <path d="M375 54L375 194" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="18" y="88" text-anchor="start" class="ink" font-size="17" font-weight="620">输入</text>
+  <text x="18" y="135" text-anchor="start" class="ink" font-size="17" font-weight="620">默认</text>
+  <text x="18" y="182" text-anchor="start" class="ink" font-size="17" font-weight="620">包含边界</text>
+  <path d="M109 82L403 82" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M403 72L403 92" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="151" cy="82" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="151" y="88" text-anchor="middle" class="blue" font-size="17" font-weight="680">2</text>
+  <circle cx="213" cy="82" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="213" y="88" text-anchor="middle" class="blue" font-size="17" font-weight="680">4</text>
+  <circle cx="294" cy="82" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="294" y="88" text-anchor="middle" class="blue" font-size="17" font-weight="680">1</text>
+  <circle cx="375" cy="82" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="375" y="88" text-anchor="middle" class="blue" font-size="17" font-weight="680">6</text>
+  <path d="M109 129L294 129" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M294 119L294 139" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M109 176L316 176" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M316 166L316 186" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="151" cy="129" r="14" class="bg-green s-green" stroke-width="2"/>
+  <text x="151" y="135" text-anchor="middle" class="green" font-size="17" font-weight="680">2</text>
+  <circle cx="213" cy="129" r="14" class="bg-green s-green" stroke-width="2"/>
+  <text x="213" y="135" text-anchor="middle" class="green" font-size="17" font-weight="680">4</text>
+  <circle cx="151" cy="176" r="14" class="bg-green s-green" stroke-width="2"/>
+  <text x="151" y="182" text-anchor="middle" class="green" font-size="17" font-weight="680">2</text>
+  <circle cx="213" cy="176" r="14" class="bg-green s-green" stroke-width="2"/>
+  <text x="213" y="182" text-anchor="middle" class="green" font-size="17" font-weight="680">4</text>
+  <circle cx="294" cy="176" r="14" class="bg-purple s-purple" stroke-width="2"/>
+  <text x="294" y="182" text-anchor="middle" class="purple" font-size="17" font-weight="680">1</text>
+  <path d="M18 203L430 203" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="226" text-anchor="start" class="muted" font-size="17" font-weight="520">判断为偶数，1 使判断首次为假。</text>
+  <text x="18" y="247" text-anchor="start" class="muted" font-size="17" font-weight="520">两次读取都会在这里结束。</text>
+</svg>

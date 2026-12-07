@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="288" viewBox="0 0 448 288" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">离线提示结束了哪一份订阅？</title>
+<desc id="desc">B 失败，用 of 发离线后完成。外层 catchError 使选择框的订阅也结束；内部 catchError 只结束本次 B，随后能读 A。</desc>
+<style>text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:#213a4b}.page{fill:#f6f9fb;stroke:#bfced7}.rule{stroke:#b7c9d2;fill:none}.muted{fill:#445e6c}.blue{fill:#235781}.green{fill:#096754}.violet{fill:#634786}.paperblue{fill:#dfedf9;stroke:#437396}.papergreen{fill:#dff2e9;stroke:#307965}.paperviolet{fill:#eee8f7;stroke:#755b93}.grey{fill:#eaf0f3;stroke:#aabcc8}.shade{fill:#eaf1f5}.axis{stroke:#667d89;fill:none}@media(prefers-color-scheme:dark){text{fill:#edf4fa}.page{fill:#192735;stroke:#465d6b}.rule{stroke:#425967}.muted{fill:#bfd0dc}.blue{fill:#afd4fb}.green{fill:#92dfc2}.violet{fill:#d9c6f8}.paperblue{fill:#233e55;stroke:#7fa8ce}.papergreen{fill:#1a3e39;stroke:#7dc6ae}.paperviolet{fill:#393346;stroke:#ab92c4}.grey,.shade{fill:#263b49}.grey{stroke:#5e7888}.axis{stroke:#a6bac5}}</style>
+<rect x="1" y="1" width="446" height="286" rx="12" class="page"/>
+<text x="18" y="34" font-size="23" font-weight="650" text-anchor="start">离线提示结束了哪一份订阅？</text>
+<rect x="17" y="55" width="414" height="33" rx="5" class="shade"/>
+<text x="61" y="78" font-size="17" font-weight="650" text-anchor="middle" class="muted">输入</text>
+<text x="185" y="78" font-size="17" font-weight="650" text-anchor="middle" class="muted">在选择流末尾处理</text>
+<text x="348" y="78" font-size="17" font-weight="650" text-anchor="middle" class="muted">在本次读取内处理</text>
+<text x="61" y="114" font-size="18" font-weight="510" text-anchor="middle" class="muted">选 B</text>
+<text x="185" y="114" font-size="18" font-weight="600" text-anchor="middle" class="blue">开读 B</text>
+<text x="348" y="114" font-size="18" font-weight="600" text-anchor="middle" class="green">开读 B</text>
+<path d="M 19 128 L 429 128" class="rule" fill="none" stroke-width="1.3"/>
+<text x="61" y="154" font-size="18" font-weight="510" text-anchor="middle" class="muted">B 失败</text>
+<text x="185" y="154" font-size="18" font-weight="600" text-anchor="middle" class="blue">显示离线</text>
+<text x="348" y="154" font-size="18" font-weight="600" text-anchor="middle" class="green">显示离线</text>
+<path d="M 19 168 L 429 168" class="rule" fill="none" stroke-width="1.3"/>
+<text x="61" y="194" font-size="18" font-weight="510" text-anchor="middle" class="muted">提示发完</text>
+<text x="185" y="194" font-size="18" font-weight="600" text-anchor="middle" class="blue">整条选择已关</text>
+<text x="348" y="194" font-size="18" font-weight="600" text-anchor="middle" class="green">继续监听选择</text>
+<path d="M 19 208 L 429 208" class="rule" fill="none" stroke-width="1.3"/>
+<text x="61" y="234" font-size="18" font-weight="510" text-anchor="middle" class="muted">再选 A</text>
+<text x="185" y="234" font-size="18" font-weight="600" text-anchor="middle" class="blue">没有开读</text>
+<text x="348" y="234" font-size="18" font-weight="600" text-anchor="middle" class="green">显示历史 A</text>
+<path d="M 19 248 L 429 248" class="rule" fill="none" stroke-width="1.3"/>
+<text x="20" y="278" font-size="17" font-weight="500" text-anchor="start" class="muted">检查 outer.closed 与 inner.closed 可以区分两者。</text>
+</svg>

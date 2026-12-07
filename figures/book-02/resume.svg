@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="276" viewBox="0 0 448 276" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">写入 3 的那一刻，谁记下它？</title>
+  <desc id="desc">服务器在现场订阅前写 3；只接事件的读者先见快照 1、2，后见 4。携带旧编号的第二位读者打开时补 3、4，接着收 5。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="274" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">写入 3 的那一刻，谁记下它？</text>
+  <text x="129" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">写 3</text>
+  <path d="M 129 78 L 129 199" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="184" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">开一窗</text>
+  <path d="M 184 78 L 184 199" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="240" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">写 4</text>
+  <path d="M 240 78 L 240 199" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="295" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">关一窗</text>
+  <path d="M 295 78 L 295 199" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="351" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">开二窗</text>
+  <path d="M 351 78 L 351 199" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="407" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">写 5</text>
+  <path d="M 407 78 L 407 199" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="18" y="103" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">服务端</text>
+  <path d="M 111 98 L 430 98" stroke="var(--purple)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="129" cy="98" r="14" stroke="var(--purple)" stroke-width="2" fill="var(--paper)"/>
+  <text x="129" y="103" fill="var(--purple)" font-size="16" font-weight="650" text-anchor="middle">3</text>
+  <circle cx="240" cy="98" r="14" stroke="var(--purple)" stroke-width="2" fill="var(--paper)"/>
+  <text x="240" y="103" fill="var(--purple)" font-size="16" font-weight="650" text-anchor="middle">4</text>
+  <circle cx="407" cy="98" r="14" stroke="var(--purple)" stroke-width="2" fill="var(--paper)"/>
+  <text x="407" y="103" fill="var(--purple)" font-size="16" font-weight="650" text-anchor="middle">5</text>
+  <text x="18" y="152" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">普通接法</text>
+  <path d="M 184 147 L 295 147" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <rect x="164" y="133" width="40" height="28" rx="9" fill="var(--paper)" stroke="var(--amber)"/>
+  <text x="184" y="152" fill="var(--amber)" font-size="15" font-weight="620" text-anchor="middle">1,2</text>
+  <circle cx="240" cy="147" r="14" stroke="var(--amber)" stroke-width="2" fill="var(--paper)"/>
+  <text x="240" y="152" fill="var(--amber)" font-size="16" font-weight="650" text-anchor="middle">4</text>
+  <path d="M 295 137 L 295 157" stroke="var(--amber)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 295 137 L 288 137" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 295 157 L 288 157" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="18" y="201" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">带编号</text>
+  <path d="M 351 196 L 430 196" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <rect x="331" y="182" width="40" height="28" rx="9" fill="var(--paper)" stroke="var(--green)"/>
+  <text x="351" y="201" fill="var(--green)" font-size="15" font-weight="620" text-anchor="middle">1…4</text>
+  <circle cx="407" cy="196" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
+  <text x="407" y="201" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">5</text>
+  <path d="M 19 239 L 429 239" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="19" y="263" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">1…4 是同次打开时逐行交来 1、2、3、4。</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="248" viewBox="0 0 448 248" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">同一张新表，会交出几对数字？</title>
+<desc id="desc">初始为空。有一条错误时分开通知显示过渡对 1/0；合在同一回调只显示 1/1。</desc>
+<style>text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:#213a4b}.page{fill:#f6f9fb;stroke:#bfced7}.rule{stroke:#b7c9d2;fill:none}.muted{fill:#445e6c}.blue{fill:#235781}.green{fill:#096754}.violet{fill:#634786}.paperblue{fill:#dfedf9;stroke:#437396}.papergreen{fill:#dff2e9;stroke:#307965}.paperviolet{fill:#eee8f7;stroke:#755b93}.grey{fill:#eaf0f3;stroke:#aabcc8}.shade{fill:#eaf1f5}.axis{stroke:#667d89;fill:none}@media(prefers-color-scheme:dark){text{fill:#edf4fa}.page{fill:#192735;stroke:#465d6b}.rule{stroke:#425967}.muted{fill:#bfd0dc}.blue{fill:#afd4fb}.green{fill:#92dfc2}.violet{fill:#d9c6f8}.paperblue{fill:#233e55;stroke:#7fa8ce}.papergreen{fill:#1a3e39;stroke:#7dc6ae}.paperviolet{fill:#393346;stroke:#ab92c4}.grey,.shade{fill:#263b49}.grey{stroke:#5e7888}.axis{stroke:#a6bac5}}</style>
+<rect x="1" y="1" width="446" height="246" rx="12" class="page"/>
+<text x="18" y="34" font-size="23" font-weight="650" text-anchor="start">同一张新表，会交出几对数字？</text>
+<rect x="17" y="55" width="414" height="33" rx="5" class="shade"/>
+<text x="94" y="78" font-size="17" font-weight="650" text-anchor="middle" class="muted">一次 edit 的过程</text>
+<text x="236" y="78" font-size="17" font-weight="650" text-anchor="middle" class="muted">分支再组合</text>
+<text x="366" y="78" font-size="17" font-weight="650" text-anchor="middle" class="muted">一次计算</text>
+<text x="94" y="114" font-size="18" font-weight="510" text-anchor="middle" class="muted">开始时</text>
+<text x="236" y="114" font-size="18" font-weight="600" text-anchor="middle" class="blue">0 / 0</text>
+<text x="366" y="114" font-size="18" font-weight="600" text-anchor="middle" class="green">0 / 0</text>
+<path d="M 19 128 L 429 128" class="rule" fill="none" stroke-width="1.3"/>
+<text x="94" y="154" font-size="18" font-weight="510" text-anchor="middle" class="muted">总数先到</text>
+<text x="236" y="154" font-size="18" font-weight="600" text-anchor="middle" class="blue">1 / 0</text>
+<path d="M 19 168 L 429 168" class="rule" fill="none" stroke-width="1.3"/>
+<text x="94" y="194" font-size="18" font-weight="510" text-anchor="middle" class="muted">错误数也到</text>
+<text x="236" y="194" font-size="18" font-weight="600" text-anchor="middle" class="blue">1 / 1</text>
+<text x="366" y="194" font-size="18" font-weight="600" text-anchor="middle" class="green">1 / 1</text>
+<path d="M 19 208 L 429 208" class="rule" fill="none" stroke-width="1.3"/>
+<text x="20" y="238" font-size="17" font-weight="500" text-anchor="start" class="muted">中间的 1 / 0 能触发订阅回调，即使还没绘制。</text>
+</svg>

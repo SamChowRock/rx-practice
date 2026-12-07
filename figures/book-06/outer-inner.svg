@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="348" viewBox="0 0 448 348" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">收到一条来源，何时能得到里面的值？</title>
+  <desc id="desc">外层给两份可订阅的来源 A源、B源。第 1 列开始订 A，第二列改订 B。B 在下一列送 b 并完成，A 可能稍后送的 a 没有接收者。外层读完，输出才完成。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="346" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">收到一条来源，何时能得到里面的值？</text>
+  <text x="129" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">交 A 源</text>
+  <path d="M 129 78 L 129 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="198" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">交 B 源</text>
+  <path d="M 198 78 L 198 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="268" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">B 给 b</text>
+  <path d="M 268 78 L 268 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="337" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">A 迟到</text>
+  <path d="M 337 78 L 337 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="407" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">外层完</text>
+  <path d="M 407 78 L 407 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="18" y="103" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">外层</text>
+  <path d="M 129 98 L 407 98" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <rect x="111" y="84" width="36" height="28" rx="9" fill="var(--paper)" stroke="var(--blue)"/>
+  <text x="129" y="103" fill="var(--blue)" font-size="15" font-weight="620" text-anchor="middle">A源</text>
+  <rect x="180" y="84" width="36" height="28" rx="9" fill="var(--paper)" stroke="var(--blue)"/>
+  <text x="198" y="103" fill="var(--blue)" font-size="15" font-weight="620" text-anchor="middle">B源</text>
+  <path d="M 407 88 L 407 108" stroke="var(--blue)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="152" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">对 A 的订阅</text>
+  <path d="M 129 147 L 198 147" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 129 137 L 129 157" stroke="var(--amber)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 129 137 L 136 137" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 129 157 L 136 157" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 198 137 L 198 157" stroke="var(--amber)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 198 137 L 191 137" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 198 157 L 191 157" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="18" y="201" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">对 B 的订阅</text>
+  <path d="M 198 196 L 286 196" stroke="var(--purple)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 198 186 L 198 206" stroke="var(--purple)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 198 186 L 205 186" stroke="var(--purple)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 198 206 L 205 206" stroke="var(--purple)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="268" cy="196" r="14" stroke="var(--purple)" stroke-width="2" fill="var(--paper)"/>
+  <text x="268" y="201" fill="var(--purple)" font-size="16" font-weight="650" text-anchor="middle">b</text>
+  <path d="M 286 186 L 286 206" stroke="var(--purple)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="250" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">切换后输出</text>
+  <path d="M 129 245 L 407 245" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="268" cy="245" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
+  <text x="268" y="250" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">b</text>
+  <path d="M 407 235 L 407 255" stroke="var(--green)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 19 288 L 429 288" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="19" y="312" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">大小写有意不同。外层交的是读取对象，结果线交的是</text>
+  <text x="19" y="335" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">对象里面的值。</text>
+</svg>

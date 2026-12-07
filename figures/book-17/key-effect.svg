@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="319" viewBox="0 0 448 319" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">两次收到 K，要做几次加法？</title>
+  <desc id="desc">K/+2 先后交给接收端两次，第一次入账所得2的回执遗失。第二次以同一键请求时，返回已有结果2，无新的加法。</desc>
+  <style>
+    text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
+    .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
+    .blue {fill:#235786} .mint {fill:#096755} .amber {fill:#90501b}
+    .bfill {fill:#e2edf9} .mfill {fill:#dff2e9} .afill {fill:#fbead5}
+    .grid {stroke:#b8c8d2} .blue-ln {stroke:#235786} .mint-ln {stroke:#096755} .amber-ln {stroke:#90501b}
+    @media (prefers-color-scheme: dark) {
+      .bg {fill:#192735} .ink {fill:#edf4fa} .muted {fill:#bed0db}
+      .blue {fill:#afd0f8} .mint {fill:#92dfc2} .amber {fill:#f8cc92}
+      .bfill {fill:#243d56} .mfill {fill:#183e35} .afill {fill:#4b3521}
+      .grid {stroke:#4c6373} .blue-ln {stroke:#afd0f8} .mint-ln {stroke:#92dfc2} .amber-ln {stroke:#f8cc92}
+    }
+  </style>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="blue"/></marker>
+    <marker id="arrow-mint" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="mint"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="317" rx="12" class="bg grid" stroke-width="1.2"/>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">两次收到 K，要做几次加法？</text>
+  <text x="18" y="65" font-size="16" font-weight="570" text-anchor="start" class="muted">动作</text>
+  <text x="128" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">初送</text>
+  <path d="M128 74 L128 249" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="219.67" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">缺信</text>
+  <path d="M219.67 74 L219.67 249" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="311.33" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">重送</text>
+  <path d="M311.33 74 L311.33 249" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="403" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">收到</text>
+  <path d="M403 74 L403 249" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="16" y="106" font-size="16" font-weight="590" text-anchor="start" class="blue">命令送达</text>
+  <path d="M128 100 L403 100" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+  <circle cx="128" cy="100" r="10" class="bfill blue-ln" stroke-width="1.6"/>
+  <text x="128" y="105" font-size="14" font-weight="600" text-anchor="middle" class="blue">K</text>
+  <circle cx="311.33" cy="100" r="10" class="bfill blue-ln" stroke-width="1.6"/>
+  <text x="311.33" y="105" font-size="14" font-weight="600" text-anchor="middle" class="blue">K</text>
+  <text x="16" y="150" font-size="16" font-weight="590" text-anchor="start" class="mint">新增效果</text>
+  <path d="M128 144 L403 144" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+  <circle cx="128" cy="144" r="13" class="mfill mint-ln" stroke-width="1.6"/>
+  <text x="128" y="149" font-size="14" font-weight="600" text-anchor="middle" class="mint">+2</text>
+  <text x="16" y="194" font-size="16" font-weight="590" text-anchor="start" class="amber">回执途中</text>
+  <path d="M128 188 L403 188" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+  <circle cx="219.67" cy="188" r="10" class="afill amber-ln" stroke-width="1.6"/>
+  <text x="219.67" y="193" font-size="14" font-weight="600" text-anchor="middle" class="amber">丢</text>
+  <text x="16" y="238" font-size="16" font-weight="590" text-anchor="start" class="mint">发起方收到</text>
+  <path d="M128 232 L403 232" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+  <circle cx="403" cy="232" r="10" class="mfill mint-ln" stroke-width="1.6"/>
+  <text x="403" y="237" font-size="14" font-weight="600" text-anchor="middle" class="mint">2</text>
+  <path d="M18 285 L430 285" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
+  <text x="17" y="308" font-size="15" font-weight="500" text-anchor="start" class="muted">K 代表同一笔 +2。「丢」是那封回执没到。</text>
+</svg>

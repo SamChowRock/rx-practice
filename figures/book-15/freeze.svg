@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="264" viewBox="0 0 448 264" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">表单每次变化都要生成文件吗？</title>
+  <desc id="desc">三行 CSV 的估算为 6；改为 JSON 后为 15，只留 fast 后为 5。两次点击分开冻结，各生成一单。</desc>
+  <style>
+    text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
+    .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
+    .blue {fill:#235786} .mint {fill:#096755} .amber {fill:#90501b}
+    .bfill {fill:#e2edf9} .mfill {fill:#dff2e9} .afill {fill:#fbead5}
+    .grid {stroke:#b8c8d2} .blue-ln {stroke:#235786} .mint-ln {stroke:#096755} .amber-ln {stroke:#90501b}
+    @media (prefers-color-scheme: dark) {
+      .bg {fill:#192735} .ink {fill:#edf4fa} .muted {fill:#bed0db}
+      .blue {fill:#afd0f8} .mint {fill:#92dfc2} .amber {fill:#f8cc92}
+      .bfill {fill:#243d56} .mfill {fill:#183e35} .afill {fill:#4b3521}
+      .grid {stroke:#4c6373} .blue-ln {stroke:#afd0f8} .mint-ln {stroke:#92dfc2} .amber-ln {stroke:#f8cc92}
+    }
+  </style>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="blue"/></marker>
+    <marker id="arrow-mint" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="mint"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="262" rx="12" class="bg grid" stroke-width="1.2"/>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">表单每次变化都要生成文件吗？</text>
+  <text x="43" y="65" font-size="16" font-weight="560" text-anchor="middle" class="muted">初始</text>
+  <path d="M43 74 L43 204" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="139" y="65" font-size="16" font-weight="560" text-anchor="middle" class="muted">点击</text>
+  <path d="M139 74 L139 204" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="225" y="65" font-size="16" font-weight="560" text-anchor="middle" class="muted">改格式</text>
+  <path d="M225 74 L225 204" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="312" y="65" font-size="16" font-weight="560" text-anchor="middle" class="muted">只留一行</text>
+  <path d="M312 74 L312 204" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="402" y="65" font-size="16" font-weight="560" text-anchor="middle" class="muted">点击</text>
+  <path d="M402 74 L402 204" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="16" y="101" font-size="16" font-weight="600" text-anchor="start" class="blue">预览</text>
+  <rect x="22" y="111" width="42" height="32" rx="6" class="bfill blue-ln" stroke-width="1.2"/>
+  <text x="43" y="133.12" font-size="18" font-weight="580" text-anchor="middle" class="blue">6</text>
+  <rect x="204" y="111" width="42" height="32" rx="6" class="bfill blue-ln" stroke-width="1.2"/>
+  <text x="225" y="133.12" font-size="18" font-weight="580" text-anchor="middle" class="blue">15</text>
+  <rect x="291" y="111" width="42" height="32" rx="6" class="bfill blue-ln" stroke-width="1.2"/>
+  <text x="312" y="133.12" font-size="18" font-weight="580" text-anchor="middle" class="blue">5</text>
+  <text x="16" y="174" font-size="16" font-weight="600" text-anchor="start" class="mint">交单</text>
+  <rect x="87" y="181" width="105" height="36" rx="6" class="mfill mint-ln" stroke-width="1.2"/>
+  <text x="139.5" y="204.44" font-size="16" font-weight="580" text-anchor="middle" class="mint">CSV × 3</text>
+  <rect x="348" y="181" width="87" height="36" rx="6" class="mfill mint-ln" stroke-width="1.2"/>
+  <text x="391.5" y="204.44" font-size="16" font-weight="580" text-anchor="middle" class="mint">JSON × 1</text>
+  <text x="18" y="246" font-size="16" font-weight="480" text-anchor="start" class="muted">第一次保留三个 ID，第二次只保留 fast。</text>
+</svg>

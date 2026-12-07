@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="363" viewBox="0 0 448 363" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">r 在两个版本里各等多久？</title>
+  <desc id="desc">串行输出为 p@6、q@8、r@10，11完成。并行两路输出 q@2、r@4、p@6，7完成。r 的读取区间分别为9到11、3到5。</desc>
+  <style>
+    text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
+    .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
+    .blue {fill:#235786} .mint {fill:#096755} .amber {fill:#90501b}
+    .bfill {fill:#e2edf9} .mfill {fill:#dff2e9} .afill {fill:#fbead5}
+    .grid {stroke:#b8c8d2} .blue-ln {stroke:#235786} .mint-ln {stroke:#096755} .amber-ln {stroke:#90501b}
+    @media (prefers-color-scheme: dark) {
+      .bg {fill:#192735} .ink {fill:#edf4fa} .muted {fill:#bed0db}
+      .blue {fill:#afd0f8} .mint {fill:#92dfc2} .amber {fill:#f8cc92}
+      .bfill {fill:#243d56} .mfill {fill:#183e35} .afill {fill:#4b3521}
+      .grid {stroke:#4c6373} .blue-ln {stroke:#afd0f8} .mint-ln {stroke:#92dfc2} .amber-ln {stroke:#f8cc92}
+    }
+  </style>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="blue"/></marker>
+    <marker id="arrow-mint" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="mint"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="361" rx="12" class="bg grid" stroke-width="1.2"/>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">r 在两个版本里各等多久？</text>
+  <text x="18" y="65" font-size="16" font-weight="570" text-anchor="start" class="muted">帧</text>
+  <text x="128" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">0</text>
+  <path d="M128 74 L128 293" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="178" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">2</text>
+  <path d="M178 74 L178 293" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="203" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">3</text>
+  <path d="M203 74 L203 293" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="228" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">4</text>
+  <path d="M228 74 L228 293" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="253" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">5</text>
+  <path d="M253 74 L253 293" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="278" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">6</text>
+  <path d="M278 74 L278 293" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="303" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">7</text>
+  <path d="M303 74 L303 293" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="328" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">8</text>
+  <path d="M328 74 L328 293" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="353" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">9</text>
+  <path d="M353 74 L353 293" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="378" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">10</text>
+  <path d="M378 74 L378 293" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="403" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">11</text>
+  <path d="M403 74 L403 293" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="16" y="106" font-size="16" font-weight="590" text-anchor="start" class="blue">外层字母</text>
+  <path d="M128 100 L203 100" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+  <circle cx="128" cy="100" r="10" class="bfill blue-ln" stroke-width="1.6"/>
+  <text x="128" y="105" font-size="14" font-weight="600" text-anchor="middle" class="blue">p</text>
+  <circle cx="153" cy="100" r="10" class="bfill blue-ln" stroke-width="1.6"/>
+  <text x="153" y="105" font-size="14" font-weight="600" text-anchor="middle" class="blue">q</text>
+  <circle cx="178" cy="100" r="10" class="bfill blue-ln" stroke-width="1.6"/>
+  <text x="178" y="105" font-size="14" font-weight="600" text-anchor="middle" class="blue">r</text>
+  <path d="M203 90 L203 110" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
+  <text x="16" y="150" font-size="16" font-weight="590" text-anchor="start" class="mint">串行结果</text>
+  <path d="M128 144 L403 144" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+  <circle cx="278" cy="144" r="10" class="mfill mint-ln" stroke-width="1.6"/>
+  <text x="278" y="149" font-size="14" font-weight="600" text-anchor="middle" class="mint">p</text>
+  <circle cx="328" cy="144" r="10" class="mfill mint-ln" stroke-width="1.6"/>
+  <text x="328" y="149" font-size="14" font-weight="600" text-anchor="middle" class="mint">q</text>
+  <circle cx="378" cy="144" r="10" class="mfill mint-ln" stroke-width="1.6"/>
+  <text x="378" y="149" font-size="14" font-weight="600" text-anchor="middle" class="mint">r</text>
+  <path d="M403 134 L403 154" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
+  <text x="16" y="194" font-size="16" font-weight="590" text-anchor="start" class="amber">两路结果</text>
+  <path d="M128 188 L303 188" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+  <circle cx="178" cy="188" r="10" class="afill amber-ln" stroke-width="1.6"/>
+  <text x="178" y="193" font-size="14" font-weight="600" text-anchor="middle" class="amber">q</text>
+  <circle cx="228" cy="188" r="10" class="afill amber-ln" stroke-width="1.6"/>
+  <text x="228" y="193" font-size="14" font-weight="600" text-anchor="middle" class="amber">r</text>
+  <circle cx="278" cy="188" r="10" class="afill amber-ln" stroke-width="1.6"/>
+  <text x="278" y="193" font-size="14" font-weight="600" text-anchor="middle" class="amber">p</text>
+  <path d="M303 178 L303 198" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
+  <text x="16" y="238" font-size="16" font-weight="590" text-anchor="start" class="mint">r · 串行</text>
+  <path d="M353 232 L403 232" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+  <text x="353" y="238" font-size="21" font-weight="710" text-anchor="middle" class="mint">^</text>
+  <text x="403" y="238" font-size="21" font-weight="710" text-anchor="middle" class="amber">!</text>
+  <text x="16" y="282" font-size="16" font-weight="590" text-anchor="start" class="amber">r · 两路</text>
+  <path d="M203 276 L253 276" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+  <text x="203" y="282" font-size="21" font-weight="710" text-anchor="middle" class="amber">^</text>
+  <text x="253" y="282" font-size="21" font-weight="710" text-anchor="middle" class="amber">!</text>
+  <path d="M18 329 L430 329" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
+  <text x="17" y="352" font-size="15" font-weight="500" text-anchor="start" class="muted">r 已在帧 2 入队。工时从真正订阅它才开始。</text>
+</svg>

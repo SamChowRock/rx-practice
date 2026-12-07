@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="230" viewBox="0 0 448 230" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">为什么最后一个相同的键仍能通过？</title>
+  <desc id="desc">按对象的 key 比较，输入 a1、a2、b、a1。输出是 a1、b、a1；a2 因为与最近放行的 a1 同键而被跳过，最后的 a1 相邻的是 b，仍能通过。</desc>
+  <style>
+    svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
+    text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .paper { fill: var(--paper) } .ink { fill: var(--ink) } .muted { fill: var(--muted) }
+    .blue { fill: var(--blue) } .green { fill: var(--green) } .purple { fill: var(--purple) } .red { fill: var(--red) }
+    .bg-blue { fill: var(--pale-blue) } .bg-green { fill: var(--pale-green) } .bg-purple { fill: var(--pale-purple) } .bg-red { fill: var(--pale-red) }
+    .s-grid { stroke: var(--grid) } .s-ink { stroke: var(--ink) } .s-muted { stroke: var(--muted) }
+    .s-blue { stroke: var(--blue) } .s-green { stroke: var(--green) } .s-purple { stroke: var(--purple) } .s-red { stroke: var(--red) }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper: #192735; --ink: #edf4fa; --muted: #c0d1df; --grid: #4b6273; --blue: #accffa; --pale-blue: #243d56; --green: #92dfc2; --pale-green: #193e39; --purple: #d6c2f5; --pale-purple: #393246; --red: #ffbd9c; --pale-red: #4e332e; }
+    }
+  </style>
+  <rect x="1" y="1" width="446" height="228" rx="11" class="paper s-grid" stroke-width="1"/>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">为什么最后一个相同的键仍能通过？</text>
+  <path d="M126 53L126 158" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <path d="M201 53L201 158" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <path d="M276 53L276 158" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <path d="M352 53L352 158" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="17" y="85" text-anchor="start" class="ink" font-size="17" font-weight="620">输入</text>
+  <text x="17" y="144" text-anchor="start" class="ink" font-size="17" font-weight="620">按键比较</text>
+  <path d="M98 79L398 79" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M98 138L398 138" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="126" cy="79" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="126" y="85" text-anchor="middle" class="blue" font-size="17" font-weight="680">a₁</text>
+  <circle cx="201" cy="79" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="201" y="85" text-anchor="middle" class="blue" font-size="17" font-weight="680">a₂</text>
+  <circle cx="276" cy="79" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="276" y="85" text-anchor="middle" class="blue" font-size="17" font-weight="680">b</text>
+  <circle cx="352" cy="79" r="14" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="352" y="85" text-anchor="middle" class="blue" font-size="17" font-weight="680">a₁</text>
+  <circle cx="126" cy="138" r="14" class="bg-green s-green" stroke-width="2"/>
+  <text x="126" y="144" text-anchor="middle" class="green" font-size="17" font-weight="680">a₁</text>
+  <circle cx="276" cy="138" r="14" class="bg-green s-green" stroke-width="2"/>
+  <text x="276" y="144" text-anchor="middle" class="green" font-size="17" font-weight="680">b</text>
+  <circle cx="352" cy="138" r="14" class="bg-green s-green" stroke-width="2"/>
+  <text x="352" y="144" text-anchor="middle" class="green" font-size="17" font-weight="680">a₁</text>
+  <path d="M398 69L398 89" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M398 128L398 148" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 173L430 173" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="198" text-anchor="start" class="muted" font-size="17" font-weight="520">a₁、a₂ 是两个对象，它们的键都是 a。</text>
+  <text x="18" y="220" text-anchor="start" class="muted" font-size="17" font-weight="520">最后一次 a₁ 到达时，上次放行的是 b。</text>
+</svg>

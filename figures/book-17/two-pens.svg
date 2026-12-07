@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="275" viewBox="0 0 448 275" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">交出 q 和看见 q 同帧吗？</title>
+  <desc id="desc">来源在1交p、4交q、5读完。延后两帧投递，完整结果在3得p、6得q并完成。5主动退订当轮只得p。</desc>
+  <style>
+    text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
+    .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
+    .blue {fill:#235786} .mint {fill:#096755} .amber {fill:#90501b}
+    .bfill {fill:#e2edf9} .mfill {fill:#dff2e9} .afill {fill:#fbead5}
+    .grid {stroke:#b8c8d2} .blue-ln {stroke:#235786} .mint-ln {stroke:#096755} .amber-ln {stroke:#90501b}
+    @media (prefers-color-scheme: dark) {
+      .bg {fill:#192735} .ink {fill:#edf4fa} .muted {fill:#bed0db}
+      .blue {fill:#afd0f8} .mint {fill:#92dfc2} .amber {fill:#f8cc92}
+      .bfill {fill:#243d56} .mfill {fill:#183e35} .afill {fill:#4b3521}
+      .grid {stroke:#4c6373} .blue-ln {stroke:#afd0f8} .mint-ln {stroke:#92dfc2} .amber-ln {stroke:#f8cc92}
+    }
+  </style>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="blue"/></marker>
+    <marker id="arrow-mint" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="mint"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="amber"/></marker>
+  </defs>
+  <rect x="1" y="1" width="446" height="273" rx="12" class="bg grid" stroke-width="1.2"/>
+  <text x="18" y="32" font-size="23" font-weight="650" text-anchor="start" class="ink">交出 q 和看见 q 同帧吗？</text>
+  <text x="18" y="65" font-size="16" font-weight="570" text-anchor="start" class="muted">帧</text>
+  <text x="128" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">0</text>
+  <path d="M128 74 L128 205" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="173.83" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">1</text>
+  <path d="M173.83 74 L173.83 205" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="219.67" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">2</text>
+  <path d="M219.67 74 L219.67 205" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="265.5" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">3</text>
+  <path d="M265.5 74 L265.5 205" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="311.33" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">4</text>
+  <path d="M311.33 74 L311.33 205" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="357.17" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">5</text>
+  <path d="M357.17 74 L357.17 205" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="403" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">6</text>
+  <path d="M403 74 L403 205" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="16" y="106" font-size="16" font-weight="590" text-anchor="start" class="blue">来源交出</text>
+  <path d="M128 100 L357.17 100" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+  <circle cx="173.83" cy="100" r="10" class="bfill blue-ln" stroke-width="1.6"/>
+  <text x="173.83" y="105" font-size="14" font-weight="600" text-anchor="middle" class="blue">p</text>
+  <circle cx="311.33" cy="100" r="10" class="bfill blue-ln" stroke-width="1.6"/>
+  <text x="311.33" y="105" font-size="14" font-weight="600" text-anchor="middle" class="blue">q</text>
+  <path d="M357.17 90 L357.17 110" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
+  <text x="16" y="150" font-size="16" font-weight="590" text-anchor="start" class="mint">收到 · 全程</text>
+  <path d="M128 144 L403 144" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+  <circle cx="265.5" cy="144" r="10" class="mfill mint-ln" stroke-width="1.6"/>
+  <text x="265.5" y="149" font-size="14" font-weight="600" text-anchor="middle" class="mint">p</text>
+  <rect x="383.5" y="131" width="39" height="26" rx="6" class="mfill mint-ln" stroke-width="1.2"/>
+  <text x="403" y="148.76" font-size="14" font-weight="580" text-anchor="middle" class="mint">q |</text>
+  <text x="16" y="194" font-size="16" font-weight="590" text-anchor="start" class="amber">收到 · 早退</text>
+  <path d="M128 188 L357.17 188" class="amber-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+  <circle cx="265.5" cy="188" r="10" class="afill amber-ln" stroke-width="1.6"/>
+  <text x="265.5" y="193" font-size="14" font-weight="600" text-anchor="middle" class="amber">p</text>
+  <text x="357.17" y="194" font-size="21" font-weight="710" text-anchor="middle" class="amber">!</text>
+  <path d="M18 241 L430 241" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
+  <text x="17" y="264" font-size="15" font-weight="500" text-anchor="start" class="muted">两种读者都在 3 收到 p，帧 5 的动作才分开。</text>
+</svg>

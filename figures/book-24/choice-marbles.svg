@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="354" viewBox="0 0 448 354" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">同一个镜像文件，哪一行能收到？</title>
+  <desc id="desc">主站第 1 刻交 H、第 8 刻交 F，镜像第 3 刻交 H、第 5 刻交 F。先 race 再滤时第 8 刻才有文件。先筛选合格文件再取一份则在第 5 刻交付，主站读取也于当刻退出。</desc>
+  <style>
+    svg { --paper: #f8fafb; --ink: #213646; --muted: #486170; --grid: #becdd5; --blue: #225a87; --pale-blue: #e2eff9; --green: #0a6855; --pale-green: #dcf2e9; --purple: #62467e; --pale-purple: #eee8f6; --red: #9c422c; --pale-red: #fae8df; }
+    text { font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .paper { fill: var(--paper) } .ink { fill: var(--ink) } .muted { fill: var(--muted) }
+    .blue { fill: var(--blue) } .green { fill: var(--green) } .purple { fill: var(--purple) } .red { fill: var(--red) }
+    .bg-blue { fill: var(--pale-blue) } .bg-green { fill: var(--pale-green) } .bg-purple { fill: var(--pale-purple) } .bg-red { fill: var(--pale-red) }
+    .s-grid { stroke: var(--grid) } .s-ink { stroke: var(--ink) } .s-muted { stroke: var(--muted) }
+    .s-blue { stroke: var(--blue) } .s-green { stroke: var(--green) } .s-purple { stroke: var(--purple) } .s-red { stroke: var(--red) }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper: #192735; --ink: #edf4fa; --muted: #c0d1df; --grid: #4b6273; --blue: #accffa; --pale-blue: #243d56; --green: #92dfc2; --pale-green: #193e39; --purple: #d6c2f5; --pale-purple: #393246; --red: #ffbd9c; --pale-red: #4e332e; }
+    }
+  </style>
+  <rect x="1" y="1" width="446" height="352" rx="11" class="paper s-grid" stroke-width="1"/>
+  <text x="18" y="35" text-anchor="start" class="ink" font-size="23" font-weight="660">同一个镜像文件，哪一行能收到？</text>
+  <text x="137" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">1</text>
+  <path d="M137 85L137 284" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="212" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">3</text>
+  <path d="M212 85L212 284" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="292" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">5</text>
+  <path d="M292 85L292 284" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="394" y="75" text-anchor="middle" class="muted" font-size="17" font-weight="570">8</text>
+  <path d="M394 85L394 284" fill="none" class="s-grid" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="16" y="116" text-anchor="start" class="ink" font-size="16.5" font-weight="620">主站输入</text>
+  <text x="16" y="160" text-anchor="start" class="ink" font-size="16.5" font-weight="620">镜像输入</text>
+  <text x="16" y="206" text-anchor="start" class="ink" font-size="16.5" font-weight="620">先选站</text>
+  <text x="16" y="246" text-anchor="start" class="ink" font-size="16.5" font-weight="620">先筛文件</text>
+  <text x="16" y="287" text-anchor="start" class="ink" font-size="16.5" font-weight="620">主站读取</text>
+  <path d="M100 110L416 110" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 154L416 154" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="137" cy="110" r="13" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="137" y="116" text-anchor="middle" class="blue" font-size="17" font-weight="680">H</text>
+  <rect x="380" y="95" width="28" height="30" rx="6" class="bg-green s-green" stroke-width="1.5"/>
+  <text x="394.0" y="116.0" text-anchor="middle" class="green" font-size="17" font-weight="630">F</text>
+  <circle cx="212" cy="154" r="13" class="bg-blue s-blue" stroke-width="2"/>
+  <text x="212" y="160" text-anchor="middle" class="blue" font-size="17" font-weight="680">H</text>
+  <rect x="278" y="139" width="28" height="30" rx="6" class="bg-green s-green" stroke-width="1.5"/>
+  <text x="292.0" y="160.0" text-anchor="middle" class="green" font-size="17" font-weight="630">F</text>
+  <path d="M416 100L416 120" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M416 144L416 164" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 200L414 200" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="380" y="185" width="28" height="30" rx="6" class="bg-green s-green" stroke-width="1.5"/>
+  <text x="394.0" y="206.0" text-anchor="middle" class="green" font-size="17" font-weight="630">F</text>
+  <path d="M414 190L414 210" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 240L312 240" fill="none" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="278" y="225" width="28" height="30" rx="6" class="bg-green s-green" stroke-width="1.5"/>
+  <text x="292.0" y="246.0" text-anchor="middle" class="green" font-size="17" font-weight="630">F</text>
+  <path d="M312 230L312 250" fill="none" class="s-purple" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="100" y="274.0" width="192" height="14" rx="4" class="bg-blue s-blue" stroke-width="1.8"/>
+  <path d="M292 271L292 291" fill="none" class="s-blue" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 307L430 307" fill="none" class="s-grid" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="331" text-anchor="start" class="muted" font-size="17" font-weight="520">H 是头部，F 是 R7 文件或交出的正文。</text>
+</svg>

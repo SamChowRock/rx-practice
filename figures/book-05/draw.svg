@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="296" viewBox="0 0 448 296" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">第二帧为什么差 40 毫秒？</title>
+  <desc id="desc">auditTime 从首项开窗，sampleTime 从订阅固定周期取样；同在150画B，前者340画C、后者300画C。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="294" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">第二帧为什么差 40 毫秒？</text>
+  <text x="155" y="67" fill="var(--dim)" font-size="16" font-weight="600" text-anchor="middle">150</text>
+  <text x="233" y="67" fill="var(--dim)" font-size="16" font-weight="600" text-anchor="middle">190</text>
+  <text x="312" y="67" fill="var(--dim)" font-size="16" font-weight="600" text-anchor="middle">300</text>
+  <text x="390" y="67" fill="var(--dim)" font-size="16" font-weight="600" text-anchor="middle">340</text>
+  <rect x="15" y="79" width="418" height="40" rx="6" fill="var(--pale)" stroke="var(--pale)"/>
+  <text x="23" y="105" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">到达的值</text>
+  <text x="155" y="105" fill="var(--dim)" font-size="17" font-weight="580" text-anchor="middle">—</text>
+  <text x="233" y="105" fill="var(--blue)" font-size="17" font-weight="580" text-anchor="middle">C</text>
+  <text x="312" y="105" fill="var(--dim)" font-size="17" font-weight="580" text-anchor="middle">—</text>
+  <text x="390" y="105" fill="var(--dim)" font-size="17" font-weight="580" text-anchor="middle">—</text>
+  <text x="23" y="156" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">输入开窗</text>
+  <text x="155" y="156" fill="var(--green)" font-size="17" font-weight="580" text-anchor="middle">画 B</text>
+  <text x="233" y="156" fill="var(--green)" font-size="17" font-weight="580" text-anchor="middle">约帧</text>
+  <text x="312" y="156" fill="var(--dim)" font-size="17" font-weight="580" text-anchor="middle">—</text>
+  <text x="390" y="156" fill="var(--green)" font-size="17" font-weight="580" text-anchor="middle">画 C</text>
+  <rect x="15" y="181" width="418" height="40" rx="6" fill="var(--pale)" stroke="var(--pale)"/>
+  <text x="23" y="207" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">固定节拍</text>
+  <text x="155" y="207" fill="var(--purple)" font-size="17" font-weight="580" text-anchor="middle">画 B</text>
+  <text x="233" y="207" fill="var(--purple)" font-size="17" font-weight="580" text-anchor="middle">记 C</text>
+  <text x="312" y="207" fill="var(--purple)" font-size="17" font-weight="580" text-anchor="middle">画 C</text>
+  <text x="390" y="207" fill="var(--dim)" font-size="17" font-weight="580" text-anchor="middle">—</text>
+  <path d="M 19 257 L 429 257" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="19" y="281" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">横向是毫秒。同一列的两行对应同一时刻。</text>
+</svg>

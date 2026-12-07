@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="276" viewBox="0 0 448 276" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">一次回调和持续通知怎样接入？</title>
+  <desc id="desc">单次成功回调把值交一项并完成。Node 的错误槽让该次读取失败。持续注册可以交 A、B，直到主动退出才注销。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="274" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">一次回调和持续通知怎样接入？</text>
+  <text x="129" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">订阅</text>
+  <path d="M 129 78 L 129 199" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="221" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">首次回调</text>
+  <path d="M 221 78 L 221 199" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="314" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">又一次</text>
+  <path d="M 314 78 L 314 199" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="407" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">退出</text>
+  <path d="M 407 78 L 407 199" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="18" y="103" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">一次成功</text>
+  <path d="M 129 98 L 239 98" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="221" cy="98" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
+  <text x="221" y="103" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">A</text>
+  <path d="M 239 88 L 239 108" stroke="var(--green)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="152" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">报告失败</text>
+  <path d="M 129 147 L 221 147" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 214 140 L 228 154" stroke="var(--amber)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 214 154 L 228 140" stroke="var(--amber)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="18" y="201" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">持续通知</text>
+  <path d="M 129 196 L 407 196" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="221" cy="196" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="221" y="201" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">A</text>
+  <circle cx="314" cy="196" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
+  <text x="314" y="201" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">B</text>
+  <path d="M 407 186 L 407 206" stroke="var(--blue)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 407 186 L 400 186" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 407 206 L 400 206" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 19 239 L 429 239" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="19" y="263" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">右括号是主动退订。失败或完成已经结束了该行。</text>
+</svg>
