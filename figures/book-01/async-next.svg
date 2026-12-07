@@ -38,6 +38,6 @@
   <circle cx="407" cy="196" r="14" stroke="var(--purple)" stroke-width="2" fill="var(--paper)"/>
   <text x="407" y="201" fill="var(--purple)" font-size="16" font-weight="650" text-anchor="middle">续</text>
   <path d="M 19 239 L 429 239" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <text x="19" y="263" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">横排格只表示执行先后。续 A 和续 B 都在同步这段代</text>
-  <text x="19" y="286" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">码结束之后。</text>
+  <text x="19" y="263" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">从左往右读，A 和 B 都先运行到 await。</text>
+  <text x="19" y="286" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">来源报告读完以后，两个回调才各自继续。</text>
 </svg>

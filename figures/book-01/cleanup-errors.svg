@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="308" viewBox="0 0 448 308" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">清理时遇到错误，程序接着往哪走？</title>
+  <desc id="desc">调用 unsubscribe 后依次尝试三项。断开连接和关闭文件都抛错，记收尾仍执行。三项尝试完，调用者才收到包含两个原因的 UnsubscriptionError。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="306" fill="var(--paper)" stroke="var(--grid)" rx="12"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="21" font-weight="680" text-anchor="start">清理时遇到错误，程序接着往哪走？</text>
+  <path d="M44 75 L44 228" fill="none" stroke="var(--grid)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="44" cy="79" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--amber)"/>
+  <text x="44" y="85" fill="var(--amber)" font-size="17" font-weight="670" text-anchor="middle">1</text>
+  <text x="74" y="85" fill="var(--ink)" font-size="17" font-weight="620" text-anchor="start">断开连接</text>
+  <text x="219" y="85" fill="var(--amber)" font-size="16" font-weight="500" text-anchor="start">失败，留下第一个原因</text>
+  <circle cx="44" cy="126" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--amber)"/>
+  <text x="44" y="132" fill="var(--amber)" font-size="17" font-weight="670" text-anchor="middle">2</text>
+  <text x="74" y="132" fill="var(--ink)" font-size="17" font-weight="620" text-anchor="start">关闭文件</text>
+  <text x="219" y="132" fill="var(--amber)" font-size="16" font-weight="500" text-anchor="start">失败，留下第二个原因</text>
+  <circle cx="44" cy="173" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--green)"/>
+  <text x="44" y="179" fill="var(--green)" font-size="17" font-weight="670" text-anchor="middle">3</text>
+  <text x="74" y="179" fill="var(--ink)" font-size="17" font-weight="620" text-anchor="start">记收尾</text>
+  <text x="219" y="179" fill="var(--green)" font-size="16" font-weight="500" text-anchor="start">照常执行</text>
+  <circle cx="44" cy="220" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--purple)"/>
+  <text x="44" y="226" fill="var(--purple)" font-size="17" font-weight="670" text-anchor="middle">4</text>
+  <text x="74" y="226" fill="var(--ink)" font-size="17" font-weight="620" text-anchor="start">回到调用者</text>
+  <text x="219" y="226" fill="var(--purple)" font-size="16" font-weight="500" text-anchor="start">收到含两个原因的异常</text>
+  <path d="M18 248 L430 248" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="270" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">顺着数字往下读，前两步失败以后还会走到第三步。</text>
+  <text x="18" y="292" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">这些数字数清理步骤，每一步都只尝试一次。</text>
+</svg>
