@@ -58,7 +58,7 @@ const failure = run('详情 B 出错', f => mergeMap(f, 2), ['15 B 失败'], tru
 assert.ok(failure.includes('15 清理 A') && failure.includes('15 清理 B'));
 assert.ok(!failure.some(e => e.endsWith('订阅 C')));
 
-function searchWhileTyping(aDuration: number) {
+function searchWhileTyping(aDuration: number, repeatB = false) {
   const clock = new VirtualTimeScheduler();
   const keys = new Subject<string>();
   const query = (key: string) => timer(key === 'A' ? aDuration : 5, clock).pipe(map(() => key));
@@ -71,16 +71,16 @@ function searchWhileTyping(aDuration: number) {
   }
   const parallel = record(confirmed.pipe(mergeMap(query)));
   const switchOnConfirmation = record(confirmed.pipe(switchMap(query)));
-  const switchOnEdit = record(keys.pipe(
-    distinctUntilChanged(),
-    switchMap(key => timer(5, clock).pipe(switchMap(() => query(key)))),
-  ));
+  const waitThenQuery = (key: string) => timer(5, clock).pipe(switchMap(() => query(key)));
+  const switchOnEveryEdit = record(keys.pipe(switchMap(waitThenQuery)));
+  const switchOnEdit = record(keys.pipe(distinctUntilChanged(), switchMap(waitThenQuery)));
 
   clock.schedule(() => keys.next('A'), 0);
   clock.schedule(() => keys.next('B'), 20);
+  if (repeatB) clock.schedule(() => keys.next('B'), 21);
   clock.schedule(() => keys.complete(), 60);
   clock.flush();
-  return { parallel, switchOnConfirmation, switchOnEdit };
+  return { parallel, switchOnConfirmation, switchOnEveryEdit, switchOnEdit };
 }
 
 const lateReply = searchWhileTyping(40);
@@ -95,6 +95,11 @@ const duringPause = searchWhileTyping(17);
 assert.deepEqual(duringPause.switchOnConfirmation, ['22 A', '30 B']);
 assert.deepEqual(duringPause.switchOnEdit, ['30 B']);
 console.log('等待新词确认再切', duringPause.switchOnConfirmation, '改词立即切', duringPause.switchOnEdit);
+
+const repeatedWord = searchWhileTyping(17, true);
+assert.deepEqual(repeatedWord.switchOnEveryEdit, ['31 B']);
+assert.deepEqual(repeatedWord.switchOnEdit, ['30 B']);
+console.log('输入框连续报 B', repeatedWord.switchOnEveryEdit, repeatedWord.switchOnEdit);
 
 const button = new EventTarget();
 const tasks = new Subject<string>();

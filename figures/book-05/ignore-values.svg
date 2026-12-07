@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="448" height="299" viewBox="0 0 448 299" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="276" viewBox="0 0 448 276" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">只传递来源怎样结束</title>
   <desc id="desc">输入先交 A、B 再读完。ignoreElements 略过两项，原样传递完成；若在第二项处失败，失败仍传到下游。</desc>
   <style>
@@ -6,7 +6,7 @@
     :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
     @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
   </style>
-  <rect x="1" y="1" width="446" height="297" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <rect x="1" y="1" width="446" height="274" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
   <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">只传递来源怎样结束</text>
   <text x="129" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">来 A</text>
   <path d="M 129 78 L 129 199" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
@@ -29,6 +29,5 @@
   <path d="M 261 189 L 275 203" stroke="var(--amber)" stroke-width="3" fill="none" stroke-linecap="round"/>
   <path d="M 261 203 L 275 189" stroke="var(--amber)" stroke-width="3" fill="none" stroke-linecap="round"/>
   <path d="M 19 239 L 429 239" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <text x="19" y="263" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">只想用一个来源的结束作为后续工作的起点时，可以略</text>
-  <text x="19" y="286" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">去它的值。</text>
+  <text x="19" y="263" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">竖线代表完成，叉代表失败。</text>
 </svg>

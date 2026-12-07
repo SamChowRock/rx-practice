@@ -1,63 +1,83 @@
 import assert from 'node:assert/strict';
 import {
-  Subject, VirtualTimeScheduler, buffer, debounceTime, filter, map, sample,
-  scan, takeUntil, timestamp,
+  Observable, Subject, VirtualTimeScheduler, debounceTime, sample, scan, tap, timestamp,
 } from 'rxjs';
 
-// 题 A
-{
+type Point<T> = [number, T];
+
+const turns: Point<number>[] = [[1, 40], [3, 30], [7, -20], [14, -90], [17, 10], [25, 0]];
+const move = (level: number, delta: number) => Math.max(0, Math.min(100, level + delta));
+type StageRule = (wheel: Observable<number>, beat: Observable<void>) => Observable<number>;
+
+function playStage(rule: StageRule, moves = turns) {
   const clock = new VirtualTimeScheduler();
-  const wheel = new Subject<number>(), beat = new Subject<void>();
-  const clamp = (n: number) => Math.max(0, Math.min(100, n));
-  const move = (level: number, delta: number) => clamp(level + delta);
-  const frames: [number, number][] = [], wrong: number[] = [];
-  const level = wheel.pipe(scan(move, 50));
-  level.pipe(sample(beat)).subscribe(n => frames.push([clock.now(), n]));
-  wheel.pipe(sample(beat), scan(move, 50)).subscribe(n => wrong.push(n));
-  for (const [at, delta] of [[1, 40], [3, 30], [7, -20], [14, -90], [17, 10], [25, 0]]) {
-    clock.schedule(() => wheel.next(delta), at);
-  }
+  const wheel = new Subject<number>();
+  const beat = new Subject<void>();
+  const sent: Point<number>[] = [];
+  const lights = rule(wheel, beat).subscribe(level => sent.push([clock.now(), level]));
+  for (const [at, delta] of moves) clock.schedule(() => wheel.next(delta), at);
   for (const at of [10, 20, 30, 40]) clock.schedule(() => beat.next(), at);
-  clock.schedule(() => { wheel.complete(); beat.complete(); }, 42);
+  clock.schedule(() => {
+    wheel.complete();
+    beat.complete();
+  }, 42);
   clock.flush();
-  assert.deepEqual(frames, [[10, 80], [20, 10], [30, 10]]);
-  assert.deepEqual(wrong, [30, 40, 40]);
-  assert.equal(clamp(50 + 40 + 30 - 20), 100);
-  console.log('灯光谱', frames, '先按拍取动作', wrong);
+  assert.equal(lights.closed, true);
+  return sent;
 }
 
-// 题 B
-{
-  type Call = { at: number; pitch: string };
-  type Phrase = [number, number, number, number, '确认' | '截断'];
-  function annotate(stopAt: number, submitTail: boolean) {
-    const clock = new VirtualTimeScheduler();
-    const heard = new Subject<string>(), stop = new Subject<void>();
-    const calls = heard.pipe(timestamp(clock), map(({ value, timestamp }) =>
-      ({ at: timestamp, pitch: value })));
-    const silence = calls.pipe(debounceTime(5, clock));
-    const phrases: Phrase[] = [];
-    let closing = false;
-    const confirmed = calls.pipe(buffer(silence));
-    const groups = submitTail ? calls.pipe(takeUntil(stop), buffer(silence))
-      : confirmed.pipe(takeUntil(stop));
-    groups.pipe(filter(group => group.length > 0)).subscribe((group: Call[]) => {
-      phrases.push([clock.now(), group[0].at, group[group.length - 1].at,
-        group.length, closing ? '截断' : '确认']);
-    });
-    for (const [at, pitch] of [[2, '低'], [4, '低'], [8, '高'], [16, '高'], [23, '低']] as const) {
-      clock.schedule(() => heard.next(pitch), at);
-    }
-    clock.schedule(() => {
-      closing = true;
-      stop.next();
-    }, stopAt);
-    clock.flush();
-    return phrases;
+const stageRule: StageRule = (wheel, beat) => wheel.pipe(scan(move, 50), sample(beat));
+const frames = playStage(stageRule);
+assert.deepEqual(frames, [[10, 80], [20, 10], [30, 10]]);
+assert.deepEqual(playStage(stageRule, turns.slice(0, -1)), [[10, 80], [20, 10]]);
+const sampledFirst = playStage((wheel, beat) => wheel.pipe(sample(beat), scan(move, 50)));
+assert.deepEqual(sampledFirst, [[10, 30], [20, 40], [30, 40]]);
+assert.equal(move(50, 40 + 30 - 20), 100);
+const levels: Point<number>[] = [[1, 90], [3, 100], [7, 80], [14, 0], [17, 10], [25, 10]];
+assert.deepEqual(playStage((slider, beat) => slider.pipe(sample(beat)), levels), frames);
+console.log('灯具收到的指令', frames, '先取位移再累计', sampledFirst);
+
+type Mark = '确认' | '截断';
+type Phrase = [first: number, last: number, count: number, submitted: number, mark: Mark];
+const recording: Point<string>[] = [[2, '低'], [4, '低'], [8, '高'], [16, '高'], [23, '低']];
+
+function listen(
+  heard: Observable<string>, clock: VirtualTimeScheduler,
+  submit: (phrase: Phrase) => void, keepTail: boolean,
+) {
+  let times: number[] = [];
+  function write(mark: Mark) {
+    if (times.length === 0) return;
+    submit([times[0], times[times.length - 1], times.length, clock.now(), mark]);
+    times = [];
   }
-  const firstTwo: Phrase[] = [[13, 2, 8, 3, '确认'], [21, 16, 16, 1, '确认']];
-  assert.deepEqual(annotate(32, false), [...firstTwo, [28, 23, 23, 1, '确认']]);
-  assert.deepEqual(annotate(26, false), firstTwo);
-  assert.deepEqual(annotate(26, true), [...firstTwo, [26, 23, 23, 1, '截断']]);
-  console.log('鸟鸣分句', annotate(32, false));
+  const ear = heard.pipe(
+    timestamp(clock),
+    tap(call => times.push(call.timestamp)),
+    debounceTime(5, clock),
+  ).subscribe(() => write('确认'));
+  return () => {
+    ear.unsubscribe();
+    if (keepTail) write('截断');
+  };
 }
+
+function playBirds(stopAt: number, keepTail: boolean, notes = recording) {
+  const clock = new VirtualTimeScheduler();
+  const heard = new Subject<string>();
+  const phrases: Phrase[] = [];
+  const stop = listen(heard, clock, phrase => phrases.push(phrase), keepTail);
+  for (const [at, pitch] of notes) clock.schedule(() => heard.next(pitch), at);
+  clock.schedule(stop, stopAt);
+  clock.schedule(() => heard.next('高'), stopAt + 1);
+  clock.flush();
+  return phrases;
+}
+
+const firstTwo: Phrase[] = [[2, 8, 3, 13, '确认'], [16, 16, 1, 21, '确认']];
+assert.deepEqual(playBirds(32, false), [...firstTwo, [23, 23, 1, 28, '确认']]);
+assert.deepEqual(playBirds(26, false), firstTwo);
+assert.deepEqual(playBirds(26, true), [...firstTwo, [23, 23, 1, 26, '截断']]);
+assert.deepEqual(playBirds(12, false, [[1, '低'], [3, '低']]), [[1, 3, 2, 8, '确认']]);
+assert.deepEqual(playBirds(1, true, []), []);
+console.log('32 格收纸', playBirds(32, false), '26 格收半句', playBirds(26, true));

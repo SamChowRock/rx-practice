@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="322" viewBox="0 0 448 322" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">手动送 B 时，哪扇窗开着？</title>
+  <desc id="desc">主窗口从 A 之前就开始听，预览窗从 A 和 B 之间加入，两扇窗一起得到 B 并完成。结束后重开预览窗，只得到完成。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="320" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="17" y="33" fill="var(--ink)" font-size="22" font-weight="600" text-anchor="start">手动送 B 时，哪扇窗开着？</text>
+  <text x="108" y="64" fill="var(--dim)" font-size="13" font-weight="600" text-anchor="middle">开主窗口</text>
+  <path d="M 108 74 L 108 246" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <text x="172" y="64" fill="var(--dim)" font-size="13" font-weight="600" text-anchor="middle">发 A</text>
+  <path d="M 172 74 L 172 246" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <text x="231" y="64" fill="var(--dim)" font-size="13" font-weight="600" text-anchor="middle">开预览窗</text>
+  <path d="M 231 74 L 231 246" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <text x="290" y="64" fill="var(--dim)" font-size="13" font-weight="600" text-anchor="middle">发 B</text>
+  <path d="M 290 74 L 290 246" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <text x="349" y="64" fill="var(--dim)" font-size="13" font-weight="600" text-anchor="middle">读完</text>
+  <path d="M 349 74 L 349 246" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <text x="407" y="64" fill="var(--dim)" font-size="13" font-weight="600" text-anchor="middle">再打开</text>
+  <path d="M 407 74 L 407 246" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <text x="15" y="101" fill="var(--ink)" font-size="15" font-weight="600" text-anchor="start">手动输入</text>
+  <path d="M 100 96 L 349 96" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="172" cy="96" r="12" fill="var(--paper)" stroke="var(--purple)" stroke-width="2"/>
+  <text x="172" y="101" fill="var(--purple)" font-size="15" font-weight="600" text-anchor="middle">A</text>
+  <circle cx="290" cy="96" r="12" fill="var(--paper)" stroke="var(--purple)" stroke-width="2"/>
+  <text x="290" y="101" fill="var(--purple)" font-size="15" font-weight="600" text-anchor="middle">B</text>
+  <path d="M 349 87 L 349 105" fill="none" stroke="var(--purple)" stroke-width="3" stroke-linecap="round"/>
+  <text x="15" y="147" fill="var(--ink)" font-size="15" font-weight="600" text-anchor="start">主窗口</text>
+  <path d="M 108 142 L 349 142" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 108 133 L 108 151" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 108 133 L 113 133" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 108 151 L 113 151" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="172" cy="142" r="12" fill="var(--paper)" stroke="var(--blue)" stroke-width="2"/>
+  <text x="172" y="147" fill="var(--blue)" font-size="15" font-weight="600" text-anchor="middle">A</text>
+  <circle cx="290" cy="142" r="12" fill="var(--paper)" stroke="var(--blue)" stroke-width="2"/>
+  <text x="290" y="147" fill="var(--blue)" font-size="15" font-weight="600" text-anchor="middle">B</text>
+  <path d="M 349 133 L 349 151" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/>
+  <text x="15" y="193" fill="var(--ink)" font-size="15" font-weight="600" text-anchor="start">预览窗</text>
+  <path d="M 231 188 L 349 188" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 231 179 L 231 197" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 231 179 L 236 179" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 231 197 L 236 197" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="290" cy="188" r="12" fill="var(--paper)" stroke="var(--green)" stroke-width="2"/>
+  <text x="290" y="193" fill="var(--green)" font-size="15" font-weight="600" text-anchor="middle">B</text>
+  <path d="M 349 179 L 349 197" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round"/>
+  <text x="15" y="239" fill="var(--ink)" font-size="15" font-weight="600" text-anchor="start">重开预览窗</text>
+  <path d="M 402 234 L 411 234" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 402 225 L 402 243" fill="none" stroke="var(--amber)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 402 225 L 407 225" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 402 243 L 407 243" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 411 225 L 411 243" fill="none" stroke="var(--amber)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 18 263 L 430 263" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round"/>
+  <text x="18" y="283" fill="var(--dim)" font-size="15" font-weight="450" text-anchor="start">左括号表示加入，竖线表示收到完成。</text>
+  <text x="18" y="303" fill="var(--dim)" font-size="15" font-weight="450" text-anchor="start">沿 B 向下看，只有当时开着的两扇窗收到它。</text>
+</svg>

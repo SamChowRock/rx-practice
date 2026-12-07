@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="341" viewBox="0 0 448 341" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">都收到了回信，为什么画面会跳回去？</title>
+  <desc id="desc">0 选 A，5 选 B。15 收到 B，40 收到 A。每封都画时最终显示 A，切换时撤掉旧监听则只能画出 B。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="339" fill="var(--paper)" stroke="var(--grid)" rx="12"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="21" font-weight="680" text-anchor="start">都收到了回信，为什么画面会跳回去？</text>
+  <text x="139" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">0</text>
+  <path d="M139 79 L139 258" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="221" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">5</text>
+  <path d="M221 79 L221 258" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="307" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">15</text>
+  <path d="M307 79 L307 258" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="397" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">40</text>
+  <path d="M397 79 L397 258" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="18" y="109" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">选中任务</text>
+  <path d="M111 103 L427 103" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="139" cy="103" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--blue)"/>
+  <text x="139" y="109" fill="var(--blue)" font-size="17" font-weight="670" text-anchor="middle">A</text>
+  <circle cx="221" cy="103" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--blue)"/>
+  <text x="221" y="109" fill="var(--blue)" font-size="17" font-weight="670" text-anchor="middle">B</text>
+  <text x="18" y="156" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">收到回信</text>
+  <path d="M111 150 L427 150" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="307" cy="150" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--amber)"/>
+  <text x="307" y="156" fill="var(--amber)" font-size="17" font-weight="670" text-anchor="middle">B</text>
+  <circle cx="397" cy="150" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--amber)"/>
+  <text x="397" y="156" fill="var(--amber)" font-size="17" font-weight="670" text-anchor="middle">A</text>
+  <text x="18" y="205" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">每封都画</text>
+  <path d="M111 199 L427 199" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="307" cy="199" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--purple)"/>
+  <text x="307" y="205" fill="var(--purple)" font-size="17" font-weight="670" text-anchor="middle">B</text>
+  <circle cx="397" cy="199" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--purple)"/>
+  <text x="397" y="205" fill="var(--purple)" font-size="17" font-weight="670" text-anchor="middle">A</text>
+  <text x="18" y="253" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">只画当前</text>
+  <path d="M111 247 L427 247" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="307" cy="247" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--green)"/>
+  <text x="307" y="253" fill="var(--green)" font-size="17" font-weight="670" text-anchor="middle">B</text>
+  <path d="M18 281 L430 281" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="303" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">横轴标毫秒。向下跟着第 40 毫秒的那封 A。</text>
+  <text x="18" y="325" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">只画当前任务时，屏幕此刻仍保持先前的 B。</text>
+</svg>

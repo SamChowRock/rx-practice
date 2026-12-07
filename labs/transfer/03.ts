@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { Observable, defer, distinct, filter, from, map, pairwise, toArray } from 'rxjs'
+import { Observable, defer, distinct, filter, from, map, pairwise } from 'rxjs'
 
 function collect<T>(source: Observable<T>) {
   const values: T[] = []
@@ -107,10 +107,9 @@ if (!process.argv[2] || process.argv[2] === 'B') {
 // 题 C
 type Finish = { team: string; ms: number }
 function results(input: Finish[], disqualified: Set<string>) {
-  const [eligible] = collect(from(input).pipe(
+  const eligible = collect(from(input).pipe(
     map((card, arrival) => ({ ...card, arrival })),
     filter(card => !disqualified.has(card.team)),
-    toArray(),
   ))
   eligible.sort((a, b) => a.ms - b.ms || a.arrival - b.arrival)
   let previous: number | undefined, rank = 0

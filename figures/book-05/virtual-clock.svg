@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="448" height="299" viewBox="0 0 448 299" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="276" viewBox="0 0 448 276" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">预约、撤销和执行</title>
   <desc id="desc">在 0 约定第 4 拍做 A，又约第 2 拍做 B。走钟后先执行 B，B 把 A 撤掉，最终没有第 4 拍的输出。</desc>
   <style>
@@ -6,7 +6,7 @@
     :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
     @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
   </style>
-  <rect x="1" y="1" width="446" height="297" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <rect x="1" y="1" width="446" height="274" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
   <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">预约、撤销和执行</text>
   <text x="129" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">预约 0</text>
   <path d="M 129 78 L 129 199" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
@@ -34,6 +34,5 @@
   <circle cx="268" cy="196" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
   <text x="268" y="201" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">B</text>
   <path d="M 19 239 L 429 239" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <text x="19" y="263" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">上面两行记录工作是否仍在队列里，下面一行数真正调</text>
-  <text x="19" y="286" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">用的函数。</text>
+  <text x="19" y="263" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">两份预约同时建立，B 在第 2 拍撤掉 A。</text>
 </svg>

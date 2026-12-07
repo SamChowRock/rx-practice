@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="337" viewBox="0 0 448 337" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">换到 B，它的第一个值编号从几开始？</title>
+  <desc id="desc">同步给 A 和 B 各送 4、5。选择序号持续为 0、0、1、1，每份来源自己的值序号分别为 0、1、0、1。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="335" fill="var(--paper)" stroke="var(--grid)" rx="12"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="21" font-weight="680" text-anchor="start">换到 B，它的第一个值编号从几开始？</text>
+  <text x="145" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">先</text>
+  <path d="M145 79 L145 252" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="220" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">再</text>
+  <path d="M220 79 L220 252" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="307" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">接着</text>
+  <path d="M307 79 L307 252" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="384" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">最后</text>
+  <path d="M384 79 L384 252" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="18" y="107" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">选任务</text>
+  <path d="M119 101 L413 101" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="145" cy="101" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--blue)"/>
+  <text x="145" y="107" fill="var(--blue)" font-size="17" font-weight="670" text-anchor="middle">A</text>
+  <circle cx="307" cy="101" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--blue)"/>
+  <text x="307" y="107" fill="var(--blue)" font-size="17" font-weight="670" text-anchor="middle">B</text>
+  <path d="M413 90 L413 112" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="155" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">收到的数</text>
+  <path d="M119 149 L413 149" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="145" cy="149" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--green)"/>
+  <text x="145" y="155" fill="var(--green)" font-size="17" font-weight="670" text-anchor="middle">4</text>
+  <circle cx="220" cy="149" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--green)"/>
+  <text x="220" y="155" fill="var(--green)" font-size="17" font-weight="670" text-anchor="middle">5</text>
+  <circle cx="307" cy="149" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--green)"/>
+  <text x="307" y="155" fill="var(--green)" font-size="17" font-weight="670" text-anchor="middle">4</text>
+  <circle cx="384" cy="149" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--green)"/>
+  <text x="384" y="155" fill="var(--green)" font-size="17" font-weight="670" text-anchor="middle">5</text>
+  <path d="M413 138 L413 160" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="203" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">选择序号</text>
+  <path d="M119 197 L413 197" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="145" cy="197" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--purple)"/>
+  <text x="145" y="203" fill="var(--purple)" font-size="17" font-weight="670" text-anchor="middle">0</text>
+  <circle cx="220" cy="197" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--purple)"/>
+  <text x="220" y="203" fill="var(--purple)" font-size="17" font-weight="670" text-anchor="middle">0</text>
+  <circle cx="307" cy="197" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--purple)"/>
+  <text x="307" y="203" fill="var(--purple)" font-size="17" font-weight="670" text-anchor="middle">1</text>
+  <circle cx="384" cy="197" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--purple)"/>
+  <text x="384" y="203" fill="var(--purple)" font-size="17" font-weight="670" text-anchor="middle">1</text>
+  <path d="M413 186 L413 208" fill="none" stroke="var(--purple)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="251" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">值的序号</text>
+  <path d="M119 245 L413 245" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="145" cy="245" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--amber)"/>
+  <text x="145" y="251" fill="var(--amber)" font-size="17" font-weight="670" text-anchor="middle">0</text>
+  <circle cx="220" cy="245" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--amber)"/>
+  <text x="220" y="251" fill="var(--amber)" font-size="17" font-weight="670" text-anchor="middle">1</text>
+  <circle cx="307" cy="245" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--amber)"/>
+  <text x="307" y="251" fill="var(--amber)" font-size="17" font-weight="670" text-anchor="middle">0</text>
+  <circle cx="384" cy="245" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--amber)"/>
+  <text x="384" y="251" fill="var(--amber)" font-size="17" font-weight="670" text-anchor="middle">1</text>
+  <path d="M413 234 L413 256" fill="none" stroke="var(--amber)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 277 L430 277" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="299" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">同一列的三个数属于同一次交付，横轴只表示先后。</text>
+  <text x="18" y="321" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">B 到来时，选任务已是第 2 次，它里面的数刚从 0 起算。</text>
+</svg>

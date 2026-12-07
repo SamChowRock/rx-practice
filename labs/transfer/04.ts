@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import { EventEmitter } from 'node:events';
 import {
-  Subject, Subscription, every, filter, map, of, reduce, scan, startWith, take, takeUntil,
+  Subscription, every, filter, fromEvent, map, of, reduce, scan, startWith, take, takeUntil,
 } from 'rxjs';
 
 // 题 A
@@ -16,30 +17,37 @@ import {
     return (ranked[0] ?? 0) + (ranked[1] ?? 0);
   }
   function play(cards: [number, string, number][], bell: number | null) {
-    const desk = new Subject<Card>();
-    const ring = new Subject<void>();
+    const table = new EventEmitter();
+    const desk = fromEvent<Card>(table, 'input');
+    const ring = fromEvent(table, 'finish');
     const round = desk.pipe(takeUntil(ring));
     const pencil = round.pipe(scan(replace, blank), map(bestTwo), startWith(0));
     let second = 0;
-    const scores: [number, number][] = [], awards: number[] = [], lights: number[] = [];
+    const scores: [number, number][] = [], lights: number[] = [];
+    const awards: { 分数: number; 达标: boolean }[] = [];
     const signedAt: number[] = [];
     const owner = new Subscription();
     owner.add(pencil.subscribe(n => scores.push([second, n])));
     owner.add(pencil.pipe(filter(n => n >= 8), take(1)).subscribe(() => lights.push(second)));
     owner.add(round.pipe(reduce(replace, blank), map(bestTwo)).subscribe(n => {
-      awards.push(n);
+      awards.push({ 分数: n, 达标: n >= 8 });
       signedAt.push(second);
     }));
     for (const [at, word, points] of cards) {
       second = at;
-      desk.next({ word, points });
+      table.emit('input', { word, points });
       assert.deepEqual(awards, []);
     }
     if (bell !== null) {
       second = bell;
-      ring.next();
+      table.emit('finish');
+      assert.equal(table.listenerCount('input'), 0);
+      assert.equal(table.listenerCount('finish'), 0);
+      table.emit('input', { word: 'TEA', points: 20 });
     }
     owner.unsubscribe();
+    assert.equal(table.listenerCount('input'), 0);
+    assert.equal(table.listenerCount('finish'), 0);
     assert.deepEqual(signedAt, bell === null ? [] : [bell]);
     return { scores, lights, awards };
   }
@@ -47,11 +55,11 @@ import {
     [7, 'ACT', 1], [9, 'EAT', 4], [11, 'CAT', 0]], 12);
   assert.deepEqual(result.scores, [[0, 0], [1, 4], [3, 7], [5, 9], [7, 7], [9, 8], [11, 7]]);
   assert.deepEqual(result.lights, [5]);
-  assert.deepEqual(result.awards, [7]);
-  assert.equal(result.awards[0] >= 8, false);
-  assert.deepEqual(play([], 12).awards, [0]);
+  assert.deepEqual(result.awards, [{ 分数: 7, 达标: false }]);
+  assert.deepEqual(play([], 12).awards, [{ 分数: 0, 达标: false }]);
   assert.deepEqual(play([[1, 'CAT', 4]], null).awards, []);
-  assert.deepEqual(play([[1, 'CAT', 4], [2, 'CAT', 1]], 3).awards, [1]);
+  assert.deepEqual(play([[1, 'CAT', 4], [2, 'CAT', 1]], 3).awards, [{ 分数: 1, 达标: false }]);
+  assert.deepEqual(play([[1, 'CAT', 4], [2, 'TEA', 4]], 3).awards, [{ 分数: 8, 达标: true }]);
   of(4, 1).pipe(reduce((sum, points) => sum + points, 0))
     .subscribe(wrong => assert.equal(wrong, 5));
   console.log('拼字桌', result);
@@ -75,7 +83,9 @@ import {
     return state.seen.size === 3 ? '合格' : '证据不足';
   }
   function fire(box: [number, Zone, number][], sealed: boolean) {
-    const pieces = new Subject<Tile>();
+    const bench = new EventEmitter();
+    const seal = fromEvent(bench, 'finish');
+    const pieces = fromEvent<Tile>(bench, 'input').pipe(takeUntil(seal));
     const faults: [number, Zone][] = [], labels: string[] = [];
     let minute = 0;
     const owner = new Subscription();
@@ -87,14 +97,19 @@ import {
     }));
     for (const [at, zone, size] of box) {
       minute = at;
-      pieces.next({ zone, size });
+      bench.emit('input', { zone, size });
       assert.deepEqual(labels, []);
     }
     if (sealed) {
       minute = 6;
-      pieces.complete();
+      bench.emit('finish');
+      assert.equal(bench.listenerCount('input'), 0);
+      assert.equal(bench.listenerCount('finish'), 0);
+      bench.emit('input', { zone: '左', size: 47 });
     }
     owner.unsubscribe();
+    assert.equal(bench.listenerCount('input'), 0);
+    assert.equal(bench.listenerCount('finish'), 0);
     return { faults, labels };
   }
   assert.deepEqual(fire([[1, '左', 48], [2, '左', 50], [4, '中', 52]], true),

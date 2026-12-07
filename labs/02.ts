@@ -230,10 +230,10 @@ let deliver!: (row: string) => void
 const pending = new Promise<string>(resolve => { deliver = resolve })
 const previous = from(pending).subscribe(row => writes.push(row))
 previous.unsubscribe()
-await from(Promise.resolve('乙')).forEach(row => writes.push(row))
-deliver('甲')
-assert.equal(await pending, '甲')
-assert.deepEqual(writes, ['乙'])
+await from(Promise.resolve('新任务')).forEach(row => writes.push(row))
+deliver('旧任务')
+assert.equal(await pending, '旧任务')
+assert.deepEqual(writes, ['新任务'])
 
 function openLog(canResume: boolean) {
   const stored = [1, 2]
@@ -255,4 +255,4 @@ function openLog(canResume: boolean) {
 }
 assert.deepEqual(openLog(false), [1, 2, 4])
 assert.deepEqual(openLog(true), [1, 2, 3, 4])
-console.log('归档重开可重读；副本固定正文；切换后只写乙；补读找回第 3 行')
+console.log('归档重开可重读；副本固定正文；切换后只写新任务；补读找回第 3 行')

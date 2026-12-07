@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {
-  Observable, distinct, distinctUntilChanged, distinctUntilKeyChanged, filter, from,
+  Observable, defer, distinct, distinctUntilChanged, distinctUntilKeyChanged, filter, from,
   fromEvent, identity, map, noop, pairwise, partition, pipe, tap,
   type Falsy, type MonoTypeOperatorFunction, type OperatorFunction,
   type TapObserver, type TruthyTypesOf, type UnaryFunction,
@@ -21,9 +21,10 @@ function collect<T>(source: Observable<T>): T[] {
 }
 type Row = { kind: 'row'; text: string }
 type Frame = Row | { kind: 'ping' }
+class BadFrame extends Error {}
 const parse: UnaryFunction<string, Frame> = raw => {
   if (raw === 'ping') return { kind: 'ping' }
-  if (!raw.startsWith('row:')) throw Error('bad frame: ' + raw)
+  if (!raw.startsWith('row:')) throw new BadFrame('无法解析 ' + raw)
   return { kind: 'row', text: raw.slice(4) }
 }
 const isRow = (frame: Frame): frame is Row => frame.kind === 'row'
@@ -32,6 +33,7 @@ const adjacent: MonoTypeOperatorFunction<Row> = distinctUntilKeyChanged('text')
 const frames = ['row:A', 'row:A', 'ping', 'row:B', 'row:A']
 const source = from(frames).pipe(parsed)
 const texts = (rows: Observable<Row>) => collect(rows.pipe(map(r => r.text)))
+assert.deepEqual(texts(from(['row:A', 'ping', 'row:', 'row:B']).pipe(parsed)), ['A', '', 'B'])
 assert.deepEqual(texts(source.pipe(distinct(r => r.text))), ['A', 'B'])
 assert.deepEqual(texts(source.pipe(adjacent)), ['A', 'B', 'A'])
 assert.deepEqual(texts(source.pipe(distinctUntilChanged())), ['A', 'A', 'B', 'A'])
@@ -150,42 +152,52 @@ assert.deepEqual(collect(progress.pipe(map(c => c.blocks), pairwise(), map(([a, 
 
 type Phase = { task: string; phase: string }
 const activity = from<Phase[]>([
-  { task: '甲', phase: '等待' }, { task: '乙', phase: '等待' },
-  { task: '乙', phase: '运行' }, { task: '甲', phase: '等待' },
-  { task: '甲', phase: '运行' }, { task: '甲', phase: '等待' },
+  { task: '打包', phase: '等待' }, { task: '测试', phase: '等待' },
+  { task: '测试', phase: '运行' }, { task: '打包', phase: '等待' },
+  { task: '打包', phase: '运行' }, { task: '打包', phase: '等待' },
 ])
 const title = ({ task, phase }: Phase) => task + phase
 assert.deepEqual(collect(activity.pipe(distinctUntilKeyChanged('phase'), map(title))),
-  ['甲等待', '乙运行', '甲等待', '甲运行', '甲等待'])
-const changes = new Observable<string>(sink => {
+  ['打包等待', '测试运行', '打包等待', '打包运行', '打包等待'])
+const changes = defer(() => {
   const lastByTask = new Map<string, string>()
   return activity.pipe(filter(({ task, phase }) => {
     if (lastByTask.get(task) === phase) return false
     lastByTask.set(task, phase)
     return true
-  }), map(title)).subscribe(sink)
+  }), map(title))
 })
 for (let mount = 0; mount < 2; mount++) {
-  assert.deepEqual(collect(changes), ['甲等待', '乙等待', '乙运行', '甲运行', '甲等待'])
+  assert.deepEqual(collect(changes), ['打包等待', '测试等待', '测试运行', '打包运行', '打包等待'])
 }
 
-const incoming = from(['ping', 'row:A', 'oops', 'row:B'])
+const rawMessages = ['row:A', 'oops', 'row:B']
 const strictTrace: string[] = []
-incoming.pipe(parsed).subscribe({
+from(rawMessages).pipe(parsed).subscribe({
   next: row => strictTrace.push(row.text),
   error: (err: Error) => strictTrace.push(err.message),
 })
-assert.deepEqual(strictTrace, ['A', 'bad frame: oops'])
-const defects: { raw: string; index: number }[] = []
-const diagnostic = incoming.pipe(
-  map((raw, index) => raw === 'ping' || raw.startsWith('row:')
-    ? parse(raw) : { kind: 'invalid' as const, raw, index }),
-  tap(frame => {
-    if (frame.kind === 'invalid') defects.push({ raw: frame.raw, index: frame.index })
-  }),
-  filter((frame): frame is Row => frame.kind === 'row'),
-  map(row => row.text),
-)
-assert.deepEqual(collect(diagnostic), ['A', 'B'])
-assert.deepEqual(defects, [{ raw: 'oops', index: 2 }])
-console.log('固定读数得到增量 3、0；甲乙各记上次阶段；诊断保留原始位置 2 后继续显示 B')
+assert.deepEqual(strictTrace, ['A', '无法解析 oops'])
+
+function diagnose(input: string[]) {
+  const defects: { raw: string; index: number }[] = []
+  const rows = collect(from(input).pipe(
+    map((raw, index) => {
+      try {
+        return parse(raw)
+      } catch (err) {
+        if (!(err instanceof BadFrame)) throw err
+        return { kind: 'bad' as const, raw, index, reason: err.message }
+      }
+    }),
+    tap(frame => {
+      if (frame.kind === 'bad') defects.push({ raw: frame.raw, index: frame.index })
+    }),
+    filter((frame): frame is Row => frame.kind === 'row'),
+    map(row => row.text),
+  ))
+  return { rows, defects }
+}
+assert.deepEqual(diagnose(rawMessages), { rows: ['A', 'B'], defects: [{ raw: 'oops', index: 1 }] })
+assert.deepEqual(diagnose(['ping', ...rawMessages]), { rows: ['A', 'B'], defects: [{ raw: 'oops', index: 2 }] })
+console.log('固定读数得到增量 3、0，打包和测试各记上次阶段，坏消息位置 1 前补一条心跳就变为 2，两次都显示 B')

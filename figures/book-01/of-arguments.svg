@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="254" viewBox="0 0 448 254" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">几个参数，会收到几项？</title>
+  <desc id="desc">订阅 of(A, B) 时先得到 A 再得到 B。订阅 of([A, B]) 时只得到整个数组一次。每次都同步报告完成。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="252" fill="var(--paper)" stroke="var(--grid)" rx="12"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="21" font-weight="680" text-anchor="start">几个参数，会收到几项？</text>
+  <text x="157" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">订阅</text>
+  <path d="M157 81 L157 174" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="240" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">第一项</text>
+  <path d="M240 81 L240 174" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="350" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">第二项</text>
+  <path d="M350 81 L350 174" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="18" y="117" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">两个参数</text>
+  <path d="M157 111 L371 111" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="240" cy="111" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--blue)"/>
+  <text x="240" y="117" fill="var(--blue)" font-size="17" font-weight="670" text-anchor="middle">A</text>
+  <circle cx="350" cy="111" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--blue)"/>
+  <text x="350" y="117" fill="var(--blue)" font-size="17" font-weight="670" text-anchor="middle">B</text>
+  <path d="M371 100 L371 122" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="171" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">一个数组</text>
+  <path d="M157 165 L278 165" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="211.5" y="151" width="57" height="28" fill="var(--paper)" stroke="var(--green)" rx="5"/>
+  <text x="240" y="170" fill="var(--green)" font-size="15" font-weight="620" text-anchor="middle">[A, B]</text>
+  <path d="M278 154 L278 176" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 194 L430 194" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="216" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">一个框也只装一项，这里装的是整份数组。</text>
+  <text x="18" y="238" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">竖线紧跟最后一项，同一次订阅里立刻读完。</text>
+</svg>

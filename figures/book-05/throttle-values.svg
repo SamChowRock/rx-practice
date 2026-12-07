@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="448" height="299" viewBox="0 0 448 299" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="276" viewBox="0 0 448 276" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">第一项什么时候可以放行？</title>
   <desc id="desc">A 在 1，B 在 3。默认首项节流让 A 立刻通过，1 到 5 暂停接纳新值，B 被跳过；相同输入用防抖在 7 得 B。</desc>
   <style>
@@ -6,7 +6,7 @@
     :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
     @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
   </style>
-  <rect x="1" y="1" width="446" height="297" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <rect x="1" y="1" width="446" height="274" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
   <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">第一项什么时候可以放行？</text>
   <text x="129" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">1</text>
   <path d="M 129 78 L 129 199" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
@@ -31,6 +31,5 @@
   <circle cx="407" cy="196" r="14" stroke="var(--purple)" stroke-width="2" fill="var(--paper)"/>
   <text x="407" y="201" fill="var(--purple)" font-size="16" font-weight="650" text-anchor="middle">B</text>
   <path d="M 19 239 L 429 239" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <text x="19" y="263" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">用同样的 4 拍比较，默认节流和防抖第一次发的值就不</text>
-  <text x="19" y="286" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">同。</text>
+  <text x="19" y="263" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">第 1 拍交 A，默认节流忽略第 3 拍的 B。</text>
 </svg>

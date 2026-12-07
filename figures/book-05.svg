@@ -1,40 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="570" height="284" viewBox="0 0 570 284" role="img" aria-labelledby="title desc">
-<title id="title">同一串输入，两个发送时机</title><desc id="desc">时刻按数字读，图上间距为示意。190 毫秒的 C 重新启动静默等待，防抖到 340 才发送；默认首项节流的窗口此时已过，C 当场通过。</desc>
-<g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
-<rect width="570" height="284" rx="12" fill="#f7fafb"/>
-<text x="19" y="33" fill="#203647" font-size="22" font-weight="680" text-anchor="start">同一串输入，两个发送时机</text>
-<text x="19" y="72" fill="#425b68" font-size="15" font-weight="450" text-anchor="start">毫秒</text>
-<text x="137.0" y="72" fill="#425b68" font-size="15" font-weight="600" text-anchor="middle">0</text>
-<path d="M137.0 83 L137.0 246" stroke="#cbd8df" stroke-dasharray="3 4"/>
-<text x="263.7" y="72" fill="#425b68" font-size="15" font-weight="600" text-anchor="middle">80</text>
-<path d="M263.7 83 L263.7 246" stroke="#cbd8df" stroke-dasharray="3 4"/>
-<text x="390.3" y="72" fill="#425b68" font-size="15" font-weight="600" text-anchor="middle">190</text>
-<path d="M390.3 83 L390.3 246" stroke="#cbd8df" stroke-dasharray="3 4"/>
-<text x="517.0" y="72" fill="#425b68" font-size="15" font-weight="600" text-anchor="middle">340</text>
-<path d="M517.0 83 L517.0 246" stroke="#cbd8df" stroke-dasharray="3 4"/>
-<text x="19" y="110" fill="#203647" font-size="16" font-weight="620" text-anchor="start">输入</text>
-<path d="M123 105 L550 105" stroke="#b9cad1"/>
-<path d="M545 102 L550 105" stroke="#b9cad1"/>
-<path d="M545 108 L550 105" stroke="#b9cad1"/>
-<rect x="122.0" y="90" width="30.0" height="30" rx="15" fill="#e6eefb" stroke="#254b85" stroke-width="1.4"/>
-<text x="137.0" y="110" fill="#254b85" font-size="15" font-weight="600" text-anchor="middle">A</text>
-<rect x="248.7" y="90" width="30.0" height="30" rx="15" fill="#e6eefb" stroke="#254b85" stroke-width="1.4"/>
-<text x="263.7" y="110" fill="#254b85" font-size="15" font-weight="600" text-anchor="middle">B</text>
-<rect x="375.3" y="90" width="30.0" height="30" rx="15" fill="#e6eefb" stroke="#254b85" stroke-width="1.4"/>
-<text x="390.3" y="110" fill="#254b85" font-size="15" font-weight="600" text-anchor="middle">C</text>
-<text x="19" y="163" fill="#203647" font-size="16" font-weight="620" text-anchor="start">防抖 150 ms</text>
-<path d="M123 158 L550 158" stroke="#b9cad1"/>
-<path d="M545 155 L550 158" stroke="#b9cad1"/>
-<path d="M545 161 L550 158" stroke="#b9cad1"/>
-<rect x="502.0" y="143" width="30.0" height="30" rx="15" fill="#d7f4e8" stroke="#086450" stroke-width="1.4"/>
-<text x="517.0" y="163" fill="#086450" font-size="15" font-weight="600" text-anchor="middle">C</text>
-<text x="19" y="216" fill="#203647" font-size="16" font-weight="620" text-anchor="start">首项节流</text>
-<path d="M123 211 L550 211" stroke="#b9cad1"/>
-<path d="M545 208 L550 211" stroke="#b9cad1"/>
-<path d="M545 214 L550 211" stroke="#b9cad1"/>
-<rect x="122.0" y="196" width="30.0" height="30" rx="15" fill="#f2eafa" stroke="#62438a" stroke-width="1.4"/>
-<text x="137.0" y="216" fill="#62438a" font-size="15" font-weight="600" text-anchor="middle">A</text>
-<rect x="375.3" y="196" width="30.0" height="30" rx="15" fill="#f2eafa" stroke="#62438a" stroke-width="1.4"/>
-<text x="390.3" y="216" fill="#62438a" font-size="15" font-weight="600" text-anchor="middle">C</text>
-<text x="19" y="272" fill="#4e6771" font-size="13" font-weight="450" text-anchor="start">从左往右读 · 同列对齐</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="279" viewBox="0 0 420 279" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">同样三次操作，搜索和刷新何时响应？</title>
+  <desc id="desc">0、80、190 毫秒分别输入 A、B、C。防抖等最后一次输入后 150 毫秒，在 340 发 C。默认首项节流在 0 发 A、190 发 C。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: var(--ink); }
+    :root { --paper:#f7fafb; --ink:#203647; --grid:#bacbd6; --input:#21547a; --search:#67478c; --refresh:#0c6853; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --grid:#617683; --input:#abd5ff; --search:#dfc5fc; --refresh:#9ce3c7; } }
+  </style>
+  <rect x="1" y="1" width="418" height="277" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="16" y="31" font-size="21" font-weight="650">三次操作，搜索和刷新各收哪几次？</text>
+  <text x="16" y="65" font-size="15">毫秒</text>
+  <text x="113" y="65" text-anchor="middle" font-size="15">0</text>
+  <path d="M 113 74 V 220" fill="none" stroke="var(--grid)" stroke-dasharray="3 4"/>
+  <text x="200" y="65" text-anchor="middle" font-size="15">80</text>
+  <path d="M 200 74 V 220" fill="none" stroke="var(--grid)" stroke-dasharray="3 4"/>
+  <text x="286" y="65" text-anchor="middle" font-size="15">190</text>
+  <path d="M 286 74 V 220" fill="none" stroke="var(--grid)" stroke-dasharray="3 4"/>
+  <text x="374" y="65" text-anchor="middle" font-size="15">340</text>
+  <path d="M 374 74 V 220" fill="none" stroke="var(--grid)" stroke-dasharray="3 4"/>
+  <text x="16" y="104" font-size="17" font-weight="600">输入</text>
+  <path d="M 99 98 H 401" stroke="var(--input)" stroke-width="2"/>
+  <circle cx="113" cy="98" r="13" fill="var(--paper)" stroke="var(--input)" stroke-width="2"/>
+  <text x="113" y="104" text-anchor="middle" font-size="17" font-weight="630">A</text>
+  <circle cx="200" cy="98" r="13" fill="var(--paper)" stroke="var(--input)" stroke-width="2"/>
+  <text x="200" y="104" text-anchor="middle" font-size="17" font-weight="630">B</text>
+  <circle cx="286" cy="98" r="13" fill="var(--paper)" stroke="var(--input)" stroke-width="2"/>
+  <text x="286" y="104" text-anchor="middle" font-size="17" font-weight="630">C</text>
+  <text x="16" y="159" font-size="17" font-weight="600">搜索</text>
+  <path d="M 99 153 H 401" stroke="var(--search)" stroke-width="2"/>
+  <circle cx="374" cy="153" r="13" fill="var(--paper)" stroke="var(--search)" stroke-width="2"/>
+  <text x="374" y="159" text-anchor="middle" font-size="17" font-weight="630">C</text>
+  <text x="16" y="214" font-size="17" font-weight="600">刷新</text>
+  <path d="M 99 208 H 401" stroke="var(--refresh)" stroke-width="2"/>
+  <circle cx="113" cy="208" r="13" fill="var(--paper)" stroke="var(--refresh)" stroke-width="2"/>
+  <text x="113" y="214" text-anchor="middle" font-size="17" font-weight="630">A</text>
+  <circle cx="286" cy="208" r="13" fill="var(--paper)" stroke="var(--refresh)" stroke-width="2"/>
+  <text x="286" y="214" text-anchor="middle" font-size="17" font-weight="630">C</text>
+  <path d="M 16 237 H 403" stroke="var(--grid)"/>
+  <text x="16" y="261" font-size="15">同一列是同一时刻，两个控件都用 150 毫秒。</text>
+</svg>

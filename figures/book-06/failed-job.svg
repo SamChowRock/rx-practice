@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="361" viewBox="0 0 448 361" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">B 读失败以后，C 有机会开工吗？</title>
+  <desc id="desc">A、B 占满两个名额，C 等待。任务列表在 7 完成，B 在 15 抛错，错误传给结果订阅，仍在进行的 A 随即退出。C 的行始终空着。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="359" fill="var(--paper)" stroke="var(--grid)" rx="12"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="21" font-weight="680" text-anchor="start">B 读失败以后，C 有机会开工吗？</text>
+  <text x="143" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">0</text>
+  <path d="M143 80 L143 280" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="207" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">5</text>
+  <path d="M207 80 L207 280" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="274" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">6</text>
+  <path d="M274 80 L274 280" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="321" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">7</text>
+  <path d="M321 80 L321 280" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="384" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">15</text>
+  <path d="M384 80 L384 280" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="18" y="108" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">任务列表</text>
+  <path d="M117 102 L321 102" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M321 91 L321 113" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="143" cy="102" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--blue)"/>
+  <text x="143" y="108" fill="var(--blue)" font-size="17" font-weight="670" text-anchor="middle">A</text>
+  <circle cx="207" cy="102" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--blue)"/>
+  <text x="207" y="108" fill="var(--blue)" font-size="17" font-weight="670" text-anchor="middle">B</text>
+  <circle cx="274" cy="102" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--blue)"/>
+  <text x="274" y="108" fill="var(--blue)" font-size="17" font-weight="670" text-anchor="middle">C</text>
+  <text x="18" y="149" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">读 A</text>
+  <path d="M143 143 L384 143" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150 132 H143 V154 H150" fill="none" stroke="var(--purple)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M377 132 H384 V154 H377" fill="none" stroke="var(--purple)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="189" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">读 B</text>
+  <path d="M207 183 L384 183" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M214 172 H207 V194 H214" fill="none" stroke="var(--amber)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="228" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">读 C</text>
+  <text x="18" y="270" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">面板收到</text>
+  <path d="M117 264 L384 264" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M376 175 L392 191 M392 175 L376 191" fill="none" stroke="var(--amber)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M376 256 L392 272 M392 256 L376 272" fill="none" stroke="var(--amber)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 301 L430 301" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="323" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">竖线表示任务列表在 7 结束，读取还在继续。</text>
+  <text x="18" y="345" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">15 的叉是错误。A 同时退出，C 一直没开工。</text>
+</svg>

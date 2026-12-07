@@ -1,46 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="448" height="348" viewBox="0 0 448 348" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">下一次计算读的是哪一个状态？</title>
-  <desc id="desc">初值 0，两个增量 1、2 先后到达，第一份比较慢。两个一起启动时都从 0 算，先发 2 后发 1；串行时先发 1，再用 1 算出 3；切换只收到 2。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="334" viewBox="0 0 448 334" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">两次加法都从 0 开始，会得到 3 吗？</title>
+  <desc id="desc">虚拟时钟为 0 时先后输入加1和加2。第一份等10毫秒，第二份等2毫秒。并发输出第2毫秒2、第10毫秒1。串行输出第10毫秒1、第12毫秒3。切换只输出第2毫秒2。</desc>
   <style>
     text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
     :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
     @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
   </style>
-  <rect x="1" y="1" width="446" height="346" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
-  <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">下一次计算读的是哪一个状态？</text>
-  <text x="129" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">加 1</text>
-  <path d="M 129 78 L 129 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
-  <text x="198" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">加 2</text>
-  <path d="M 198 78 L 198 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
-  <text x="268" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">快结果</text>
-  <path d="M 268 78 L 268 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
-  <text x="337" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">慢结果</text>
-  <path d="M 337 78 L 337 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
-  <text x="407" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">串行第二份</text>
-  <path d="M 407 78 L 407 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
-  <text x="18" y="103" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">输入增量</text>
-  <path d="M 111 98 L 430 98" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <circle cx="129" cy="98" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
-  <text x="129" y="103" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">1</text>
-  <circle cx="198" cy="98" r="14" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>
-  <text x="198" y="103" fill="var(--blue)" font-size="16" font-weight="650" text-anchor="middle">2</text>
-  <text x="18" y="152" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">两份并行</text>
-  <path d="M 111 147 L 430 147" stroke="var(--amber)" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <circle cx="268" cy="147" r="14" stroke="var(--amber)" stroke-width="2" fill="var(--paper)"/>
-  <text x="268" y="152" fill="var(--amber)" font-size="16" font-weight="650" text-anchor="middle">2</text>
-  <circle cx="337" cy="147" r="14" stroke="var(--amber)" stroke-width="2" fill="var(--paper)"/>
-  <text x="337" y="152" fill="var(--amber)" font-size="16" font-weight="650" text-anchor="middle">1</text>
-  <text x="18" y="201" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">逐份串行</text>
-  <path d="M 111 196 L 430 196" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <circle cx="337" cy="196" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
-  <text x="337" y="201" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">1</text>
-  <circle cx="407" cy="196" r="14" stroke="var(--green)" stroke-width="2" fill="var(--paper)"/>
-  <text x="407" y="201" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">3</text>
-  <text x="18" y="250" fill="var(--ink)" font-size="16" font-weight="600" text-anchor="start">只留最近</text>
-  <path d="M 111 245 L 430 245" stroke="var(--purple)" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <circle cx="268" cy="245" r="14" stroke="var(--purple)" stroke-width="2" fill="var(--paper)"/>
-  <text x="268" y="250" fill="var(--purple)" font-size="16" font-weight="650" text-anchor="middle">2</text>
-  <path d="M 19 288 L 429 288" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <text x="19" y="312" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">每颗结果珠都是一次已经提交的状态。还在计算中的值</text>
-  <text x="19" y="335" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">不能当作下一次的起点。</text>
+  <rect x="1" y="1" width="446" height="332" fill="var(--paper)" stroke="var(--grid)" rx="12"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="21" font-weight="680" text-anchor="start">两次加法都从 0 开始，会得到 3 吗？</text>
+  <text x="145" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">0 先</text>
+  <path d="M145 79 L145 255" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="206" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">0 后</text>
+  <path d="M206 79 L206 255" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="266" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">2</text>
+  <path d="M266 79 L266 255" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="333" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">10</text>
+  <path d="M333 79 L333 255" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="399" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">12</text>
+  <path d="M399 79 L399 255" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="18" y="108" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">输入增量</text>
+  <path d="M119 102 L227 102" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="145" cy="102" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--blue)"/>
+  <text x="145" y="108" fill="var(--blue)" font-size="17" font-weight="670" text-anchor="middle">1</text>
+  <circle cx="206" cy="102" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--blue)"/>
+  <text x="206" y="108" fill="var(--blue)" font-size="17" font-weight="670" text-anchor="middle">2</text>
+  <path d="M227 91 L227 113" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="156" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">同时算</text>
+  <path d="M119 150 L353 150" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="266" cy="150" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--purple)"/>
+  <text x="266" y="156" fill="var(--purple)" font-size="17" font-weight="670" text-anchor="middle">2</text>
+  <circle cx="333" cy="150" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--purple)"/>
+  <text x="333" y="156" fill="var(--purple)" font-size="17" font-weight="670" text-anchor="middle">1</text>
+  <path d="M353 139 L353 161" fill="none" stroke="var(--purple)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="204" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">排队算</text>
+  <path d="M119 198 L419 198" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="333" cy="198" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--green)"/>
+  <text x="333" y="204" fill="var(--green)" font-size="17" font-weight="670" text-anchor="middle">1</text>
+  <circle cx="399" cy="198" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--green)"/>
+  <text x="399" y="204" fill="var(--green)" font-size="17" font-weight="670" text-anchor="middle">3</text>
+  <path d="M419 187 L419 209" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="252" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">改算新的</text>
+  <path d="M119 246 L286 246" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="266" cy="246" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--amber)"/>
+  <text x="266" y="252" fill="var(--amber)" font-size="17" font-weight="670" text-anchor="middle">2</text>
+  <path d="M286 235 L286 257" fill="none" stroke="var(--amber)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 274 L430 274" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="296" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">两个输入都在 0 毫秒，分两列画出先后。</text>
+  <text x="18" y="318" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">下面各行的珠子，是计算已完成并发出的新状态。</text>
 </svg>

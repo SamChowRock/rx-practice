@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="256" viewBox="0 0 448 256" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">两个普通函数在每一项上怎样接起来？</title>
+  <desc id="desc">数字 1、2 先加一，变成 2、3，再乘十交出 20、30。输入完成时结果也完成。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="254" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="17" y="33" fill="var(--ink)" font-size="22" font-weight="600" text-anchor="start">两个普通函数在每一项上怎样接起来？</text>
+  <text x="155" y="64" fill="var(--dim)" font-size="13" font-weight="600" text-anchor="middle">第一项</text>
+  <path d="M 155 74 L 155 200" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <text x="276" y="64" fill="var(--dim)" font-size="13" font-weight="600" text-anchor="middle">第二项</text>
+  <path d="M 276 74 L 276 200" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <text x="406" y="64" fill="var(--dim)" font-size="13" font-weight="600" text-anchor="middle">读完</text>
+  <path d="M 406 74 L 406 200" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <text x="15" y="101" fill="var(--ink)" font-size="15" font-weight="600" text-anchor="start">输入</text>
+  <path d="M 130 96 L 406 96" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="155" cy="96" r="12" fill="var(--paper)" stroke="var(--blue)" stroke-width="2"/>
+  <text x="155" y="101" fill="var(--blue)" font-size="15" font-weight="600" text-anchor="middle">1</text>
+  <circle cx="276" cy="96" r="12" fill="var(--paper)" stroke="var(--blue)" stroke-width="2"/>
+  <text x="276" y="101" fill="var(--blue)" font-size="15" font-weight="600" text-anchor="middle">2</text>
+  <path d="M 406 87 L 406 105" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/>
+  <text x="15" y="147" fill="var(--ink)" font-size="15" font-weight="600" text-anchor="start">加一</text>
+  <path d="M 130 142 L 406 142" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="155" cy="142" r="12" fill="var(--paper)" stroke="var(--purple)" stroke-width="2"/>
+  <text x="155" y="147" fill="var(--purple)" font-size="15" font-weight="600" text-anchor="middle">2</text>
+  <circle cx="276" cy="142" r="12" fill="var(--paper)" stroke="var(--purple)" stroke-width="2"/>
+  <text x="276" y="147" fill="var(--purple)" font-size="15" font-weight="600" text-anchor="middle">3</text>
+  <path d="M 406 133 L 406 151" fill="none" stroke="var(--purple)" stroke-width="3" stroke-linecap="round"/>
+  <text x="15" y="193" fill="var(--ink)" font-size="15" font-weight="600" text-anchor="start">再乘十</text>
+  <path d="M 130 188 L 406 188" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="155" cy="188" r="12" fill="var(--paper)" stroke="var(--green)" stroke-width="2"/>
+  <text x="155" y="193" fill="var(--green)" font-size="15" font-weight="600" text-anchor="middle">20</text>
+  <circle cx="276" cy="188" r="12" fill="var(--paper)" stroke="var(--green)" stroke-width="2"/>
+  <text x="276" y="193" fill="var(--green)" font-size="15" font-weight="600" text-anchor="middle">30</text>
+  <path d="M 406 179 L 406 197" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 18 217 L 430 217" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round"/>
+  <text x="18" y="237" fill="var(--dim)" font-size="15" font-weight="450" text-anchor="start">各行按同一次输入对齐，回调同步运行。</text>
+</svg>

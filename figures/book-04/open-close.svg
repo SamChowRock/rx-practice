@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="397" viewBox="0 0 448 397" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">同一条信号怎样开门和关门？</title>
-  <desc id="desc">A 之后、B 之前另一来源发 s。skipUntil 开门后能接 B，takeUntil 在发 s 时完成；计数和结束标签都必须等所数的那段正常完成。</desc>
+  <desc id="desc">A 之后、B 之前另一来源发 s。skipUntil 开门后能接 B，takeUntil 在发 s 时完成，统计点击前的项数要等那一段正常完成。</desc>
   <style>
     text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
     :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
@@ -45,6 +45,6 @@
   <text x="268" y="299" fill="var(--green)" font-size="16" font-weight="650" text-anchor="middle">1</text>
   <path d="M 286 284 L 286 304" stroke="var(--green)" stroke-width="3" fill="none" stroke-linecap="round"/>
   <path d="M 19 337 L 429 337" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <text x="19" y="361" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">¹ 先用信号划定范围，再用 count() 数这一段的项数</text>
-  <text x="19" y="384" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">。</text>
+  <text x="19" y="361" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">¹ 点击把前一段划完，计数在同一刻得到 1。</text>
+  <text x="19" y="384" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start"></text>
 </svg>

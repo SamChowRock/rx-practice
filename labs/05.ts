@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
+import { getEventListeners } from 'node:events';
 import {
-  EMPTY, VirtualTimeScheduler, audit, auditTime, concat, debounce, debounceTime, defer,
-  delay, delayWhen, distinctUntilChanged, finalize, fromEvent, ignoreElements, interval,
+  EMPTY, Subject, VirtualTimeScheduler, audit, auditTime, concat, debounce, debounceTime, defer,
+  delay, delayWhen, distinctUntilChanged, filter, finalize, fromEvent, ignoreElements, interval,
   map, of, sample, sampleTime, take, takeUntil, tap, throttle, throttleTime, timeInterval,
   timer, timestamp,
 } from 'rxjs';
@@ -18,12 +19,12 @@ function trace<T>(label: string, build: (clock: VirtualTimeScheduler) => Observa
   console.log(label, '→ [毫秒, 值]', log);
 }
 
-function inputs(clock: VirtualTimeScheduler, points: Point<string>[], end: number) {
+function inputs<T>(clock: VirtualTimeScheduler, points: Point<T>[], end: number) {
   const target = new EventTarget();
   for (const [at, value] of points) {
     clock.schedule(() => target.dispatchEvent(new CustomEvent('input', { detail: value })), at);
   }
-  return fromEvent<CustomEvent<string>>(target, 'input').pipe(
+  return fromEvent<CustomEvent<T>>(target, 'input').pipe(
     map(event => event.detail), takeUntil(timer(end, clock)),
   );
 }
@@ -51,21 +52,31 @@ trace('完成立即交防抖末值', s => inputs(s, [[0, 'A']], 10).pipe(debounc
 trace('完成后等审核窗口', s => inputs(s, [[0, 'A']], 10).pipe(auditTime(150, s)), [[150, 'A']]);
 trace('完成前未采样', s => inputs(s, [[0, 'A']], 10).pipe(sampleTime(150, s)), []);
 
-const repeats = (s: VirtualTimeScheduler) => inputs(s, [[0, 'A'], [80, 'A'], [190, 'B'], [400, 'A']], 600);
+const repeats = (s: VirtualTimeScheduler, labels = ['A', 'A', 'B', 'A']) =>
+  inputs(s, [0, 80, 190, 400].map((at, i) => [at, { label: labels[i] }]), 600)
+    .pipe(map(reading => reading.label));
 trace('相邻去重在前', s => repeats(s).pipe(distinctUntilChanged(), debounceTime(150, s)),
   [[150, 'A'], [340, 'B'], [550, 'A']]);
 trace('停手后再去重', s => repeats(s).pipe(debounceTime(150, s), distinctUntilChanged()),
   [[340, 'B'], [550, 'A']]);
+trace('80 毫秒改扫 B', s => repeats(s, ['A', 'B', 'B', 'A']).pipe(distinctUntilChanged(), debounceTime(150, s)),
+  [[230, 'B'], [550, 'A']]);
 
-let work = 0, cleaned = 0;
-trace('关闭按钮停止心跳', s => {
-  const close = new EventTarget();
-  s.schedule(() => close.dispatchEvent(new Event('click')), 25);
-  s.schedule(() => assert.equal(work, 2), 100);
-  return interval(10, s).pipe(tap(() => work++), finalize(() => cleaned++),
-    takeUntil(fromEvent(close, 'click')));
-}, [[10, 0], [20, 1]]);
-assert.equal(cleaned, 1);
+for (const closeAt of [25, 5]) {
+  let work = 0, cleaned = 0;
+  trace(closeAt + ' 毫秒关窗停止心跳', s => {
+    const close = new EventTarget();
+    s.schedule(() => close.dispatchEvent(new Event('click')), closeAt);
+    s.schedule(() => {
+      assert.equal(work, closeAt === 25 ? 2 : 0);
+      assert.equal(getEventListeners(close, 'click').length, 0);
+      assert.equal(cleaned, 1);
+      console.log('100 毫秒核对后台', { work, listeners: getEventListeners(close, 'click').length, cleaned });
+    }, 100);
+    return interval(10, s).pipe(tap(() => work++), finalize(() => cleaned++),
+      takeUntil(fromEvent(close, 'click')));
+  }, closeAt === 25 ? [[10, 0], [20, 1]] : []);
+}
 trace('指定首拍，再按周期', s => timer(3, 10, s).pipe(take(3)), [[3, 0], [13, 1], [23, 2]]);
 trace('旧单次计时器', s => timer(3, undefined, s), [[3, 0]]);
 trace('单次计时器', s => timer(3, s), [[3, 0]]);
@@ -95,6 +106,8 @@ const badStamp: Timestamp<number> = { value: 0, interval: 10 };
 void [badClock, badConfig, badInterval, badStamp];
 
 const clearSearch = (s: VirtualTimeScheduler) => inputs(s, [[10, 'error'], [70, '']], 300);
+trace('先过滤空串会误搜旧词', s => clearSearch(s).pipe(filter(word => word.length > 0), debounceTime(150, s)),
+  [[160, 'error']]);
 trace('清空与普通词一起等待', s => clearSearch(s).pipe(debounceTime(150, s)), [[220, '']]);
 trace('清空立即生效并撤销旧候选', s => clearSearch(s).pipe(
   debounce(word => word === '' ? of(0) : timer(150, s)),
@@ -102,6 +115,44 @@ trace('清空立即生效并撤销旧候选', s => clearSearch(s).pipe(
 trace('空等待流只能等到源完成才交末词', s => clearSearch(s).pipe(
   debounce(word => word === '' ? EMPTY : timer(150, s)),
 ), [[300, '']]);
+
+function terminalTrace<T>(label: string, build: (clock: VirtualTimeScheduler) => Observable<T>,
+  expected: Point<unknown>[], leaveAt = 200) {
+  const clock = new VirtualTimeScheduler();
+  const notices: Point<unknown>[] = [];
+  const sub = build(clock).subscribe({
+    next: value => notices.push([clock.now(), value]),
+    complete: () => notices.push([clock.now(), '完成']),
+    error: (err: Error) => notices.push([clock.now(), err.message]),
+  });
+  clock.schedule(() => sub.unsubscribe(), leaveAt);
+  clock.flush();
+  assert.deepEqual(notices, expected, label);
+  console.log(label, notices);
+}
+
+function endAtTen(clock: VirtualTimeScheduler, fail = false) {
+  const words = new Subject<string>();
+  clock.schedule(() => words.next('A'), 0);
+  clock.schedule(() => fail ? words.error(new Error('断线')) : words.complete(), 10);
+  return words;
+}
+
+terminalTrace('输入完成，防抖先交待查词', s => endAtTen(s).pipe(debounceTime(150, s)),
+  [[10, 'A'], [10, '完成']]);
+terminalTrace('等重画后才完成', s => endAtTen(s).pipe(auditTime(150, s)), [[150, 'A'], [150, '完成']]);
+terminalTrace('来源完成，拍点没到', s => endAtTen(s).pipe(sampleTime(150, s)), [[10, '完成']]);
+terminalTrace('从防抖之后关闭', s => endAtTen(s).pipe(debounceTime(150, s), takeUntil(timer(5, s))), [[5, '完成']]);
+terminalTrace('读者直接退出，余下的值和完成都不交', s => endAtTen(s).pipe(debounceTime(150, s)), [], 5);
+for (const operator of [debounceTime, auditTime, sampleTime, delay]) {
+  terminalTrace(operator.name + ' 等待中断线', s => endAtTen(s, true).pipe(operator(150, s)), [[10, '断线']]);
+}
+terminalTrace('输入完成，延迟等待仍能交付', s => endAtTen(s).pipe(delay(150, s)), [[150, 'A'], [150, '完成']]);
+terminalTrace('空的拍点来源不提前结束数据读取', s => endAtTen(s).pipe(sample(EMPTY)), [[10, '完成']]);
+terminalTrace('等待只完成，audit 没有值可发', s => endAtTen(s).pipe(audit(() => EMPTY)), [[10, '完成']]);
+terminalTrace('只有空完成，不触发节流尾项', s => endAtTen(s).pipe(throttle(() => EMPTY, { leading: false, trailing: true })), [[10, '完成']]);
+terminalTrace('已留待补的点击，正常完成后等信号', s => endAtTen(s).pipe(throttleTime(150, s, { leading: false, trailing: true })),
+  [[150, 'A'], [150, '完成']]);
 
 {
   const clock = new VirtualTimeScheduler();

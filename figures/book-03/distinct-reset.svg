@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="276" viewBox="0 0 448 276" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">清空词目表后，A 还能再出现吗？</title>
+  <desc id="desc">A、A 到来后，清空信号让已见集合归零，再来 A 时又能输出。清空动作本身不产生词目。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
+  </style>
+  <rect x="1" y="1" width="446" height="274" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <text x="17" y="33" fill="var(--ink)" font-size="22" font-weight="600" text-anchor="start">清空词目表后，A 还能再出现吗？</text>
+  <text x="133" y="64" fill="var(--dim)" font-size="13" font-weight="600" text-anchor="middle">第一次</text>
+  <path d="M 133 74 L 133 200" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <text x="200" y="64" fill="var(--dim)" font-size="13" font-weight="600" text-anchor="middle">重复</text>
+  <path d="M 200 74 L 200 200" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <text x="266" y="64" fill="var(--dim)" font-size="13" font-weight="600" text-anchor="middle">清空</text>
+  <path d="M 266 74 L 266 200" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <text x="332" y="64" fill="var(--dim)" font-size="13" font-weight="600" text-anchor="middle">再送 A</text>
+  <path d="M 332 74 L 332 200" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <text x="402" y="64" fill="var(--dim)" font-size="13" font-weight="600" text-anchor="middle">完</text>
+  <path d="M 402 74 L 402 200" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <text x="15" y="101" fill="var(--ink)" font-size="15" font-weight="600" text-anchor="start">文字输入</text>
+  <path d="M 114 96 L 402 96" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="133" cy="96" r="12" fill="var(--paper)" stroke="var(--blue)" stroke-width="2"/>
+  <text x="133" y="101" fill="var(--blue)" font-size="15" font-weight="600" text-anchor="middle">A</text>
+  <circle cx="200" cy="96" r="12" fill="var(--paper)" stroke="var(--blue)" stroke-width="2"/>
+  <text x="200" y="101" fill="var(--blue)" font-size="15" font-weight="600" text-anchor="middle">A</text>
+  <circle cx="332" cy="96" r="12" fill="var(--paper)" stroke="var(--blue)" stroke-width="2"/>
+  <text x="332" y="101" fill="var(--blue)" font-size="15" font-weight="600" text-anchor="middle">A</text>
+  <path d="M 402 87 L 402 105" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/>
+  <text x="15" y="147" fill="var(--ink)" font-size="15" font-weight="600" text-anchor="start">清空信号</text>
+  <path d="M 114 142 L 402 142" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="266" cy="142" r="12" fill="var(--paper)" stroke="var(--purple)" stroke-width="2"/>
+  <text x="266" y="147" fill="var(--purple)" font-size="15" font-weight="600" text-anchor="middle">清</text>
+  <path d="M 402 133 L 402 151" fill="none" stroke="var(--purple)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 402 133 L 397 133" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 402 151 L 397 151" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round"/>
+  <text x="15" y="193" fill="var(--ink)" font-size="15" font-weight="600" text-anchor="start">交给词目表</text>
+  <path d="M 114 188 L 402 188" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="133" cy="188" r="12" fill="var(--paper)" stroke="var(--green)" stroke-width="2"/>
+  <text x="133" y="193" fill="var(--green)" font-size="15" font-weight="600" text-anchor="middle">A</text>
+  <circle cx="332" cy="188" r="12" fill="var(--paper)" stroke="var(--green)" stroke-width="2"/>
+  <text x="332" y="193" fill="var(--green)" font-size="15" font-weight="600" text-anchor="middle">A</text>
+  <path d="M 402 179 L 402 197" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 18 217 L 430 217" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round"/>
+  <text x="18" y="237" fill="var(--dim)" font-size="15" font-weight="450" text-anchor="start">清空那一列没有输出。第三个 A 到来时，</text>
+  <text x="18" y="257" fill="var(--dim)" font-size="15" font-weight="450" text-anchor="start">这一轮记忆里还没有 A。右括号表示撤掉监听。</text>
+</svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="448" height="348" viewBox="0 0 448 348" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="325" viewBox="0 0 448 325" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">窗口从输入起，还是从订阅起？</title>
   <desc id="desc">0 开始订阅；A 在 1、B 在 3、C 在 10 到。四拍数据窗在 5 交 B、14 交 C。固定四拍在 4 交 B、12 交 C，第 8 拍无新值。</desc>
   <style>
@@ -6,7 +6,7 @@
     :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
     @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
   </style>
-  <rect x="1" y="1" width="446" height="346" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
+  <rect x="1" y="1" width="446" height="323" rx="12" fill="var(--paper)" stroke="var(--grid)"/>
   <text x="18" y="34" fill="var(--ink)" font-size="22" font-weight="650" text-anchor="start">窗口从输入起，还是从订阅起？</text>
   <text x="129" y="67" fill="var(--dim)" font-size="14" font-weight="570" text-anchor="middle">1</text>
   <path d="M 129 78 L 129 248" stroke="var(--grid)" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
@@ -53,6 +53,5 @@
   <circle cx="367" cy="245" r="14" stroke="var(--purple)" stroke-width="2" fill="var(--paper)"/>
   <text x="367" y="250" fill="var(--purple)" font-size="16" font-weight="650" text-anchor="middle">C</text>
   <path d="M 19 288 L 429 288" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <text x="19" y="312" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">列头是钟上的读数，列宽不代表等长时间。固定拍点由</text>
-  <text x="19" y="335" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">订阅时刻 0 起算。</text>
+  <text x="19" y="312" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">列头是时刻，固定拍点从订阅时刻 0 起算。</text>
 </svg>

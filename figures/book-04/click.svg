@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="296" viewBox="0 0 448 296" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">点击时，哪一侧收到完成？</title>
-  <desc id="desc">先划线再汇总会交出已有的 1；先汇总再划线只会退订未完成的汇总。独立的在线徽标仍会收到点击后的错误。</desc>
+  <desc id="desc">先划线再汇总会交出已有的 1；先汇总再划线只会退订未完成的汇总。独立的在线角标仍会收到点击后的错误。</desc>
   <style>
     text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
     :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
@@ -13,7 +13,7 @@
   <text x="322" y="67" fill="var(--dim)" font-size="16" font-weight="600" text-anchor="middle">点击</text>
   <text x="394" y="67" fill="var(--dim)" font-size="16" font-weight="600" text-anchor="middle">错</text>
   <rect x="15" y="79" width="418" height="40" rx="6" fill="var(--pale)" stroke="var(--pale)"/>
-  <text x="23" y="105" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">在线徽标</text>
+  <text x="23" y="105" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">在线角标</text>
   <text x="178" y="105" fill="var(--blue)" font-size="17" font-weight="580" text-anchor="middle">1</text>
   <text x="250" y="105" fill="var(--blue)" font-size="17" font-weight="580" text-anchor="middle">1</text>
   <text x="322" y="105" fill="var(--dim)" font-size="17" font-weight="580" text-anchor="middle">—</text>
@@ -30,5 +30,5 @@
   <text x="322" y="207" fill="var(--purple)" font-size="17" font-weight="580" text-anchor="middle">结束</text>
   <text x="394" y="207" fill="var(--dim)" font-size="17" font-weight="580" text-anchor="middle">—</text>
   <path d="M 19 257 L 429 257" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <text x="19" y="281" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">点击结束报告的范围；来源还会继续送日志。</text>
+  <text x="19" y="281" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">图从第一条错开始，点击后角标仍在听。</text>
 </svg>

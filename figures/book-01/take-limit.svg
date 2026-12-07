@@ -1,42 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="448" height="288" viewBox="0 0 448 288" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">取前两项，哪一颗后面就能画竖线？</title>
-  <desc id="desc">直接订阅 from([1,2,3]) 收到三个数后正常完成。另一次接 take(2)，它在 2 后立刻向下游发完成通知并退订来源。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="289" viewBox="0 0 448 289" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">面板收够两行，后台停在第几次？</title>
+  <desc id="desc">约 50 和 100 毫秒定时器分别查到 1 和 2。面板从 take(2) 得到第二项和完成通知，随后退出上游，stop 清除定时器，150 毫秒时两边都没有第三项。</desc>
   <style>
     text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
     :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
     @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
   </style>
-  <rect x="1" y="1" width="446" height="286" fill="var(--paper)" stroke="var(--grid)" rx="12"/>
-  <text x="18" y="34" fill="var(--ink)" font-size="21" font-weight="680" text-anchor="start">取前两项，哪一颗后面就能画竖线？</text>
-  <text x="135" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">订阅</text>
-  <path d="M135 79 L135 218" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
-  <text x="210" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">第 1 项</text>
-  <path d="M210 79 L210 218" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
-  <text x="296" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">第 2 项</text>
-  <path d="M296 79 L296 218" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
-  <text x="389" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">第 3 项</text>
-  <path d="M389 79 L389 218" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
-  <text x="18" y="112" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">直接读</text>
-  <path d="M135 106 L410 106" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="210" cy="106" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--blue)"/>
-  <text x="210" y="112" fill="var(--blue)" font-size="17" font-weight="670" text-anchor="middle">1</text>
-  <circle cx="296" cy="106" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--blue)"/>
-  <text x="296" y="112" fill="var(--blue)" font-size="17" font-weight="670" text-anchor="middle">2</text>
-  <circle cx="389" cy="106" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--blue)"/>
-  <text x="389" y="112" fill="var(--blue)" font-size="17" font-weight="670" text-anchor="middle">3</text>
-  <path d="M410 95 L410 117" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="18" y="162" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">取前两项</text>
-  <path d="M135 156 L317 156" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="210" cy="156" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--green)"/>
-  <text x="210" y="162" fill="var(--green)" font-size="17" font-weight="670" text-anchor="middle">1</text>
-  <circle cx="296" cy="156" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--green)"/>
-  <text x="296" y="162" fill="var(--green)" font-size="17" font-weight="670" text-anchor="middle">2</text>
-  <path d="M317 145 L317 167" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="18" y="212" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">向来源取值</text>
-  <path d="M135 206 L317 206" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M142 195 H135 V217 H142" fill="none" stroke="var(--purple)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M310 195 H317 V217 H310" fill="none" stroke="var(--purple)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M18 228 L430 228" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="18" y="250" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">竖线紧贴 2，表示交出 2 就通知接收方读完。</text>
-  <text x="18" y="272" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">方括号之间，是 take(2) 订阅来源的时段。</text>
+  <rect x="1" y="1" width="446" height="287" fill="var(--paper)" stroke="var(--grid)" rx="12"/>
+  <text x="18" y="34" fill="var(--ink)" font-size="21" font-weight="680" text-anchor="start">面板收够两行，后台停在第几次？</text>
+  <text x="135" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">开窗</text>
+  <path d="M135 81 L135 219" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="206" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">约 50 ms</text>
+  <path d="M206 81 L206 219" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="297" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">约 100 ms</text>
+  <path d="M297 81 L297 219" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="393" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">约 150 ms</text>
+  <path d="M393 81 L393 219" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="18" y="112" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">实际查询</text>
+  <path d="M135 106 L321 106" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="206" cy="106" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--blue)"/>
+  <text x="206" y="112" fill="var(--blue)" font-size="17" font-weight="670" text-anchor="middle">1</text>
+  <circle cx="297" cy="106" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--blue)"/>
+  <text x="297" y="112" fill="var(--blue)" font-size="17" font-weight="670" text-anchor="middle">2</text>
+  <text x="18" y="161" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">面板收到</text>
+  <path d="M135 155 L317 155" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="206" cy="155" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--green)"/>
+  <text x="206" y="161" fill="var(--green)" font-size="17" font-weight="670" text-anchor="middle">1</text>
+  <circle cx="297" cy="155" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--green)"/>
+  <text x="297" y="161" fill="var(--green)" font-size="17" font-weight="670" text-anchor="middle">2</text>
+  <path d="M317 144 L317 166" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="212" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">定时器</text>
+  <path d="M135 206 L319 206" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="119.0" y="192" width="32" height="28" fill="var(--paper)" stroke="var(--purple)" rx="5"/>
+  <text x="135" y="211" fill="var(--purple)" font-size="15" font-weight="620" text-anchor="middle">开</text>
+  <rect x="303.0" y="192" width="32" height="28" fill="var(--paper)" stroke="var(--purple)" rx="5"/>
+  <text x="319" y="211" fill="var(--purple)" font-size="15" font-weight="620" text-anchor="middle">停</text>
+  <path d="M18 229 L430 229" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="251" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">收到 2 就读完，同一轮里调用 stop 停掉定时器。</text>
+  <text x="18" y="273" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">到了约 150 毫秒，两行里都找不到 3。</text>
 </svg>
