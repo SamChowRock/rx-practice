@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import test from 'node:test'
+import { runInNewContext } from 'node:vm'
 import * as rxjs from 'rxjs'
 
 const chapters = Array.from({ length: 7 }, (_, index) => {
@@ -12,7 +14,10 @@ const chapters = Array.from({ length: 7 }, (_, index) => {
 })
 
 const lessons = new Map<string, { file: string, index: number, anchor: string }>()
+const requireFromRepo = createRequire(import.meta.url)
+const localDiagram = /!\[|<img\b|^```(?:text|plaintext|mermaid)$|^\|\s*(?:输入|时刻|时间)\s*\|/m
 for (const { file, body, links } of chapters) {
+  const primers: { name: string, title: string, section: string }[] = []
   const heading = /^<a id="(op-[\w-]+)"><\/a>\n\s*#{2,4} ([^`\n]*)`([\w.]+)`([^`\n]*)$/gm
   for (const match of body.matchAll(heading)) {
     const [, anchor, before, name, after] = match
@@ -21,8 +26,24 @@ for (const { file, body, links } of chapters) {
     lessons.set(name, { file, index: match.index, anchor })
     assert.ok(links.has('#' + anchor), file + ' 章末速查缺少 ' + name + ' 的正文链接')
     const section = body.slice(match.index + match[0].length).split(/^#{2,4} /m, 1)[0]
-    const localDiagram = /!\[|<img\b|^```(?:text|plaintext|mermaid)$|^\|\s*(?:输入|时刻|时间)\s*\|/m
     assert.match(section, localDiagram, name + ' 小节需要就地展示图或输入输出时间线')
+    primers.push({ name, title: before + '`' + name + '`' + after, section })
+  }
+  if (file >= '02.md') {
+    test(file + ' 新 API 的基本用法有独立标题、读图和可单独运行的例子', () => {
+      for (const { name, title, section } of primers) {
+        assert.ok(title.startsWith('`' + name + '` 的基本用法'), title)
+        const example = /^```js\n([\s\S]*?)^```$/m.exec(section)
+        assert.ok(example, name + ' 基本用法需要在进入下一节之前给出独立例子')
+        assert.match(section.slice(0, example.index), localDiagram, name + ' 应先读图再运行例子')
+        let outputs = 0
+        runInNewContext(example[1], {
+          require: requireFromRepo,
+          console: { log() { outputs++ } }
+        }, { filename: file + '#' + name, timeout: 2000 })
+        assert.ok(outputs > 0, name + ' 的短例要让读者能看到结果')
+      }
+    })
   }
 }
 
