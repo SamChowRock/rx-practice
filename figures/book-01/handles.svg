@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="399" viewBox="0 0 448 399" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">关窗时，谁会调用 stop？</title>
-  <desc id="desc">面板保存 read，RxJS 保存 attach 返回的 stop。结束订阅时，RxJS 调用 stop 来清除这个窗口的定时器。</desc>
+  <desc id="desc">打开面板时，订阅对象保存在 mainRead 里，RxJS 保存 attach 返回的 stop。关闭面板时，mainRead.unsubscribe() 让 RxJS 调用 stop，停止这次轮询。</desc>
   <style>
     text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
     :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
@@ -15,8 +15,8 @@
   <path d="M 98 110 L 94.38 102.87" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
   <path d="M 98 110 L 101.62 102.87" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
   <rect x="18" y="111" width="160" height="36" rx="6" fill="var(--pale)" stroke="var(--blue)"/>
-  <text x="98" y="135" fill="var(--blue)" font-size="17" font-weight="620" text-anchor="middle">start</text>
-  <text x="193" y="135" fill="var(--ink)" font-size="17" font-weight="480" text-anchor="start">启动这个窗口的定时器</text>
+  <text x="98" y="135" fill="var(--blue)" font-size="17" font-weight="620" text-anchor="middle">startPolling</text>
+  <text x="193" y="135" fill="var(--ink)" font-size="17" font-weight="480" text-anchor="start">开始查询日志</text>
   <path d="M 98 151 L 98 169" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
   <path d="M 98 169 L 94.38 161.87" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
   <path d="M 98 169 L 101.62 161.87" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
@@ -27,14 +27,14 @@
   <path d="M 98 228 L 94.38 220.87" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
   <path d="M 98 228 L 101.62 220.87" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
   <rect x="18" y="229" width="160" height="36" rx="6" fill="var(--pale)" stroke="var(--blue)"/>
-  <text x="98" y="253" fill="var(--blue)" font-size="17" font-weight="620" text-anchor="middle">返回 read</text>
-  <text x="193" y="253" fill="var(--ink)" font-size="17" font-weight="480" text-anchor="start">面板拿到这次订阅的句柄</text>
+  <text x="98" y="253" fill="var(--blue)" font-size="17" font-weight="620" text-anchor="middle">subscribe 返回</text>
+  <text x="193" y="253" fill="var(--ink)" font-size="17" font-weight="480" text-anchor="start">订阅对象保存在 mainRead 里</text>
   <path d="M 98 269 L 98 287" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
   <path d="M 98 287 L 94.38 279.87" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
   <path d="M 98 287 L 101.62 279.87" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
   <rect x="18" y="288" width="160" height="36" rx="6" fill="var(--pale)" stroke="var(--purple)"/>
   <text x="98" y="312" fill="var(--purple)" font-size="17" font-weight="620" text-anchor="middle">取消订阅</text>
-  <text x="193" y="312" fill="var(--ink)" font-size="17" font-weight="480" text-anchor="start">stop 停掉这个定时器</text>
+  <text x="193" y="312" fill="var(--ink)" font-size="17" font-weight="480" text-anchor="start">stop 停止这次轮询</text>
   <path d="M 19 360 L 429 360" stroke="var(--grid)" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <text x="19" y="384" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">另一个窗口订阅时，会启动它自己的定时器。</text>
+  <text x="19" y="384" fill="var(--dim)" font-size="16" font-weight="480" text-anchor="start">另一个窗口订阅时，会单独开始轮询。</text>
 </svg>

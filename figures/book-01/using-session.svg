@@ -1,45 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="341" viewBox="0 0 448 341" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">只取 A，借来的记录什么时候还？</title>
-  <desc id="desc">两次订阅都在开始时借到一份新记录。第一次得到 A、B 并完成后归还。第二次用 take(1)，得到 A 便通知面板读完并归还第二份。</desc>
+  <title id="title">只读第一行，什么时候关文件？</title>
+  <desc id="desc">主窗口打开日志文件，读完 A、B 后关闭。预览窗单独打开同一个文件，使用 take(1)，读到 A 就关闭它打开的文件。</desc>
   <style>
     text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
     :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
     @media (prefers-color-scheme: dark) { :root { --paper:#192735; --ink:#edf4fa; --dim:#c5d5df; --grid:#617683; --pale:#243846; --blue:#abd5ff; --green:#9ce3c7; --purple:#dfc5fc; --amber:#ffca86; } }
   </style>
   <rect x="1" y="1" width="446" height="339" fill="var(--paper)" stroke="var(--grid)" rx="12"/>
-  <text x="18" y="34" fill="var(--ink)" font-size="21" font-weight="680" text-anchor="start">只取 A，借来的记录什么时候还？</text>
+  <text x="18" y="34" fill="var(--ink)" font-size="21" font-weight="680" text-anchor="start">只读第一行，什么时候关文件？</text>
   <text x="147" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">订阅</text>
   <path d="M147 79 L147 253" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <text x="230" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">第 1 项</text>
   <path d="M230 79 L230 253" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <text x="358" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">第 2 项</text>
   <path d="M358 79 L358 253" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
-  <text x="18" y="109" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">整份读</text>
+  <text x="18" y="109" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">主窗口</text>
   <path d="M147 103 L379 103" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="230" cy="103" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--blue)"/>
   <text x="230" y="109" fill="var(--blue)" font-size="17" font-weight="670" text-anchor="middle">A</text>
   <circle cx="358" cy="103" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--blue)"/>
   <text x="358" y="109" fill="var(--blue)" font-size="17" font-weight="670" text-anchor="middle">B</text>
   <path d="M379 92 L379 114" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="18" y="153" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">第一份借用</text>
+  <text x="18" y="153" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">文件</text>
   <path d="M147 147 L389 147" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="131.5" y="133" width="31" height="28" fill="var(--paper)" stroke="var(--purple)" rx="5"/>
-  <text x="147" y="152" fill="var(--purple)" font-size="15" font-weight="620" text-anchor="middle">借</text>
+  <text x="147" y="152" fill="var(--purple)" font-size="15" font-weight="620" text-anchor="middle">开</text>
   <rect x="373.5" y="133" width="31" height="28" fill="var(--paper)" stroke="var(--purple)" rx="5"/>
-  <text x="389" y="152" fill="var(--purple)" font-size="15" font-weight="620" text-anchor="middle">还</text>
+  <text x="389" y="152" fill="var(--purple)" font-size="15" font-weight="620" text-anchor="middle">关</text>
   <path d="M18 174 L430 174" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="18" y="207" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">只取一行</text>
+  <text x="18" y="207" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">预览窗</text>
   <path d="M147 201 L251 201" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="230" cy="201" r="15" stroke-width="2" fill="var(--paper)" stroke="var(--green)"/>
   <text x="230" y="207" fill="var(--green)" font-size="17" font-weight="670" text-anchor="middle">A</text>
   <path d="M251 190 L251 212" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="18" y="251" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">第二份借用</text>
+  <text x="18" y="251" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">文件</text>
   <path d="M147 245 L261 245" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="131.5" y="231" width="31" height="28" fill="var(--paper)" stroke="var(--purple)" rx="5"/>
-  <text x="147" y="250" fill="var(--purple)" font-size="15" font-weight="620" text-anchor="middle">借</text>
+  <text x="147" y="250" fill="var(--purple)" font-size="15" font-weight="620" text-anchor="middle">开</text>
   <rect x="245.5" y="231" width="31" height="28" fill="var(--paper)" stroke="var(--purple)" rx="5"/>
-  <text x="261" y="250" fill="var(--purple)" font-size="15" font-weight="620" text-anchor="middle">还</text>
+  <text x="261" y="250" fill="var(--purple)" font-size="15" font-weight="620" text-anchor="middle">关</text>
   <path d="M18 281 L430 281" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="18" y="303" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">先沿数据线看到竖线，再看下面的归还动作。</text>
-  <text x="18" y="325" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">第二次收完 A 就把自己的那份还回去了。</text>
+  <text x="18" y="303" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">主窗口读完 B，随后关闭文件。</text>
+  <text x="18" y="325" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">预览窗只读 A，拿到这一行就关闭文件。</text>
 </svg>

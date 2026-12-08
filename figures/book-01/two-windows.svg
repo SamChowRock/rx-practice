@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="269" viewBox="0 0 448 269" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">关了主窗口，谁还在查？</title>
-  <desc id="desc">主窗口和预览窗各自启动一个定时器。第一拍前主窗口就取消。预览窗独自查到 1 和 2，取满后正常结束。</desc>
+  <desc id="desc">两个窗口各自启动轮询。主窗口在发出第一次请求前退出。预览窗的第一次请求带回多行，收到其中的前两行就结束。</desc>
   <style>
     text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
     :root { --paper:#f7fafb; --ink:#203647; --dim:#415d6b; --grid:#bacbd6; --pale:#e5eef3; --blue:#21547a; --green:#0c6853; --purple:#67478c; --amber:#8b4d10; }
@@ -14,9 +14,9 @@
   <path d="M180 80 L180 179" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <text x="245" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">关主窗</text>
   <path d="M245 80 L245 179" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
-  <text x="314" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">约 50 ms</text>
+  <text x="314" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">第 1 行</text>
   <path d="M314 80 L314 179" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
-  <text x="401" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">约 100 ms</text>
+  <text x="401" y="68" fill="var(--dim)" font-size="15" font-weight="560" text-anchor="middle">第 2 行</text>
   <path d="M401 80 L401 179" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
   <text x="18" y="118" fill="var(--ink)" font-size="16" font-weight="620" text-anchor="start">主窗口</text>
   <path d="M116 112 L245 112" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -31,6 +31,6 @@
   <text x="401" y="173" fill="var(--green)" font-size="17" font-weight="670" text-anchor="middle">2</text>
   <path d="M422 156 L422 178" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M18 209 L430 209" fill="none" stroke="var(--grid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="18" y="231" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">主窗口用右方括号表示主动退出。</text>
-  <text x="18" y="253" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">预览窗的竖线紧贴 2，表示面板收够两行。</text>
+  <text x="18" y="231" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">右方括号表示关掉主窗口。</text>
+  <text x="18" y="253" fill="var(--dim)" font-size="15" font-weight="500" text-anchor="start">预览窗从同一份响应取到两行，随即读完。</text>
 </svg>
