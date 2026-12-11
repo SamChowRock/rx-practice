@@ -1,5 +1,9 @@
 # RxJS 操作符学习问答
 
+手里有一个需求时，可以从[十个常用入口](#question-1)选一段代码，自己换一笔输入。已经有了两个候选名字，就从[相似名字怎样选](#question-3)或[为什么分别设计](#question-4)开始。例子使用本教程锁定的 RxJS 7.8.2。[安装与启动 Node](README.md#第一次打开)
+
+<a id="question-1"></a>
+
 ## 第一问 · 如果只挑十个，哪些操作符和创建函数最有代表性？
 
 **问**　如果挑十个最有代表性的 RxJS 操作符或创建函数来学，你会怎么挑？为什么选它们？
@@ -444,6 +448,10 @@ console.log('全部关窗后', download.listenerCount('progress'));
 
 管道操作符的签名和实现。[map](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/map.ts) · [filter](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/filter.ts) · [scan](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/scan.ts) · [debounceTime](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/debounceTime.ts) · [switchMap](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/switchMap.ts) · [catchError](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/catchError.ts) · [takeUntil](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/takeUntil.ts) · [share](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/share.ts)
 
+[接着动手 · 用日志面板串起筛选和计数](book/00.md)
+
+<a id="question-2"></a>
+
 ## 第二问 · 学会多少个操作符，可以从容应对大部分场景？
 
 **问**　日常写 RxJS，要熟练掌握多少个操作符，遇到大部分需求才能比较从容？
@@ -785,7 +793,11 @@ runPanel();
 
 **声明**　RxJS 7.8.2 中这五个操作符的签名和实现。[distinctUntilChanged](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/distinctUntilChanged.ts) · [withLatestFrom](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/withLatestFrom.ts) · [concatMap](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/concatMap.ts) · [mergeMap](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mergeMap.ts) · [exhaustMap](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/exhaustMap.ts)
 
+[接着动手 · 把四种请求顺序放进同一组点击里比较](book/06.md)
+
 <a id="operator-design"></a>
+
+<a id="question-3"></a>
 
 ## 第三问 · 名字相近的操作符，怎样区分和选用？
 
@@ -1144,7 +1156,11 @@ scans.complete();
 - 分批和取值。[buffer](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/buffer.ts) · [bufferCount](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/bufferCount.ts) · [bufferTime](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/bufferTime.ts) · [take](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/take.ts) · [takeLast](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/takeLast.ts) · [takeWhile](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/takeWhile.ts) · [takeUntil](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/takeUntil.ts)
 - 去重。[distinct](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/distinct.ts) · [distinctUntilChanged](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/distinctUntilChanged.ts) · [distinctUntilKeyChanged](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/distinctUntilKeyChanged.ts)
 
+[接着动手 · 试试按条数交批，以及提前关窗时的最后半批](book/09.md)
+
 <a id="why-operator-families"></a>
+
+<a id="question-4"></a>
 
 ## 第四问 · 为什么相近的操作要设计成不同的 API？
 
@@ -1522,3 +1538,5 @@ console.log('两屏关闭后的监听数', device.listenerCount('progress'));
 - 顺序订阅。[concat](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/concat.ts) · [concatWith](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/concatWith.ts) · [concatAll](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/concatAll.ts) · [concatMap](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/concatMap.ts)
 - 组合最新值。[combineLatest](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/combineLatest.ts) · [combineLatestWith](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/combineLatestWith.ts) · [combineLatestAll](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/combineLatestAll.ts)
 - 等候与共享。[debounce](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/debounce.ts) · [debounceTime](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/debounceTime.ts) · [share](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/share.ts) · [shareReplay](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/shareReplay.ts)
+
+[接着动手 · 回到学习问答，用一个具体需求寻找操作符](RxJS%20学习问答.md#question-11)

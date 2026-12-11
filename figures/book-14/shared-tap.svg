@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="275" viewBox="0 0 448 275" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">缓存补发的 m 会在哪儿记一次？</title>
-  <desc id="desc">共享之前只会记录来源发出的 m 和 n。乙在帧 3 加入时又收到 m，因为缓存把最近一个值发给新订阅者。帧 3 来源并没有发值。</desc>
+  <desc id="desc">共享之前只会记录来源发出的 m 和 n。详情页在帧 3 加入时又收到 m，因为缓存把最近一个值发给新订阅者。帧 3 来源并没有发值。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
     .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
@@ -41,14 +41,14 @@
   <circle cx="348" cy="100" r="10" class="bfill blue-ln" stroke-width="1.6"/>
   <text x="348" y="105" font-size="14" font-weight="600" text-anchor="middle" class="blue">n</text>
   <path d="M403 90 L403 110" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
-  <text x="16" y="150" font-size="16" font-weight="590" text-anchor="start" class="mint">甲实际收到</text>
+  <text x="16" y="150" font-size="16" font-weight="590" text-anchor="start" class="mint">大屏收到</text>
   <path d="M128 144 L403 144" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <circle cx="183" cy="144" r="10" class="mfill mint-ln" stroke-width="1.6"/>
   <text x="183" y="149" font-size="14" font-weight="600" text-anchor="middle" class="mint">m</text>
   <circle cx="348" cy="144" r="10" class="mfill mint-ln" stroke-width="1.6"/>
   <text x="348" y="149" font-size="14" font-weight="600" text-anchor="middle" class="mint">n</text>
   <path d="M403 134 L403 154" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
-  <text x="16" y="194" font-size="16" font-weight="590" text-anchor="start" class="mint">乙实际收到</text>
+  <text x="16" y="194" font-size="16" font-weight="590" text-anchor="start" class="mint">详情页收到</text>
   <path d="M293 188 L403 188" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <circle cx="293" cy="188" r="10" class="mfill mint-ln" stroke-width="1.6"/>
   <text x="293" y="193" font-size="14" font-weight="600" text-anchor="middle" class="mint">m</text>
@@ -56,5 +56,5 @@
   <text x="348" y="193" font-size="14" font-weight="600" text-anchor="middle" class="mint">n</text>
   <path d="M403 178 L403 198" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
   <path d="M18 241 L430 241" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
-  <text x="17" y="264" font-size="15" font-weight="500" text-anchor="start" class="muted">帧 3 来源没有发值，乙仍从缓存收到了 m。</text>
+  <text x="17" y="264" font-size="15" font-weight="500" text-anchor="start" class="muted">帧 3 来源没有发值，详情页仍从缓存收到了 m。</text>
 </svg>

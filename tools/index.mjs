@@ -31,11 +31,21 @@ assert.deepEqual([...declares.keys()].sort(),published);
 const planned = new Map();
 const chapters = new Map();
 const lessonByName = new Map();
+const lessonHeadings = /^<a id="(op-[\w-]+)"><\/a>\n\s*#{2,4} [^\n`]*`([\w.]+)`[^\n]*$/gm;
 for (const file of readdirSync('book').filter(file => /^\d{2}\.md$/.test(file))) {
   const markdown = read('book/' + file);
-  for (const [, anchor, name] of markdown.matchAll(/^<a id="(op-[\w-]+)"><\/a>\n\s*#{2,4} [^\n`]*`([\w.]+)`[^\n]*$/gm)) {
+  for (const [, anchor, name] of markdown.matchAll(lessonHeadings)) {
     assert.ok(!lessonByName.has(name), '首次讲解出现两处：' + name);
     lessonByName.set(name, 'book/' + file + '#' + anchor);
+  }
+}
+const questionLinks = new Map();
+for (const title of ['学习问答', '操作符学习问答']) {
+  const file = 'RxJS ' + title + '.md';
+  for (const [, anchor, name] of read(file).matchAll(lessonHeadings)) {
+    const links = questionLinks.get(name) ?? [];
+    links.push('[' + title + '](' + file.replaceAll(' ', '%20') + '#' + anchor + ')');
+    questionLinks.set(name, links);
   }
 }
 for (const chunk of outline.split(/^## /m).slice(1,-1)) {
@@ -62,10 +72,10 @@ for (const chunk of outline.split(/^## /m).slice(1,-1)) {
   }
 }
 assert.deepEqual([...planned.keys()].sort(),published);
-const lines = ['# 按 API 查正文和实验','','第 0–6 章讲过的操作符，点名字就能读到“什么时候用”的小节。旁边的「声明」给出 RxJS 7.8.2 的签名。「主讲」和「对照实验」按课程大纲编排，题号可以直接打开对应的练习。',''];
-const methods = [...lessonByName].filter(([name]) => name.startsWith('source.'));
+const lines = ['# 按 API 查正文和实验','','有基本用法小节的 API，点名字就能直接读例子。两份问答讲到同一名字时，这里也列出那一段，可以换个场景再试一次。「声明」给出 RxJS 7.8.2 的签名。「主讲」和「对照实验」按课程大纲编排。',''];
+const methods = [...lessonByName].filter(([name]) => name.includes('.'));
 if (methods.length) {
-  lines.push('要查写在来源名字后面的实例方法，可以点 ' + methods.map(([name, lesson]) => '[`'+name+'`]('+lesson+')').join(' 或 ') + '。', '');
+  lines.push('要查实例上的方法，可以点 ' + methods.map(([name, lesson]) => '[`'+name+'`]('+lesson+')').join(' 或 ') + '。', '');
 }
 const focus = [...outline.matchAll(/^\| `(\w+)` \| (\d+) \| (.*?) \|$/gm)];
 assert.equal(focus.length,26);
@@ -95,10 +105,14 @@ for (const [entry] of inputs) {
     const id = planned.get(key), name = key.split('|')[1];
     assert.ok(found(id,name),'缺主讲正文或实验：' + key + ' → ' + id);
     const declaration = 'RxJS-7.8.2-API清单.md#' + declares.get(key);
-    // The deprecated concat exported by rxjs/operators has a different signature from the root concat.
-    const sameExport = exportSymbols.get(key) === exportSymbols.get('rxjs|' + name);
+    // Subpath-only exports such as fromFetch also have lessons. A colliding name
+    // such as rxjs/operators' legacy concat must keep its own declaration.
+    const rootSymbol = exportSymbols.get('rxjs|' + name);
+    const sameExport = !rootSymbol || exportSymbols.get(key) === rootSymbol;
     const lesson = sameExport ? lessonByName.get(name) : undefined;
-    const reference = lesson ? '[`'+name+'`]('+lesson+') · [声明]('+declaration+')' : '[`'+name+'`]('+declaration+')';
+    const referenceLinks = [lesson ? '[`'+name+'`]('+lesson+') · [声明]('+declaration+')' : '[`'+name+'`]('+declaration+')'];
+    if (sameExport) referenceLinks.push(...(questionLinks.get(name) ?? []));
+    const reference = referenceLinks.join(' · ');
     lines.push('| '+reference+' | '+chapterLink(id)+' | [实验 '+id+'](labs/'+id+'.ts) |');
   }
 }

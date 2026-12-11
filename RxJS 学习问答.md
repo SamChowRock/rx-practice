@@ -1,5 +1,9 @@
 # RxJS 学习问答
 
+可以从眼前的问题读起。刚接触 RxJS，可以先看[一项读数怎样送来](#question-1)。写过管道后，试试[两种功能该在哪里分开](#question-3)。遇到选型或参数，可以直接看[怎样找到操作符](#question-11)和[为什么这里要传函数](#question-12)。初次跑例子，请在项目根目录用 Node.js 24 或更高版本执行 `npm ci`，再输入 `node`。
+
+<a id="question-1"></a>
+
 ## 第一问 · 什么是流？RxJS 怎么处理流和普通值？
 
 **问**　在编程里，什么是「流」？哪些东西被设计成流，哪些东西可以看成流？RxJS 怎样看待这些流，又怎样处理本来不是流的东西？
@@ -36,6 +40,10 @@ of(readings).subscribe(value => console.log('一批读数', value));
 
 **留给你判断**　如果把 `readings` 换成空数组 `[]`，`from(readings)` 和 `of(readings)` 各会让打印函数执行几次？
 
+[接着动手 · 用历史和新日志做提醒](book/00.md)
+
+<a id="question-2"></a>
+
 ## 第二问 · 一条流的不同状态也能变成不同的流吗？
 
 **问**　在 reactive 设计思路中，很多东西都被「流」化了。甚至一个「流」的不同状态都可以演变成不同的「流」。对吗？
@@ -57,6 +65,10 @@ of(readings).subscribe(value => console.log('一批读数', value));
 如果你说的「状态」指流本身的完成或报错，RxJS 用 `complete` 或 `error` 通知订阅者，这次订阅随之结束。需要把这些通知也当作数据来分类时，可以用 `materialize()` 把通知转换成下游能收到的值。
 
 **留给你判断**　假如报警器打开后收到的第一笔就是 `32°C`，你还需要知道什么，才能断定「刚从正常进入高温」？
+
+[接着动手 · 把日志解码，再决定哪一行应显示](book/03.md)
+
+<a id="question-3"></a>
 
 ## 第三问 · 怎么看出哪一段值得提取成公共 Observable？
 
@@ -101,6 +113,10 @@ highTempAlerts$.subscribe(([, current]) => console.log('报警', current.tempera
 **复用定义和共享一次执行也要分清。** 上面两个功能都拿 `readingsWithStatus$` 接着写自己的 `pipe`。写到这里，两条处理规则已经定义好了。两个功能各自调用 `subscribe` 时，`from(数组)` 会各读一遍五笔数据，所以 `map` 的回调执行十次。若换成实时采集，要求两个同时在线的功能只启动一次设备监听，这时就要让它们共享同一次上游订阅。
 
 **留给你判断**　搜索框有两个功能。一个显示去掉首尾空格后的字数，一个用去掉首尾空格的词搜索，至少两个字才发请求。用户先输入 `' 猫 '`，再输入 `' 猫粮 '`。你会把公共流提取到哪一步，让两个功能都拿得到自己需要的信息？
+
+[接着动手 · 只让两个面板共用一份上游工作](book/08.md)
+
+<a id="question-4"></a>
 
 ## 第四问 · 什么是冷 Observable 和热 Observable？不同场景怎么选？
 
@@ -159,6 +175,10 @@ setTimeout(() => {
 
 **留给你判断**　一个下载任务刚报告了 `60%`，详情窗这时才打开。它要立刻显示 `60%`，之后还要跟着同一次下载更新。除了让详情窗接入正在进行的下载，还需要为它保留什么？
 
+[接着动手 · 核对两次订阅实际打开了几次来源](book/02.md)
+
+<a id="question-5"></a>
+
 ## 第五问 · RxJS 操作符按功能大体可以分成哪几类？
 
 **问**　你觉得 RxJS 的操作符根据功能大体可以分成哪几大类？列举一下。
@@ -178,6 +198,10 @@ setTimeout(() => {
 | 9. 观察与收尾 | 观察通知、打印日志，或在完成、报错、主动退订时做清理 | `tap`、`finalize` |
 
 另一个常见问题是「流从哪里来」。`of`、`from`、`interval`、`fromEvent` 都是**创建函数**，通常写在管道开头。例如在 `from([20, 31]).pipe(filter(t => t >= 30))` 中，`from` 提供读数，`filter` 保留达到或超过 30 的读数。
+
+[接着动手 · 用订单和搜索框试十个常用 API](RxJS%20操作符学习问答.md#question-1)
+
+<a id="question-6"></a>
 
 ## 第六问 · 为什么一条流会发出另一条流？怎样理解和应用高阶 Observable？
 
@@ -268,6 +292,10 @@ results$.subscribe(result => console.log('页面显示', result));
 
 **留给你判断**　图上正在画第一笔，已经收到了三个坐标。现在同一支笔又移动了一下，仍然没有抬起。增加的会是一条新的笔画流，还是当前内层流里的一项？
 
+[接着动手 · 对照两次切换分别何时退出旧任务](book/06.md#op-switchmap)
+
+<a id="question-7"></a>
+
 ## 第七问 · RxJS 有什么生产级的应用？
 
 **问**　RxJS 有什么生产级的应用？
@@ -283,6 +311,10 @@ results$.subscribe(result => console.log('页面显示', result));
 **4. NestJS 服务端 · 怎样按顺序向浏览器推送事件？** 例如一个构建日志页面通过 SSE（服务器发送事件）依次接收「构建开始」「编译完成」。NestJS 的 SSE 实现用 `concatMap` 处理每条消息，等上一条在服务端的写入回调触发，才开始写下一条。客户端连接关闭时，服务端调用 `unsubscribe()`，释放这条连接对事件源的订阅。[NestJS 11.0.0 SSE 写入与断开处理](https://github.com/nestjs/nest/blob/v11.0.0/packages/core/router/router-response-controller.ts#L122-L159)
 
 **留给你判断**　回到 Bitwarden。你一直停在同一个网站，这时密码库同步来一个与该网站匹配的新账号。如果候选列表只在切换标签页时计算，它会漏掉哪一次更新？
+
+[接着动手 · 运行实时控制台，观察服务端连接数](README.md#第一次打开)
+
+<a id="question-8"></a>
 
 ## 第八问 · Subject 怎样工作？它的三种常用变体怎么选？
 
@@ -499,6 +531,10 @@ result.complete();
 
 **声明**　查看 RxJS 7.8.2 的构造签名及实现。[Subject](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/Subject.ts) · [BehaviorSubject](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/BehaviorSubject.ts) · [ReplaySubject](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/ReplaySubject.ts) · [AsyncSubject](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/AsyncSubject.ts)
 
+[接着动手 · 用错误计数器试一次晚加入](book/08.md)
+
+<a id="question-9"></a>
+
 ## 第九问 · 我可以怎样主动用 Subject 解决具体问题？
 
 **问**　我已经知道 Subject 可以多播。写业务代码时，哪些地方值得我自己建一个 Subject？我该在哪里调用 `next()`？
@@ -713,6 +749,10 @@ exportRequests.next('快捷键');
 </details>
 
 **声明**　查看 RxJS 7.8.2 操作符的签名与实现。[withLatestFrom](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/withLatestFrom.ts) · [takeUntil](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/takeUntil.ts)
+
+[接着动手 · 用点击和筛选条件验证谁触发导出](book/07.md)
+
+<a id="question-10"></a>
 
 ## 第十问 · 哪些 API 像 share 一样用 Subject 做多播？分别怎么用？
 
@@ -1175,6 +1215,10 @@ console.log('结束时', starts, stops);
 
 **声明**　RxJS 7.8.2 的签名和实现。[share](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/share.ts) · [shareReplay](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/shareReplay.ts) · [connect](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/connect.ts) · [connectable](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/connectable.ts) · [旧多播 API 迁移说明](https://rxjs.dev/deprecations/multicasting)
 
+[接着动手 · 诊断归档读完以后重开还会不会请求](book/20.md)
+
+<a id="question-11"></a>
+
 ## 第十一问 · 遇到需求却想不起操作符，怎么找？
 
 **问**　操作符太多，我在具体问题里想不到该用哪个。怎样练到能够自己找到、选对并验证？
@@ -1289,6 +1333,10 @@ position.next(80);
 </details>
 
 **声明**　查看项目所用 RxJS 7.8.2 的签名和实现。[exhaustMap](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/exhaustMap.ts) · [concatMap](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/concatMap.ts)
+
+[接着动手 · 挑一道陌生题，从输入写到验收](book/18.md)
+
+<a id="question-12"></a>
 
 ## 第十二问 · 为什么有的参数传一个值，有的传一个函数？
 
@@ -1425,3 +1473,5 @@ holdsNumber.subscribe(value => console.log('初始进度', value));
 </details>
 
 **声明**　RxJS 7.8.2 的类型声明写明了累计函数的参数、工厂的返回类型，以及哪些参数按数据接收。[scan](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/scan.ts) · [defer](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/defer.ts) · [of](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/of.ts) · [Observable](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/Observable.ts) · [BehaviorSubject](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/BehaviorSubject.ts)
+
+[接着动手 · 让每次订阅重新决定从哪里读](book/02.md#op-defer)

@@ -50,12 +50,12 @@
   <text x="219.67" y="150" font-size="21" font-weight="710" text-anchor="middle" class="amber">!</text>
   <text x="311.33" y="150" font-size="21" font-weight="710" text-anchor="middle" class="amber">^</text>
   <text x="403" y="150" font-size="21" font-weight="710" text-anchor="middle" class="amber">!</text>
-  <text x="16" y="194" font-size="16" font-weight="590" text-anchor="start" class="mint">乙 · 新对象</text>
+  <text x="16" y="194" font-size="16" font-weight="590" text-anchor="start" class="mint">新对象</text>
   <path d="M311.33 188 L403 188" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <circle cx="357.17" cy="188" r="10" class="mfill mint-ln" stroke-width="1.6"/>
   <text x="357.17" y="193" font-size="14" font-weight="600" text-anchor="middle" class="mint">9</text>
   <path d="M403 178 L403 198" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
-  <text x="16" y="238" font-size="16" font-weight="590" text-anchor="start" class="mint">乙 · 原对象</text>
+  <text x="16" y="238" font-size="16" font-weight="590" text-anchor="start" class="mint">原对象</text>
   <path d="M311.33 232 L403 232" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <circle cx="311.33" cy="232" r="10" class="mfill mint-ln" stroke-width="1.6"/>
   <text x="311.33" y="237" font-size="14" font-weight="600" text-anchor="middle" class="mint">4</text>

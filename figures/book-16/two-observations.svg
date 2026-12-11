@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="363" viewBox="0 0 448 363" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">没收到值，就一定没订阅过吗？</title>
-  <desc id="desc">甲在帧 0 订阅、帧 2 退订，没有收到 k。乙在帧 3 订阅，帧 6 收 k，帧 7 完成。第三个来源始终没有被订阅。</desc>
+  <desc id="desc">日志屏在帧 0 订阅、帧 2 退订，没有收到 k。计数屏在帧 3 订阅，帧 6 收 k，帧 7 完成。第三个来源始终没有被订阅。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
     .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
@@ -38,23 +38,23 @@
   <path d="M363.71 74 L363.71 293" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
   <text x="403" y="65" font-size="15" font-weight="580" text-anchor="middle" class="muted">7</text>
   <path d="M403 74 L403 293" class="grid" fill="none" stroke-linecap="round" stroke-width="1" stroke-dasharray="4 5"/>
-  <text x="16" y="106" font-size="16" font-weight="590" text-anchor="start" class="blue">甲的输出</text>
+  <text x="16" y="106" font-size="16" font-weight="590" text-anchor="start" class="blue">日志屏的输出</text>
   <path d="M128 100 L206.57 100" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <text x="206.57" y="106" font-size="21" font-weight="710" text-anchor="middle" class="amber">!</text>
-  <text x="16" y="150" font-size="16" font-weight="590" text-anchor="start" class="blue">甲的订阅</text>
+  <text x="16" y="150" font-size="16" font-weight="590" text-anchor="start" class="blue">日志屏的订阅</text>
   <path d="M128 144 L206.57 144" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <text x="128" y="150" font-size="21" font-weight="710" text-anchor="middle" class="blue">^</text>
   <text x="206.57" y="150" font-size="21" font-weight="710" text-anchor="middle" class="amber">!</text>
-  <text x="16" y="194" font-size="16" font-weight="590" text-anchor="start" class="mint">乙的输出</text>
+  <text x="16" y="194" font-size="16" font-weight="590" text-anchor="start" class="mint">计数屏的输出</text>
   <path d="M245.86 188 L403 188" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <circle cx="363.71" cy="188" r="10" class="mfill mint-ln" stroke-width="1.6"/>
   <text x="363.71" y="193" font-size="14" font-weight="600" text-anchor="middle" class="mint">k</text>
   <path d="M403 178 L403 198" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.7"/>
-  <text x="16" y="238" font-size="16" font-weight="590" text-anchor="start" class="mint">乙的订阅</text>
+  <text x="16" y="238" font-size="16" font-weight="590" text-anchor="start" class="mint">计数屏的订阅</text>
   <path d="M245.86 232 L403 232" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.6"/>
   <text x="245.86" y="238" font-size="21" font-weight="710" text-anchor="middle" class="mint">^</text>
   <text x="403" y="238" font-size="21" font-weight="710" text-anchor="middle" class="amber">!</text>
   <text x="16" y="282" font-size="16" font-weight="590" text-anchor="start" class="amber">未用的来源</text>
   <path d="M18 329 L430 329" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
-  <text x="17" y="352" font-size="15" font-weight="500" text-anchor="start" class="muted">^ 和 ! 标出订阅起止。甲在这段时间收到值了吗？</text>
+  <text x="17" y="352" font-size="15" font-weight="500" text-anchor="start" class="muted">^ 和 ! 标出订阅起止。日志屏在这段时间收到值了吗？</text>
 </svg>

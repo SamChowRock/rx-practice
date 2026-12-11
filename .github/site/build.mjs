@@ -127,6 +127,7 @@ if (!harborTopics.length) throw new Error('未找到雾港实现课目录');
 const readingOrder = [...chapters, 'game/README.md', ...lessons, ...harborTopics.map(topic => topic.file)];
 const titles = new Map();
 const sources = new Set();
+const figures = new Set();
 for (const file of files.filter(name => name.endsWith('.md'))) {
   const markdown = await readFile(path.join(root, file), 'utf8');
   const $ = load(md.render(markdown), {}, false);
@@ -142,6 +143,7 @@ for (const file of files.filter(name => name.endsWith('.md'))) {
     if (!pathname) return;
     const source = path.normalize(path.join(path.dirname(file), decodeURIComponent(pathname)));
     let target;
+    if (source.startsWith('figures/') && source.endsWith('.svg')) figures.add(source);
     if (source.endsWith('.md')) target = htmlPath(source);
     if (/\.(ts|mjs)$/.test(source)) {
       if (!files.includes(source)) throw new Error('找不到实验源码 ' + source);
@@ -152,8 +154,7 @@ for (const file of files.filter(name => name.endsWith('.md'))) {
   });
   for (const image of $('img[src^="../figures/"]').toArray()) {
     const src = $(image).attr('src');
-    const asset = path.join(path.dirname(file), decodeURIComponent(src));
-    if (!targets.has(asset)) await save(asset, await readFile(path.join(root, asset)));
+    figures.add(path.join(path.dirname(file), decodeURIComponent(src)));
     const wrapper = $('<span class="timeline-scroll"></span>');
     if (/^\.\.\/figures\/book-\d{2}\//.test(src)) wrapper.addClass('chapter-figure');
     $(image).parent('a').wrap(wrapper);
@@ -171,6 +172,7 @@ for (const file of files.filter(name => name.endsWith('.md'))) {
   await writePage(dest, title, readerContent($));
 }
 
+for (const file of figures) await save(file, await readFile(path.join(root, file)));
 for (const file of sources) {
   const code = await readFile(path.join(root, file), 'utf8');
   const html = highlighter.codeToHtml(code, {lang: file.endsWith('.ts') ? 'typescript' : 'javascript', theme});
@@ -213,12 +215,20 @@ await writePage('index.html', siteTitle, `<main class="contents">
   <header class="overview"><div class="overview-copy"><h1>${escape(siteTitle)}</h1>
   <p>${escape(intro('p').first().text())}</p><a class="start" href="book/00.html">从第 0 章开始 →</a></div>
   <div class="overview-index"><strong>本页索引</strong><a href="#chapters">课程正文<span>↘</span></a>
+  <a href="#questions">学习问答<span>↘</span></a>
   <a href="#stars">入门实战 · 接星星<span>↘</span></a>
   <a href="#harbor">进阶实战 · 从零搭建雾港引航<span>↘</span></a><a href="#references">配套练习与 API 查阅<span>↘</span></a></div></header>
   <details class="intro"><summary>第一次跟做？查看运行方式</summary><p>使用 Node.js 24，在项目根目录运行
   <code>npm ci</code> 和 <code>npm run lab -- 01</code>。<a href="guide.html">完整阅读指南</a></p></details>
   <h2 id="chapters"><span id="practice">课程正文</span></h2>
   <p><a href="RxJS-教程大纲.html">查看各章学习目标与闭卷题</a></p>${outline}
+  <h2 id="questions">学习问答</h2>
+  <dl class="part resource-list">
+    <dt><a href="RxJS%20学习问答.html">RxJS 学习问答</a></dt>
+    <dd>十二个问题，从温度计的一次读数讲到订阅、共享和选择操作符。</dd>
+    <dt><a href="RxJS%20操作符学习问答.html">RxJS 操作符学习问答</a></dt>
+    <dd>从十个常用 API 入手，换一笔输入，比较相似名字在何时给出不同结果。</dd>
+  </dl>
   <h2 id="game">游戏实战</h2>
   ${gameCard('stars', '入门实战', '接星星', 'game/index.html#接星星', 'game/play.html',
       lessons.map(file => ({ title: titles.get(file), href: htmlPath(file) })))}

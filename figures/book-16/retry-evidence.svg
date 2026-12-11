@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="309" viewBox="0 0 448 309" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">右屏关掉以后，还会再连吗？</title>
-  <desc id="desc">左屏两轮都于 3 退出。甲的右屏留下，恢复源占 5 至 7、帧 6 发 v，7 正常完成。乙的右屏也于 4 退出，恢复来源从未启动。</desc>
+  <desc id="desc">左屏两轮都于 3 退出。右屏留下，恢复源占 5 至 7、帧 6 发 v，7 正常完成。右屏也于 4 退出，恢复来源从未启动。</desc>
   <style>
     text {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums}
     .bg {fill:#f6f9fb} .ink {fill:#203647} .muted {fill:#455d6a}
@@ -39,20 +39,20 @@
   <text x="17" y="107" font-size="16" font-weight="600" text-anchor="start" class="blue">左屏 · 两轮</text>
   <path d="M133 101 L243.14 101" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="1.7"/>
   <text x="252.14" y="107" font-size="18" font-weight="760" text-anchor="middle" class="amber">!</text>
-  <text x="17" y="151" font-size="16" font-weight="600" text-anchor="start" class="mint">甲 · 右屏</text>
+  <text x="17" y="151" font-size="16" font-weight="600" text-anchor="start" class="mint">保留 · 右屏</text>
   <path d="M133 145 L411 145" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.7"/>
   <circle cx="371.29" cy="145" r="12" class="mfill mint-ln" stroke-width="1.5"/>
   <text x="371.29" y="150.1" font-size="15" font-weight="620" text-anchor="middle" class="mint">v</text>
   <path d="M411 135 L411 155" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.6"/>
-  <text x="17" y="189" font-size="16" font-weight="600" text-anchor="start" class="mint">甲 · 恢复源</text>
+  <text x="17" y="189" font-size="16" font-weight="600" text-anchor="start" class="mint">保留 · 恢复源</text>
   <path d="M331.57 183 L411 183" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="1.7"/>
   <circle cx="371.29" cy="183" r="12" class="mfill mint-ln" stroke-width="1.5"/>
   <text x="371.29" y="188.1" font-size="15" font-weight="620" text-anchor="middle" class="mint">v</text>
   <path d="M411 173 L411 193" class="mint-ln" fill="none" stroke-linecap="round" stroke-width="2.6"/>
-  <text x="17" y="228" font-size="16" font-weight="600" text-anchor="start" class="blue">乙 · 右屏</text>
+  <text x="17" y="228" font-size="16" font-weight="600" text-anchor="start" class="blue">全关 · 右屏</text>
   <path d="M133 222 L282.86 222" class="blue-ln" fill="none" stroke-linecap="round" stroke-width="1.7"/>
   <text x="291.86" y="228" font-size="18" font-weight="760" text-anchor="middle" class="amber">!</text>
-  <text x="17" y="262" font-size="16" font-weight="580" text-anchor="start" class="amber">乙 · 恢复源</text>
+  <text x="17" y="262" font-size="16" font-weight="580" text-anchor="start" class="amber">全关 · 恢复源</text>
   <text x="133" y="262" font-size="17" font-weight="600" text-anchor="start" class="amber">没有订阅</text>
   <path d="M18 275 L430 275" class="grid" fill="none" stroke-linecap="round" stroke-width="1"/>
   <text x="17" y="298" font-size="16" font-weight="480" text-anchor="start" class="muted">v 是收到的值，| 是正常完成，! 是主动退出。</text>
